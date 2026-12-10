@@ -1,0 +1,21 @@
+{
+ "_v": 1,
+ "items": [
+  {
+   "kind": "media",
+   "title": "x «ñ»",
+   "mode": "download",
+   "url": "https://soundcloud.com/a/b",
+   "preset": "mine",
+   "root": "D:\\Bajadas",
+   "retry_on_partial": false,
+   "added": 1767225600.75
+  }
+ ],
+ "holds": {
+  "media": {
+   "until": 5000000000.0,
+   "reason": "límite"
+  }
+ }
+}

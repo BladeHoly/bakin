@@ -1,6 +1,6 @@
 """UI-agnostic application service: settings, jobs and their events.
 
-Front ends (the Tauri shell through bakin.sidecar, tests) call these methods
+Front ends (bakin.sidecar, the 0.x Tauri shell's engine; tests) call these methods
 and receive progress through the `push` callable they inject.
 
 Security model:
@@ -23,12 +23,14 @@ from pathlib import Path
 from typing import Callable
 
 from . import __version__, redact
-from .paths import app_dir, is_inside, log_file, user_downloads_dir
+from .paths import app_dir, expand_user, is_inside, is_private, log_file, user_downloads_dir
 
 log = logging.getLogger("bakin.service")
 THUMB_PX = 420
 
-DEFAULT_SETTINGS = {"out_dir": str(user_downloads_dir()), "wallhaven_user": "",
+# out_dir's default is worked out on each load_settings() (a test copy's BAKIN_HOME/Descargas,
+# else the user's Downloads), never once at import (QA C482)
+DEFAULT_SETTINGS = {"out_dir": "", "wallhaven_user": "",
                     "musicbrainz": False,  # PLAN 0.14.2: ask MusicBrainz (opt-in; sends title, artist, length)
                     "catalog_hourly": 100,  # PLAN 0.15: YouTube Music catalogue requests an hour (0 = no limit)
                     "catalog_covers": True,  # PLAN 0.15.5: the catalogue's covers (one small image each)
@@ -55,7 +57,7 @@ def _settings_path() -> Path:
 
 
 def load_settings() -> dict:
-    s = dict(DEFAULT_SETTINGS)
+    s = dict(DEFAULT_SETTINGS, out_dir=str(user_downloads_dir()))
     try:
         s.update({k: v for k, v in json.loads(_settings_path().read_text(encoding="utf-8")).items()
                   if k in DEFAULT_SETTINGS})
@@ -87,6 +89,17 @@ def make_thumb(path: Path, size: int = THUMB_PX) -> str:
 
 LIBRARY_PAGE = 24
 COVER_PX = 240
+# Nothing goes to the network for maintenance right after Bakin starts (OPT F8, I4): the
+# daily yt-dlp check waits this long after the app started (the shell says when, in
+# BAKIN_SHELL_START: the engine itself starts and sleeps many times a day).
+START_GRACE = 300
+
+
+def _app_started() -> float:
+    try:
+        return float(os.environ.get("BAKIN_SHELL_START") or time.time())
+    except ValueError:
+        return time.time()
 
 
 def _tools_checked(name: str) -> float:
@@ -102,7 +115,7 @@ def _tools_checked(name: str) -> float:
 
 
 def _library_root(out_dir: str | None) -> Path:
-    return Path(out_dir or load_settings()["out_dir"]).expanduser().resolve()
+    return expand_user(out_dir or load_settings()["out_dir"]).resolve()
 
 
 def _remote_thumb(url) -> str:
@@ -133,8 +146,53 @@ def tools_missing_ffmpeg() -> bool:
     return tools.find("ffmpeg") is None
 
 
+def _is_text(data: bytes) -> bool:
+    """Plain text (a cookies.txt), not a binary file someone named instead: no NUL and no other
+    control bytes than tab and line ends (any encoding passes: cookie values can be Latin-1)."""
+    return not data.translate(None, b"\t\r\n").translate(None, bytes(range(32, 256))) and b"\x7f" not in data
+
+
 def _is_web_url(url) -> bool:
     return bool(re.match(r"^https?://[^\s/$.?#].[^\s]*$", str(url or "").strip(), re.I))
+
+
+def _fake_engine() -> bool:
+    """PLAN-1.0 Q6: the smoke's copy «downloads» a generated WAV in 2 s instead of running yt-dlp
+    (BAKIN_FAKE_ENGINE=1, and never outside a test copy: BAKIN_HOME must be set too)."""
+    return os.environ.get("BAKIN_FAKE_ENGINE") == "1" and bool(os.environ.get("BAKIN_HOME"))
+
+
+def _fake_download(urls, preset, root, emit, cancel, **_kw):
+    """yt-dlp's stand-in for the smoke (C12): two seconds of progress, then a short silent WAV in
+    the preset's folder, with the events a real song sends. No network, no tools."""
+    import wave
+    from . import mediadl
+    out = mediadl.destination(preset, root)
+    mediadl.mark_folder(out, preset)
+    stats = mediadl.MediaStats(urls=len(urls))
+    for i, url in enumerate(urls):
+        vid = re.sub(r"[^\w-]", "", str(url).rsplit("=", 1)[-1].rsplit("/", 1)[-1])[:20] or f"tema{i}"
+        title = f"Tema de prueba {vid}"
+        emit({"kind": "media_url", "url": url, "index": i + 1, "count": len(urls)})
+        emit({"kind": "media_item", "id": vid, "title": title, "uploader": "Bakin (prueba)", "duration": 1,
+              "playlist_index": None, "n_entries": None, "playlist_title": None, "extractor_key": "Generic"})
+        total = 16044
+        for step in range(1, 9):
+            if cancel.wait(0.25):
+                return stats
+            emit({"kind": "media_progress", "status": "downloading", "downloaded": total * step // 8, "total": total,
+                  "speed": 32000.0, "eta": (8 - step) // 4})
+        path = out / f"{title}.wav"
+        with wave.open(str(path), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(8000)
+            w.writeframes(b"\0\0" * 8000)
+        emit({"kind": "media_progress", "status": "finished", "downloaded": total, "total": total, "speed": None, "eta": 0})
+        emit({"kind": "media_file", "id": vid, "title": title, "path": str(path)})
+        stats.done += 1
+        stats.files.append(str(path))
+    return stats
 
 
 class Service:
@@ -163,6 +221,12 @@ class Service:
         self._qfile = app_dir() / "queue.json"   # fixed at start: the data folder doesn't move under us
         self._moving = False
         self._tools_busy = False
+        self._started = _app_started()
+        # A game in the foreground (the shell watches; PLAN-1.0 Q4): no follow or tool checks,
+        # tools at low priority. Set at start by the shell when it starts us mid-game.
+        self._game_mode = False
+        if os.environ.get("BAKIN_GAME_MODE") == "1":
+            self.set_game_mode(True)
         try:  # plain cookie copies a crash left behind (vault.py)
             from . import vault
             vault.sweep()
@@ -178,8 +242,9 @@ class Service:
         self._mirror_timers: dict[str, threading.Timer] = {}  # PLAN 0.20.1: a playlist's sync, soon
         self._mirror_lock = threading.Lock()
         self._mirror_busy = threading.Lock()  # one sync at a time: they share the folder's manifest  # release mbid → cover, until the user applies
-        self._sp_cancel = threading.Event()   # PLAN 0.15.2: a Spotify list being matched
-        self._sp_busy = False
+        from . import catalog  # PLAN 0.15.2: a Spotify list being matched (bakin-catalog's code)
+        self._spotify = catalog.SpotifyMatch(lambda e: self._push(e), lambda: self._have_ids(),
+                                             lambda: int(load_settings().get("catalog_hourly") or 0))
         self._loud_cancel = threading.Event()  # PLAN 0.16.1: the loudness scan
         self._loud_busy = False
 
@@ -316,9 +381,14 @@ class Service:
             self._push({"kind": "info", "message": "Se reanuda la cola sola, como estaba programado."})
             self._push_queue()
         t = now or _t.time()
-        # yt-dlp once a day (the date is kept on disk: the engine sleeps and wakes often)
-        if self._current is None and (getattr(self, "_ytdlp_force", False)
-                                      or t - max(getattr(self, "_ytdlp_checked_at", 0), _tools_checked("yt-dlp")) >= 24 * 3600):
+        if self._game_mode:  # nothing that isn't already running starts mid-game
+            self._save_queue()
+            return resumed
+        # yt-dlp once a day (the date is kept on disk: the engine sleeps and wakes often),
+        # never in the first minutes after Bakin starts
+        if self._current is None and t - self._started >= START_GRACE and (
+                getattr(self, "_ytdlp_force", False)
+                or t - max(getattr(self, "_ytdlp_checked_at", 0), _tools_checked("yt-dlp")) >= 24 * 3600):
             self._ytdlp_force = False
             self._ytdlp_checked_at = t
             self.media_maintenance()
@@ -450,7 +520,8 @@ class Service:
             if f.get("kind") in ("media", "wallhaven") and f.get("enabled", True):
                 wake.append(float(f.get("last_check", 0) or 0) + float(f.get("every_hours", 24) or 24) * 3600)
         wake_at = min(wake) if wake else None
-        if wake_at is not None and wake_at <= t + 5:
+        # mid-game a due follow waits: the shell wakes us again once the game is gone
+        if wake_at is not None and wake_at <= t + 5 and not self._game_mode:
             return {"idle": False, "why": "hay algo por revisar ahora"}
         self._save_queue(force=True)
         return {"idle": True, "wake_at": wake_at}
@@ -461,6 +532,18 @@ class Service:
         self._follows_checked = 0
         self._tick()
         return {"ok": True}
+
+    def set_game_mode(self, on: bool) -> dict:
+        """The shell's game-mode watch (gamemode.rs) says a game came to the foreground or
+        left it. On: the tools drop to below-normal priority and the engine to background
+        mode; follow and yt-dlp checks wait. Off: all back, and what came due is checked."""
+        from . import tools
+        on = bool(on)
+        was, self._game_mode = self._game_mode, on
+        tools.set_game_mode(on)
+        if was and not on:
+            self._follows_checked = 0  # the next tick checks what came due mid-game
+        return {"ok": True, "game_mode": on}
 
     def _budget(self) -> tuple[int, int]:
         """(limit, downloads today); limit 0 = none."""
@@ -535,7 +618,7 @@ class Service:
         if preset["cookies_source"] == "vault":
             return "vault:youtube"
         if preset["cookies_source"] == "file":
-            return str(Path(preset["cookies_file"]).expanduser())
+            return str(expand_user(preset["cookies_file"]))
         return "browser:" + preset["cookies_browser"]
 
     def _mark_cookies_bad(self, preset: dict) -> None:
@@ -610,7 +693,7 @@ class Service:
     def cookies_vault(self) -> dict:
         """The vault's cookies (never their values) and the plain files presets still use."""
         from . import mediadl
-        files = sorted({str(Path(p["cookies_file"]).expanduser()) for p in mediadl.load_settings()["presets"]
+        files = sorted({str(expand_user(p["cookies_file"])) for p in mediadl.load_settings()["presets"]
                         if p["cookies_source"] == "file" and p["cookies_file"]})
         return {"vault": self._vault_cookies_status(),
                 "files": [mediadl.cookies_file_status(f) for f in files],
@@ -623,12 +706,20 @@ class Service:
         ms = mediadl.load_settings()
         users = [p for p in ms["presets"] if p["cookies_source"] == "file" and p["cookies_file"]]
         if path:
-            src = Path(path).expanduser()
+            src = expand_user(path)
         else:
-            found = sorted({str(Path(p["cookies_file"]).expanduser()) for p in users})
+            found = sorted({str(expand_user(p["cookies_file"])) for p in users})
             if len(found) != 1:
                 return {"ok": False, "error": "Elige el archivo cookies.txt a importar."}
             src = Path(found[0])
+        # any file can be named here: only a small text file is even opened (SEC §1, QA C138)
+        try:
+            if src.is_file() and src.stat().st_size > 2_000_000:
+                return {"ok": False, "error": "Ese archivo es demasiado grande para ser un cookies.txt."}
+            if src.is_file() and not _is_text(src.read_bytes()):
+                return {"ok": False, "error": "Ese archivo no es un cookies.txt."}
+        except OSError:
+            pass  # cookies_file_status says what's wrong
         status = mediadl.cookies_file_status(str(src))
         if not status["exists"]:
             return {"ok": False, "error": "No se encontró ese archivo de cookies."}
@@ -644,7 +735,7 @@ class Service:
         switched = []
         for p in ms["presets"]:
             same_file = p["cookies_source"] == "file" and (not path and p in users
-                                                           or Path(p["cookies_file"]).expanduser() == src)
+                                                           or expand_user(p["cookies_file"]) == src)
             # Chromium browsers encrypt their cookies for themselves on Windows: yt-dlp can't read
             # them, so those presets had no working cookies; the imported ones serve them now
             locked = p["cookies_source"] == "browser" and p["cookies_browser"] in mediadl.LOCKED_BROWSERS
@@ -710,7 +801,7 @@ class Service:
         if not src or not vault.has(mediadl.VAULT_COOKIES):
             return {"ok": False, "error": "No hay un archivo importado para borrar."}
         p = Path(src)
-        if any(Path(x["cookies_file"]).expanduser() == p for x in ms["presets"] if x["cookies_source"] == "file"):
+        if any(expand_user(x["cookies_file"]) == p for x in ms["presets"] if x["cookies_source"] == "file"):
             return {"ok": False, "error": "Algún preset todavía usa ese archivo."}
         if p.is_file():
             if p.stat().st_size > 2_000_000:
@@ -758,6 +849,19 @@ class Service:
         return {"follows": [f for f in self._load_follows() if f.get("kind") in ("media", "wallhaven")]}
 
     def follow_add(self, url: str, preset_id: str = "", every_hours: int = 24, only_new: bool = False) -> dict:
+        url = str(url or "").strip()
+        follows = self._load_follows()
+        if any(f["url"].rstrip("/").lower() == url.rstrip("/").lower() for f in follows):
+            return {"ok": False, "error": "Ya lo sigues."}
+        r = self.follow_prepare(url, preset_id, every_hours, only_new)
+        if not r.get("ok"):
+            return r
+        follows.append(r["follow"])
+        self._save_follows(follows)
+        return r
+
+    def follow_prepare(self, url: str, preset_id: str = "", every_hours: int = 24, only_new: bool = False) -> dict:
+        """A follow as follow_add makes it, checked, not saved yet."""
         import time as _t
         import uuid as _uuid
         from . import mediadl
@@ -766,9 +870,6 @@ class Service:
             every = max(1, min(24 * 30, int(every_hours)))
         except (TypeError, ValueError):
             every = 24
-        follows = self._load_follows()
-        if any(f["url"].rstrip("/").lower() == url.rstrip("/").lower() for f in follows):
-            return {"ok": False, "error": "Ya lo sigues."}
         entry = {"id": _uuid.uuid4().hex[:10], "url": url, "every_hours": every, "added": _t.time(),
                  "last_check": _t.time() if only_new else 0, "enabled": True}
         if _is_web_url(url):
@@ -787,8 +888,6 @@ class Service:
                 entry["marked_seen"] = seen
         else:
             return {"ok": False, "error": "Eso no es un enlace que se pueda seguir."}
-        follows.append(entry)
-        self._save_follows(follows)
         return {"ok": True, "follow": entry}
 
     def follow_remove(self, follow_id: str) -> dict:
@@ -890,8 +989,13 @@ class Service:
             c = self._lib_cache
             if refresh or c is None or c["root"] != str(root):
                 cols = library.collections(root)
+                # Música's folders keep only their songs: Imágenes never sees the rest (C970)
+                spaces = library.Spaces(root)
+                scanned = {col.id: library.scan_spaced(col, spaces.music_part(col)) for col in cols}
                 c = self._lib_cache = {"root": str(root), "cols": {col.id: col for col in cols},
-                                       "items": {col.id: library.scan(col) for col in cols}}
+                                       "items": {cid: s[0] for cid, s in scanned.items()},
+                                       "songs_only": {cid for cid, s in scanned.items() if s[1]},
+                                       "music_cols": {col.id for col in cols if scanned[col.id][1] or spaces.music_root(col)}}
                 self._start_colors(c)
             return c
 
@@ -906,19 +1010,22 @@ class Service:
         if not todo or getattr(self, "_colors_busy", False):
             return
         self._colors_busy = True
+        # measured for this data folder only: a thread that outlives it (a test's BAKIN_HOME
+        # going away) stops instead of writing in another one (QA C910)
+        home = imageinfo._file()
 
         def run():
             import time as _t
             try:
                 for i, it in enumerate(todo, 1):
-                    if self._closing:
+                    if self._closing or imageinfo._file() != home:
                         break
-                    imageinfo.measure_color(it, library.thumb_path(it))
+                    imageinfo.measure_color(it, library.thumb_path(it), home)
                     if i % 25 == 0:
-                        imageinfo.flush()
+                        imageinfo.flush(home)
                     _t.sleep(0.005)
             finally:
-                imageinfo.flush()
+                imageinfo.flush(home)
                 self._colors_busy = False
 
         threading.Thread(target=run, name="bakin-colors", daemon=True).start()
@@ -967,6 +1074,7 @@ class Service:
         photos = photo_favs = deleted_audio = 0
         for cid, col in idx["cols"].items():
             items = idx["items"][cid]
+            music_col, songs_only = cid in idx.get("music_cols", ()), cid in idx.get("songs_only", ())
             audio = 0
             for it in items:
                 kinds[it["kind"]] += 1
@@ -988,7 +1096,9 @@ class Service:
             cols.append({"id": cid, "kind": col.kind, "name": col.name, "path": str(col.root),
                          "count": len(items), "bytes": sum(i["size"] for i in items),
                          "exists": col.root.is_dir(), "cover": cover,
-                         "audio": audio, "music": audio * 2 > len(items)})
+                         "audio": audio, "music": music_col or audio * 2 > len(items),
+                         # Imágenes lists it (a music folder doesn't, unless the user added it from there)
+                         "photos": not songs_only})
         cols.sort(key=lambda c: c["name"].lower())
         return {"root": idx["root"], "collections": cols, "total": total, "favorites": favs,
                 "deleted": deleted, "kinds": kinds,
@@ -1046,7 +1156,8 @@ class Service:
         if v == "top":
             return music.sort_items([i for i in base if i["plays"]], "plays")
         if v == "recent":
-            return music.sort_items([i for i in base if i["last_played"]], "last_played")
+            # the last ones played, not every song ever played (C925)
+            return music.sort_items([i for i in base if i["last_played"]], "last_played")[:music.RECENT_MAX]
         if v == "never":
             return [i for i in base if not i["plays"]]
         if v == "favorites":
@@ -1054,9 +1165,8 @@ class Service:
         if v == "artist":
             return [i for i in base if (i.get("artist") or "").casefold() == value.casefold()]
         if v == "album":
-            artist = str(view.get("artist") or "").casefold()
-            return [i for i in base if (i.get("album") or "").casefold() == value.casefold()
-                    and (not artist or (i.get("artist") or "").casefold() == artist)]
+            albums = music.Albums(base)  # a card's own songs (C921)
+            return [i for i in base if albums.contains(i, value, str(view.get("artist") or ""))]
         if v == "playlist":
             pl = music.playlist(value)
             if pl is None:
@@ -1086,7 +1196,8 @@ class Service:
         from . import music
         songs = self._query({"music": {"view": "songs"}})
         artists = {(i.get("artist") or "").casefold() for i in songs if i.get("artist")}
-        albums = {((i.get("album") or "").casefold(), (i.get("artist") or "").casefold()) for i in songs if i.get("album")}
+        grouping = music.Albums(songs)  # the same albums as the Álbumes cards (C914)
+        albums = {k for k in map(grouping.key, songs) if k is not None}
         lists = []
         for p in music.playlists():
             n = len(self._query({"music": {"view": "playlist", "value": p["id"]}}))
@@ -1095,26 +1206,38 @@ class Service:
         return {"songs": len(songs), "artists": len(artists), "albums": len(albums),
                 "favorites": sum(1 for i in songs if i.get("fav")),
                 "played": sum(1 for i in songs if i["plays"]), "never": sum(1 for i in songs if not i["plays"]),
+                # «Escuchadas hace poco» lists at most RECENT_MAX (QA C1020)
+                "recent": min(sum(1 for i in songs if i["last_played"]), music.RECENT_MAX),
                 "playlists": lists,
                 "mixes": [{"id": m["id"], "name": m["name"], "desc": m["desc"], "count": len(m["ids"])}
                           for m in music.mixes(songs)]}
 
     def music_groups(self, by: str = "artist", filters: dict | None = None) -> dict:
         """Artists or albums of the songs in a list, with a song for the cover."""
+        from . import music
         songs = self._query({**(filters or {}), "music": {"view": "songs"}})
+        grouping = music.Albums(songs)
         groups: dict[tuple, dict] = {}
         for i in songs:
             name = (i.get("album") if by == "album" else i.get("artist")) or ""
-            artist = (i.get("artist") or "") if by == "album" and name else ""
-            key = (name.casefold(), artist.casefold())
+            various = False
+            if by == "album":  # by album and main artist, a compilation as one card (C914)
+                key = grouping.key(i) or ("", "")
+                various = not key[1] and grouping.is_various(name)
+            else:
+                key = (name.casefold(), "")
+            artist = (i.get("artist") or "") if by == "album" and name and not various else ""
             g = groups.get(key)
             if g is None:
                 g = groups[key] = {"name": name, "artist": artist, "count": 0, "duration": 0, "plays": 0,
                                    "cover_id": i["id"]}
+                if various:
+                    g["various"] = True
             g["count"] += 1
             g["duration"] += i.get("duration") or 0
             g["plays"] += i["plays"]
-        out = sorted(groups.values(), key=lambda g: (not g["name"], g["name"].casefold(), g["artist"].casefold()))
+        out = sorted(groups.values(), key=lambda g: (not g["name"], music.sort_name(g["name"]), g["name"].casefold(),
+                                                     g["artist"].casefold()))
         return {"groups": out}
 
     def music_playlist_save(self, name: str, kind: str = "list", playlist_id: str = "", rules: dict | None = None,
@@ -1152,9 +1275,13 @@ class Service:
         pl = music.playlist(playlist_id)
         if pl is None:
             return {"ok": False, "error": "Esa playlist ya no existe."}
-        dest = Path(path)
-        if dest.suffix.lower() not in (".m3u8", ".m3u"):
-            dest = dest.with_suffix(".m3u8")
+        dest = Path(str(path or ""))
+        if not dest.name:
+            return {"ok": False, "error": "Elige dónde guardar la playlist."}
+        if not dest.suffix:
+            dest = dest.with_name(dest.name + ".m3u8")
+        if dest.suffix.lower() != ".m3u8":  # never another kind of file (SEC §1, QA C138)
+            return {"ok": False, "error": "La playlist se guarda como .m3u8."}
         items = self._query({"music": {"view": "playlist", "value": playlist_id}})
         try:
             dest.write_text(music.m3u8(items), encoding="utf-8")
@@ -1179,7 +1306,7 @@ class Service:
         pl = music.playlist(playlist_id)
         if pl is None:
             return {"ok": False, "error": "Esa playlist ya no existe."}
-        target = Path(str(folder or "")).expanduser()
+        target = expand_user(str(folder or ""))
         if not target.is_absolute():
             return {"ok": False, "error": "Usa una ruta completa."}
         songs = self._query({"music": {"view": "playlist", "value": playlist_id}})
@@ -1589,16 +1716,6 @@ class Service:
 
     # ---------------------------------------- YouTube Music's catalogue (0.15)
 
-    def _catalog_call(self, fn) -> dict:
-        from . import ytmusic
-        try:
-            return {"ok": True, **fn(int(load_settings().get("catalog_hourly") or 0))}
-        except ytmusic.Busy as exc:
-            return {"ok": False, "error": str(exc), "until": exc.until}
-        except ytmusic.CatalogError as exc:
-            log.warning("catalogue: %s (%s)", exc, exc.__cause__.__class__.__name__ if exc.__cause__ else "")
-            return {"ok": False, "error": str(exc)}
-
     def _have_ids(self) -> set[str]:
         """YouTube ids already in the music folder (its archive), to mark the catalogue's cards."""
         from . import mediadl
@@ -1616,23 +1733,34 @@ class Service:
                 c["have"] = c["id"] in have
         return cards
 
-    def catalog_search(self, q: str, kind: str = "songs") -> dict:
-        """Música en «Descargar» (PLAN 0.15.1): YouTube Music's catalogue, without an account."""
-        from . import ytmusic
-        return self._catalog_call(lambda hourly: {"items": self._mark_have(ytmusic.search(q, kind, hourly))})
+    def catalog_search(self, q: str, kind: str = "songs", hourly=None) -> dict:
+        """Música en «Descargar» (PLAN 0.15.1): YouTube Music's catalogue, without an account
+        (bakin-catalog's code; this engine only adds «have» from the music folder)."""
+        from . import catalog
+        r = catalog.search(q, kind, self._hourly(hourly))
+        if r.get("ok"):
+            self._mark_have(r["items"])
+        return r
 
-    def catalog_page(self, kind: str, id: str) -> dict:
+    def catalog_page(self, kind: str, id: str, hourly=None) -> dict:
         """An artist's page (songs, albums) or an album's / a playlist's songs."""
-        from . import ytmusic
-        def page(hourly):
-            if kind == "artist":
-                a = ytmusic.artist(str(id), hourly)
-                self._mark_have(a["songs"])
-                return {"page": a}
-            p = (ytmusic.album if kind == "album" else ytmusic.playlist)(str(id), hourly)
-            self._mark_have(p["tracks"])
-            return {"page": p}
-        return self._catalog_call(page)
+        from . import catalog
+        r = catalog.page(kind, id, self._hourly(hourly))
+        if r.get("ok"):
+            p = r["page"]
+            self._mark_have(p.get("songs") if kind == "artist" else p.get("tracks") or [])
+        return r
+
+    @staticmethod
+    def _hourly(hourly) -> int:
+        """The hour's budget the call carries (the native shell's), else Configuración's."""
+        return int(load_settings().get("catalog_hourly") or 0) if hourly is None else hourly
+
+    def catalog_links(self, items: list, hourly=None) -> dict:
+        """bakin-catalog's `catalog_links` here too: a native Bakin that finds this engine frozen
+        instead of bakin-catalog.exe still works."""
+        from . import catalog
+        return catalog.links(items or [], self._hourly(hourly))
 
     def catalog_thumbs(self, urls: list) -> dict:
         from . import ytmusic
@@ -1640,17 +1768,11 @@ class Service:
 
     def catalog_download(self, items: list, preset: str = "") -> dict:
         """The cards ticked, to the queue: each song alone, an album or playlist as its list."""
-        from . import ytmusic
-        queued, failed = 0, []
-        for it in items or []:
-            try:
-                url = ytmusic.link(it)
-            except ytmusic.CatalogError as exc:
-                failed.append(str(exc))
-                continue
-            if not url:
-                continue
-            res = self.start("download", url, {"preset": preset} if preset else {})
+        from . import catalog
+        found = catalog.links(items or [], int(load_settings().get("catalog_hourly") or 0))
+        queued, failed = 0, list(found["failed"])
+        for ln in found["links"]:
+            res = self.start("download", ln["url"], {"preset": preset} if preset else {})
             if res.get("ok"):
                 queued += 1
             else:
@@ -1662,69 +1784,19 @@ class Service:
 
     # ---------------------------------------------- Spotify → YouTube (0.15.2)
 
-    def spotify_resolve(self, url: str = "", csv_text: str = "") -> dict:
+    def spotify_resolve(self, url: str = "", csv_text: str = "", hourly=None) -> dict:
         """A Spotify link (or an exported CSV): its songs, each looked up on YouTube Music in the
-        background (`sp_track` per song, `sp_done` at the end). Only names and lengths come from
-        Spotify; the downloads are YouTube's."""
-        from . import spotify
-        if self._sp_busy:
-            return {"ok": False, "error": "Ya se están buscando los temas de otra lista."}
-        try:
-            data = spotify.from_csv(csv_text) if csv_text else spotify.fetch(url)
-        except spotify.SpotifyError as exc:
-            return {"ok": False, "error": str(exc)}
-        if not data["tracks"]:
-            return {"ok": False, "error": "Esa lista no tiene temas."}
-        self._sp_cancel.clear()
-        self._sp_busy = True
-        threading.Thread(target=self._sp_run, args=(data["tracks"],), name="bakin-spotify", daemon=True).start()
-        return {"ok": True, "name": data["name"], "kind": data["kind"], "count": len(data["tracks"]),
-                "limited": data.get("limited", False), "tracks": data["tracks"]}
+        background (`sp_track` per song, `sp_done` at the end; bakin-catalog's `SpotifyMatch`)."""
+        return self._spotify.resolve(url, csv_text, hourly)
 
     @staticmethod
-    def read_text_file(path: str) -> dict:
-        """A .csv the user picked (Spotify's export), as text: only .csv, at most 5 MB."""
-        p = Path(str(path or ""))
-        if p.suffix.lower() != ".csv" or not p.is_file():
-            return {"ok": False, "error": "Elige un archivo .csv."}
-        if p.stat().st_size > 5_000_000:
-            return {"ok": False, "error": "Ese archivo es demasiado grande."}
-        try:
-            return {"ok": True, "text": p.read_text(encoding="utf-8-sig", errors="replace")}
-        except OSError as exc:
-            return {"ok": False, "error": f"No se pudo leer: {exc}"}
+    def read_text_file(path: str, picked: bool = False) -> dict:
+        """A .csv the user picked (Spotify's export), as text (bakin-catalog's rules, QA C138)."""
+        from . import catalog
+        return catalog.read_text_file(path, picked)
 
     def spotify_cancel(self) -> dict:
-        self._sp_cancel.set()
-        return {"ok": True}
-
-    def _sp_run(self, tracks: list[dict]) -> None:
-        from . import matching, ytmusic
-        have = self._have_ids()
-        note, found = "", 0
-        hourly = int(load_settings().get("catalog_hourly") or 0)
-        try:
-            for n, t in enumerate(tracks):
-                if self._sp_cancel.is_set():
-                    note = "Cancelado."
-                    break
-                try:
-                    cards = ytmusic.search(matching.query(t), "songs", hourly * 3 if hourly else 0)
-                except ytmusic.Busy as exc:
-                    note = f"{exc} Lo encontrado hasta aquí se puede bajar igual."
-                    break
-                except ytmusic.CatalogError as exc:
-                    self._push({"kind": "sp_track", "index": n, "error": str(exc)})
-                    continue
-                for c in cards:
-                    c["have"] = c["id"] in have
-                b = matching.best(t, cards)
-                found += b["verdict"] != "no"
-                self._push({"kind": "sp_track", "index": n, "count": len(tracks), **b})
-                self._sp_cancel.wait(0.5)  # gentle with YouTube
-        finally:
-            self._sp_busy = False
-            self._push({"kind": "sp_done", "found": found, "count": len(tracks), "note": note})
+        return self._spotify.cancel()
 
     # ------------------------------------------------------ sound (0.16)
 
@@ -1824,7 +1896,7 @@ class Service:
         import shutil
         from .paths import REDIRECT, default_dir
         src = app_dir()
-        target = Path(str(dest or "")).expanduser()
+        target = expand_user(str(dest or ""))
         if not target.is_absolute():
             return {"ok": False, "error": "Usa una ruta completa."}
         if target.exists() and any(target.iterdir()):
@@ -2071,22 +2143,36 @@ class Service:
                 n += len(gone)
         return {"ok": True, "changed": n}
 
-    def library_add_folder(self, path: str) -> dict:
+    def library_add_folder(self, path: str, space: str | None = None) -> dict:
+        """`space`: where the user added it from («photos»: Imágenes, «music»: Música; C970). A
+        folder already in the library, added again from Imágenes, now shows there whole."""
         from . import library
-        p = Path(str(path or "").strip()).expanduser()
+        p = expand_user(str(path or "").strip())
         p = p.resolve() if p.is_absolute() else p
-        why = library.check_new_folder(p, _library_root(None))
+        root = _library_root(None)
+        space = space if space in ("photos", "music") else None
+        known = next((library.folder_id(q) for q in library.user_folders() if str(q).lower() == str(p).lower()), None) \
+            or next((c.id for c in library.collections(root) if c.kind == "media" and str(c.root).lower() == str(p).lower()), None)
+        if known and space:
+            library.mark_folder_space(p, space == "photos")
+            self._lib_invalidate()
+            return {"ok": True, "id": known, "already": True}
+        why = library.check_new_folder(p, root)
         if why:
             return {"ok": False, "error": why}
         library.save_user_folders(library.user_folders() + [p])
+        if space:
+            library.mark_folder_space(p, space == "photos")
         self._lib_invalidate()
         return {"ok": True, "id": library.folder_id(p)}
 
     def library_remove_folder(self, collection: str) -> dict:
         """Stop showing a folder. Its files are not touched."""
         from . import library
-        keep = [p for p in library.user_folders() if library.folder_id(p) != str(collection)]
+        folders = library.user_folders()
+        keep = [p for p in folders if library.folder_id(p) != str(collection)]
         library.save_user_folders(keep)
+        library.forget_folder_space([p for p in folders if library.folder_id(p) == str(collection)])
         self._lib_invalidate()
         return {"ok": True}
 
@@ -2129,15 +2215,15 @@ class Service:
         text = str(path or "").strip()
         if not text:
             return {"ok": False, "error": "Elige una carpeta."}
-        new = Path(text).expanduser()
+        new = expand_user(text)
         if not new.is_absolute():
             return {"ok": False, "error": "Usa una ruta completa, por ejemplo C:\\Users\\tu\\Downloads."}
         new = new.resolve()
         settings = load_settings()
-        old = Path(settings["out_dir"]).expanduser().resolve()
+        old = expand_user(settings["out_dir"]).resolve()
         if new == old:
             return {"ok": True, "out_dir": str(new), "changed": False}
-        if is_inside(new, app_dir()):
+        if is_private(new, app_dir()):
             return {"ok": False, "error": "La carpeta de descargas no puede estar dentro de los datos privados de Bakin."}
         found = relocate.accounts(old)
         if move is None and found:
@@ -2251,6 +2337,19 @@ class Service:
                     "Eso no es un enlace válido. Pega un enlace http(s): Wallhaven, YouTube, SoundCloud…"}
 
     def _run_expand(self, item: dict) -> str:
+        r = self._expand_job(item)
+        with self._lock:
+            for vid in r.get("ids") or []:
+                self._next_id += 1
+                self._queue.append({"id": self._next_id, "kind": "media", "mode": "download",
+                                    "url": f"https://www.youtube.com/watch?v={vid}", "preset": r["child_preset"],
+                                    "root": item["root"], "retry_on_partial": False, "replaces": None,
+                                    "title": f"{item['title']}: {vid}", "opts": {"max_posts": 0}})
+            self._dirty = True
+        self._push_queue()
+        return r["outcome"]
+
+    def _expand_job(self, item: dict) -> dict:
         """A private list (YouTube Music «Me gusta»): read its songs once with
         the cookies, then queue each one as a public video, so downloading
         doesn't go through the account (cookies stay for age-gated songs)."""
@@ -2263,26 +2362,17 @@ class Service:
         if not lp or not cp:
             self._push({"kind": "finished", "mode": "media", "outcome": "error", "message": "Falta un preset de la lista.",
                         "stats": None, "dir": None})
-            return "error"
+            return {"outcome": "error"}
         try:
             ids = mediadl.list_ids(item["url"], lp, self._cancel)
         except mediadl.MediaError as exc:
             self._push({"kind": "finished", "mode": "media", "outcome": "error", "message": str(exc), "stats": None, "dir": None})
-            return "error"
+            return {"outcome": "error"}
         done = mediadl.archived_ids(mediadl.destination(cp, item["root"]))
         new = [i for i in ids if i not in done]
-        with self._lock:
-            for vid in new:
-                self._next_id += 1
-                self._queue.append({"id": self._next_id, "kind": "media", "mode": "download",
-                                    "url": f"https://www.youtube.com/watch?v={vid}", "preset": cp,
-                                    "root": item["root"], "retry_on_partial": False, "replaces": None,
-                                    "title": f"{item['title']}: {vid}", "opts": {"max_posts": 0}})
-            self._dirty = True
         msg = f"La lista tiene {len(ids)} canciones; {len(ids) - len(new)} ya estaban. {len(new)} en cola, sin usar tu cuenta."
         self._push({"kind": "finished", "mode": "media", "outcome": "ok", "message": msg, "stats": None, "dir": None})
-        self._push_queue()
-        return "ok"
+        return {"outcome": "ok", "ids": new, "child_preset": cp}
 
     def _start_media(self, url: str, options: dict, *, retry_on_partial: bool = False,
                      title: str | None = None, preset_obj: dict | None = None,
@@ -2291,7 +2381,7 @@ class Service:
         from . import mediadl, tools
         if self._moving:
             return {"ok": False, "error": "Se están moviendo las descargas: espera a que termine."}
-        missing = tools.missing()
+        missing = [] if _fake_engine() else tools.missing()  # the smoke's fake needs no tools
         if missing:
             return {"ok": False, "field": "tools", "missing": missing,
                     "error": "Para música y video Bakin necesita " + ", ".join(missing) + ". Instálalas desde «Herramientas»."}
@@ -2537,6 +2627,23 @@ class Service:
                 library.save_user_folders(library.user_folders() + [out_dir.resolve()])
 
     def _run_media(self, item: dict) -> str:
+        r = self._media_job(item)
+        if r.get("blocked"):
+            import time as _t
+            hours = 6
+            self.pause_queue(f"YouTube frenó las descargas («confirma que no eres un bot» o 429). "
+                             f"Se reintenta solo en {hours} horas.", until=_t.time() + hours * 3600, scope="media")
+            with self._lock:
+                self._queue.insert(0, item)  # this link didn't get its turn: retry it first
+            # what fixed it every time: a newer yt-dlp (checked now; the retry uses it)
+            self._ytdlp_checked_at = 0
+            self._ytdlp_force = True
+        self._follow_history(item["url"], r["history"])
+        return r["outcome"]
+
+    def _media_job(self, item: dict) -> dict:
+        """One music/video job, without touching the queue: the events, the daily count, better
+        copies, cookies that stopped working; what it means for the queue goes back to the caller."""
         from . import mediadl
         preset, url = item["preset"], item["url"]
         # url and preset_id: the Descargas list retries a failed song with them (0.24)
@@ -2545,11 +2652,12 @@ class Service:
                     "message": f"Descargando {url} con «{preset['name']}»"})
         ms = mediadl.load_settings()
         out_dir = mediadl.destination(preset, item["root"])
-        outcome, message, stats = "ok", "", None
+        outcome, message, stats, blocked = "ok", "", None, False
         try:
             limit, used = self._budget()
             budget = max(1, limit - used) if limit and item.get("counts", True) else None
             joined = False
+            download = _fake_download if _fake_engine() else mediadl.download
 
             def emit(ev: dict) -> None:
                 # each song as it lands (a friend's report: a long list showed nothing until Bakin
@@ -2562,7 +2670,7 @@ class Service:
                     self._lib_invalidate()
                 self._push(ev)
 
-            stats = mediadl.download([url], preset, item["root"], emit, self._cancel,
+            stats = download([url], preset, item["root"], emit, self._cancel,
                                      verbose=ms["verbose"],
                                      retry_on_partial=item["retry_on_partial"], mark=not item.get("replaces"),
                                      max_downloads=budget)
@@ -2584,18 +2692,10 @@ class Service:
                 if stats.errors:  # which one and why, not just «con error»
                     who = f"«{item['title']}»" if item.get("title") else "Un tema"
                     message += f" {who} no se pudo bajar: {stats.errors[0]}"
-                if stats.blocked:
-                    import time as _t
-                    hours = 6
-                    self.pause_queue(f"YouTube frenó las descargas («confirma que no eres un bot» o 429). "
-                                     f"Se reintenta solo en {hours} horas.", until=_t.time() + hours * 3600, scope="media")
-                    with self._lock:
-                        self._queue.insert(0, item)  # this link didn't get its turn: retry it first
+                if stats.blocked:  # the caller pauses music 6 h and retries this link first
+                    blocked = True
                     outcome = "paused"
-                    message = f"YouTube frenó las descargas: la cola se reanuda sola en {hours} horas."
-                    # what fixed it every time: a newer yt-dlp (checked now; the retry uses it)
-                    self._ytdlp_checked_at = 0
-                    self._ytdlp_force = True
+                    message = "YouTube frenó las descargas: la cola se reanuda sola en 6 horas."
                 elif stats.limit_reached:
                     outcome = "requeue"
                     message = "Se llegó al límite diario a mitad de la lista: sigue mañana desde donde quedó."
@@ -2611,17 +2711,18 @@ class Service:
         except Exception as exc:
             log.error("media job failed:\n%s", redact.format_exception_redacted(exc))
             outcome, message = "error", f"Error inesperado: {exc.__class__.__name__}: {exc}"
-        self._follow_history(item["url"], {
-            "at": time.time(), "outcome": outcome, "new": stats.done if stats else 0,
-            "skipped": stats.skipped if stats else 0,
-            "failed": [redact.redact(mediadl.friendly_error(e))[:200] for e in (stats.errors if stats else [message])[:5] if e]})
+        history = {"at": time.time(), "outcome": outcome, "new": stats.done if stats else 0,
+                   "skipped": stats.skipped if stats else 0,
+                   "failed": [redact.redact(mediadl.friendly_error(e))[:200] for e in (stats.errors if stats else [message])[:5] if e]}
         self._job_dir = out_dir if out_dir.is_dir() else None
         self._lib_invalidate()
-        self._push({"kind": "finished", "mode": "media", "outcome": outcome, "message": redact.redact(message),
-                    "stats": None, "media_stats": stats.as_dict() if stats else None, "lane": "media",
-                    "count": stats.done if stats else 0, "skipped": stats.skipped if stats else 0,
-                    "dir": str(out_dir) if out_dir.is_dir() else None})
-        return outcome
+        done = {"kind": "finished", "mode": "media", "outcome": outcome, "message": redact.redact(message),
+                "stats": None, "media_stats": stats.as_dict() if stats else None, "lane": "media",
+                "count": stats.done if stats else 0, "skipped": stats.skipped if stats else 0,
+                "dir": str(out_dir) if out_dir.is_dir() else None}
+        self._push(done)
+        return {"outcome": outcome, "blocked": blocked, "limit_reached": bool(stats and stats.limit_reached),
+                "history": history, "count": done["count"], "skipped": done["skipped"], "dir": done["dir"]}
 
     # ------------------------------------------------------------- wallhaven
     # Wallpapers from wallhaven.cc (bakin/wallhaven.py): a search to preview
@@ -2693,6 +2794,20 @@ class Service:
     def wallhaven_follow(self, job: dict | None = None, every_hours: int = 24) -> dict:
         """Follow a search or a collection: every few hours what is new goes to
         its own folder (Wallhaven/<name>), also with the window closed."""
+        r = self.wallhaven_follow_prepare(job, every_hours)
+        if not r.get("ok"):
+            return r
+        entry = r["follow"]
+        follows = self._load_follows()
+        if any(f.get("kind") == "wallhaven" and f.get("job") == entry["job"] for f in follows):
+            return {"ok": False, "error": "Ya la sigues."}
+        follows.append(entry)
+        self._save_follows(follows)
+        r = self._queue_follow(entry)  # the first ones now
+        return {"ok": True, "follow": entry, "queued": bool(r.get("ok"))}
+
+    def wallhaven_follow_prepare(self, job: dict | None = None, every_hours: int = 24) -> dict:
+        """The follow wallhaven_follow makes, checked, not saved yet."""
         import uuid as _uuid
         job = dict(job or {})
         if job.get("type") not in ("search", "collection"):
@@ -2704,15 +2819,9 @@ class Service:
             every = max(1, min(24 * 30, int(every_hours)))
         except (TypeError, ValueError):
             every = 24
-        follows = self._load_follows()
-        if any(f.get("kind") == "wallhaven" and f.get("job") == clean for f in follows):
-            return {"ok": False, "error": "Ya la sigues."}
-        entry = {"id": _uuid.uuid4().hex[:10], "kind": "wallhaven", "job": clean, "url": f"wallhaven:{clean['label']}",
-                 "title": f"Wallhaven: {clean['label']}", "every_hours": every, "last_check": 0, "enabled": True}
-        follows.append(entry)
-        self._save_follows(follows)
-        r = self._queue_follow(entry)  # the first ones now
-        return {"ok": True, "follow": entry, "queued": bool(r.get("ok"))}
+        return {"ok": True, "follow": {"id": _uuid.uuid4().hex[:10], "kind": "wallhaven", "job": clean,
+                                       "url": f"wallhaven:{clean['label']}", "title": f"Wallhaven: {clean['label']}",
+                                       "every_hours": every, "last_check": 0, "enabled": True}}
 
     def wallhaven_collection(self, user: str = "", collection_id: str = "", page: int = 1, sketchy: bool = False) -> dict:
         """One collection's wallpapers, to pick from like a search's (private ones need the key)."""
@@ -2802,7 +2911,18 @@ class Service:
         return {"ok": True, "waiting": waiting, "media": True}
 
     def _run_wallhaven(self, item: dict) -> str:
+        r = self._wallhaven_job(item)
+        if r.get("blocked"):
+            import time as _t
+            self.pause_queue("Wallhaven pidió ir más despacio (429). Se reintenta solo en una hora.",
+                             until=_t.time() + 3600, scope="wallhaven")
+            with self._lock:
+                self._queue.insert(0, item)  # the rest, later (the archive skips what is done)
+        return r["outcome"]
+
+    def _wallhaven_job(self, item: dict) -> dict:
         from . import wallhaven
+        blocked = False
         self._push({"kind": "start", "mode": "wallhaven", "target_kind": "media", "title": item["title"],
                     "message": f"Bajando de Wallhaven: {item['job'].get('label', '')}"})
         outcome, message, stats = "ok", "", None
@@ -2820,12 +2940,8 @@ class Service:
                 if stats.errors:
                     message += f" Uno no se pudo bajar: {stats.errors[0]}"
                 outcome = "error" if stats.failed and not stats.done and not stats.skipped else "ok"
-                if stats.blocked:
-                    import time as _t
-                    self.pause_queue("Wallhaven pidió ir más despacio (429). Se reintenta solo en una hora.",
-                                     until=_t.time() + 3600, scope="wallhaven")
-                    with self._lock:
-                        self._queue.insert(0, item)  # the rest, later (the archive skips what is done)
+                if stats.blocked:  # the caller holds wallpapers for an hour and retries this first
+                    blocked = True
                     outcome, message = "paused", "Wallhaven pidió ir más despacio: la cola sigue sola en una hora."
         except wallhaven.WallhavenError as exc:
             outcome, message = "error", str(exc)
@@ -2834,11 +2950,12 @@ class Service:
             outcome, message = "error", f"Error inesperado: {exc.__class__.__name__}: {exc}"
         self._lib_invalidate()
         dest = wallhaven.destination(item["root"])
-        self._push({"kind": "finished", "mode": "media", "outcome": "ok" if outcome == "paused" else outcome,
-                    "message": message, "stats": None, "lane": "wallhaven",
-                    "count": stats.done if stats else 0, "skipped": stats.skipped if stats else 0,
-                    "dir": str(dest) if dest.is_dir() else None})
-        return outcome
+        done = {"kind": "finished", "mode": "media", "outcome": "ok" if outcome == "paused" else outcome,
+                "message": message, "stats": None, "lane": "wallhaven",
+                "count": stats.done if stats else 0, "skipped": stats.skipped if stats else 0,
+                "dir": str(dest) if dest.is_dir() else None}
+        self._push(done)
+        return {"outcome": outcome, "blocked": blocked, "count": done["count"], "skipped": done["skipped"], "dir": done["dir"]}
 
     # --------------------------------------------------------------- convert
     # Images (Pillow), audio and video (ffmpeg) to another format, as new
@@ -2855,11 +2972,11 @@ class Service:
         raw = ref.get("path") if isinstance(ref, dict) else ref
         if not raw:
             return None
-        p = Path(str(raw)).expanduser()
+        p = expand_user(str(raw))
         if not p.is_absolute():
             return None
         p = p.resolve()
-        return p if p.is_file() and not is_inside(p, app_dir()) else None
+        return p if p.is_file() and not is_private(p, app_dir()) else None
 
     def convert_inspect(self, items: list) -> dict:
         from . import convert
@@ -2883,8 +3000,8 @@ class Service:
         except convert.ConvertError as exc:
             return {"ok": False, "error": str(exc)}
         if opts["out_dir"]:
-            d = Path(opts["out_dir"]).expanduser()
-            if not d.is_absolute() or is_inside(d, app_dir()):
+            d = expand_user(opts["out_dir"])
+            if not d.is_absolute() or is_private(d, app_dir()):
                 return {"ok": False, "error": "Elige una carpeta de salida válida."}
             opts["out_dir"] = str(d.resolve())
         files = [p for p in (self._convert_input({"path": x}) for x in (paths or [])[:500]) if p]
@@ -2915,6 +3032,9 @@ class Service:
         return {"ok": True, "waiting": waiting, "skipped": len(bad)}
 
     def _run_convert(self, item: dict) -> str:
+        return self._convert_job(item)["outcome"]
+
+    def _convert_job(self, item: dict) -> dict:
         from . import convert
         opts = item["opts"]
         self._push({"kind": "start", "mode": "convert", "target_kind": "convert", "title": item["title"],
@@ -2938,7 +3058,7 @@ class Service:
         self._push({"kind": "finished", "mode": "convert", "outcome": outcome, "message": message,
                     "stats": None, "outputs": outs[:200],
                     "dir": str(self._job_dir) if self._job_dir else None})
-        return outcome
+        return {"outcome": outcome, "outputs": outs, "dir": str(self._job_dir) if self._job_dir else None}
 
     def convert_open(self, path: str, reveal: bool = False) -> bool:
         """Open (or show in Explorer) a file this session converted."""
@@ -3159,9 +3279,12 @@ class Service:
 
     def media_maintenance(self, force: bool = False) -> dict:
         """Keep yt-dlp current (sites change often; it is what fixes YouTube when
-        it starts pushing back), quietly: when the window opens, once a day from
-        the scheduler, and right after YouTube stops a download (`force`)."""
+        it starts pushing back), quietly: once a day from the scheduler, and right
+        after YouTube stops a download. Never in the first minutes after Bakin
+        starts, nor mid-game (OPT F8): the scheduler retries later."""
         from . import mediadl, tools
+        if self._game_mode or time.time() - self._started < START_GRACE:
+            return {"ok": True, "started": False}
         if not mediadl.load_settings()["auto_update"] or not tools.managed_path("yt-dlp").is_file():
             return {"ok": True, "started": False}
         if getattr(self, "_ytdlp_checking", False):

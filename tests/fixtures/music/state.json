@@ -1,0 +1,127 @@
+[
+ [
+  null,
+  {
+   "ids": [],
+   "order": [],
+   "pos": 0,
+   "time": 0,
+   "shuffle": false,
+   "repeat": "off",
+   "volume": 0.8,
+   "muted": false,
+   "crossfade": 0,
+   "speed": 1,
+   "source": ""
+  }
+ ],
+ [
+  {
+   "ids": [
+    "a|1",
+    "a|2",
+    "a|3",
+    7
+   ],
+   "order": [
+    2,
+    0,
+    1
+   ],
+   "pos": 9,
+   "time": -4,
+   "volume": 3,
+   "repeat": "loop",
+   "speed": 9,
+   "crossfade": 40,
+   "shuffle": 1
+  },
+  {
+   "ids": [
+    "a|1",
+    "a|2",
+    "a|3"
+   ],
+   "order": [
+    2,
+    0,
+    1
+   ],
+   "pos": 2,
+   "time": 0,
+   "shuffle": true,
+   "repeat": "off",
+   "volume": 1,
+   "muted": false,
+   "crossfade": 12,
+   "speed": 2,
+   "source": ""
+  }
+ ],
+ [
+  {
+   "ids": [
+    "x",
+    "y"
+   ],
+   "order": [
+    0,
+    0
+   ],
+   "pos": "1",
+   "time": 12.5,
+   "volume": "0.5",
+   "speed": 0.25,
+   "muted": true,
+   "source": "Mix del día ñ",
+   "repeat": "one"
+  },
+  {
+   "ids": [
+    "x",
+    "y"
+   ],
+   "order": [
+    0,
+    1
+   ],
+   "pos": 1,
+   "time": 12.5,
+   "shuffle": false,
+   "repeat": "one",
+   "volume": 0.5,
+   "muted": true,
+   "crossfade": 0,
+   "speed": 0.5,
+   "source": "Mix del día ñ"
+  }
+ ],
+ [
+  {
+   "ids": [
+    "only"
+   ],
+   "time": 90000,
+   "volume": 0,
+   "speed": 2,
+   "crossfade": 5.9
+  },
+  {
+   "ids": [
+    "only"
+   ],
+   "order": [
+    0
+   ],
+   "pos": 0,
+   "time": 86400,
+   "shuffle": false,
+   "repeat": "off",
+   "volume": 0,
+   "muted": false,
+   "crossfade": 5,
+   "speed": 2,
+   "source": ""
+  }
+ ]
+]

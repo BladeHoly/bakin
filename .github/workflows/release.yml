@@ -5,12 +5,14 @@
 #
 # Order of the release path:
 #   1. tests (pytest + cargo test)
-#   2. build the unsigned engine (PyInstaller) and app (tauri build --no-bundle)
-#   3. [SignPath] sign bakin-desktop.exe and the engine's executables
-#   4. bundle the NSIS installer from the (signed) binaries (tauri bundle)
+#   2. build the unsigned engine (PyInstaller) and the native app (cargo build -p bakin)
+#   3. [SignPath] sign bakin.exe and the engine's executables
+#   4. Bakin's NSIS installer (packaging/build-installer.ps1) and the native zip from them
 #   5. [SignPath] sign the installer
-#   6. minisign updater signature over the FINAL installer (tauri signer sign)
-#   7. latest.json + SHA-256, then a draft GitHub release: a human publishes it
+#   6. minisign updater signatures over the FINAL installer and zip (tauri signer sign)
+#   7. latest.json (windows-x86_64 = the installer, which a 0.x Tauri app updates with;
+#      windows-x86_64-zip = the native app's package) + SHA-256, then a draft release
+#   Since 1.0 (PLAN-1.0 β B3) the Tauri app is not built; this mirrors packaging/release.ps1.
 #
 # Steps marked [SignPath] run only when the repository variable
 # SIGNPATH_ENABLED is 'true' (disabled by default, until SignPath Foundation
@@ -23,6 +25,11 @@
 # Variables:
 #   SIGNPATH_ENABLED                    'true' to sign with SignPath
 #   SIGNPATH_ORGANIZATION_ID            SignPath organization id
+#
+# Supply chain (PLAN-1.0 A10, SEC §6): every action is pinned to a full commit SHA (the tag
+# it was is in the comment; move both together), the engine's Python dependencies are
+# installed only from packaging/requirements-engine.txt with --require-hashes, and the test
+# job audits them (pip-audit) and Cargo.lock (cargo audit) before anything is built.
 name: release
 
 on:
@@ -31,7 +38,7 @@ on:
   workflow_dispatch:
     inputs:
       draft_release:
-        description: 'Also create a draft GitHub release (tag v<version> from tauri.conf.json)'
+        description: 'Also create a draft GitHub release (tag v<version> from desktop/app/Cargo.toml)'
         type: boolean
         default: false
 
@@ -46,8 +53,10 @@ env:
   PYTHON_VERSION: '3.14'  # the same as the local .venv the releases were built with
   NODE_VERSION: '24'
   # PyInstaller is pinned: build-bootloader.ps1 compiles this exact version's
-  # bootloader from source, and build-engine.ps1 checks its hash.
+  # bootloader from source, and build-catalog.ps1 checks its hash.
   PYINSTALLER_VERSION: '6.22.3'
+  PIP_AUDIT_VERSION: '2.10.1'
+  CARGO_AUDIT_VERSION: '0.22.2'
   SIGNPATH_PROJECT_SLUG: bakin
   SIGNPATH_POLICY_SLUG: release-signing
 
@@ -59,38 +68,58 @@ jobs:
   test:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Python environment
         run: |
+          $PSNativeCommandUseErrorActionPreference = $true   # a failing pip/cargo stops the step
           python -m venv .venv
-          .venv\Scripts\python -m pip install --upgrade pip
-          .venv\Scripts\pip install -e ".[test]"
+          # the engine's dependencies: exactly the pinned ones, hash-checked
+          .venv\Scripts\python -m pip install --require-hashes --no-deps -r packaging\requirements-engine.txt
+          .venv\Scripts\python -m pip install --no-deps -e .
+          .venv\Scripts\python -m pip install "pytest>=8" "pytest-cov>=5"
+          .venv\Scripts\python -m pip check
+
+      - name: pip-audit (the engine's pinned dependencies)
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true   # a failing pip/cargo stops the step
+          # in its own venv: the auditor's dependencies never mix with the engine's
+          python -m venv "$env:RUNNER_TEMP\audit"
+          & "$env:RUNNER_TEMP\audit\Scripts\python" -m pip install "pip-audit==$env:PIP_AUDIT_VERSION"
+          & "$env:RUNNER_TEMP\audit\Scripts\pip-audit" --require-hashes --disable-pip -r packaging\requirements-engine.txt
 
       - name: pytest
         env:
           BAKIN_MUTE: '1'
         run: .venv\Scripts\python -m pytest -q tests
 
-      - uses: dtolnay/rust-toolchain@stable
-
-      - uses: Swatinem/rust-cache@v2
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable (2026-11-07)
         with:
-          workspaces: desktop/src-tauri
+          toolchain: stable   # pinned by SHA, the action no longer reads it from the ref
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: desktop -> target
 
       - name: cargo test
-        working-directory: desktop/src-tauri
+        working-directory: desktop
         run: |
-          # tauri-build checks that bundle resources exist; the engine is
-          # not built in this job, so an empty folder stands in for it.
-          New-Item -ItemType Directory -Force engine-dist\bakin-engine | Out-Null
-          cargo test --locked
+          # the workspace: the app (bakin), bakin-core, bakin-ui and bakin-media
+          cargo test --locked --workspace
+
+      - name: cargo audit (Cargo.lock)
+        working-directory: desktop
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true   # a failing pip/cargo stops the step
+          cargo install cargo-audit --locked --version $env:CARGO_AUDIT_VERSION
+          # (RUSTSEC-2024-0429, glib in Tauri's Linux stack, was ignored here until β B3 took Tauri out)
+          cargo audit
 
   build:
     needs: test
@@ -101,61 +130,63 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Version
         id: version
         run: |
-          $version = (Get-Content desktop\src-tauri\tauri.conf.json -Raw | ConvertFrom-Json).version
+          # the one source of the version: the app's crate (desktop/app/Cargo.toml)
+          $version = (Select-String -Path desktop\app\Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
-            throw "tag $env:GITHUB_REF_NAME does not match tauri.conf.json version $version"
+            throw "tag $env:GITHUB_REF_NAME does not match desktop/app/Cargo.toml version $version"
           }
           "version=$version" >> $env:GITHUB_OUTPUT
           Write-Host "Bakin $version"
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Python environment
         run: |
+          $PSNativeCommandUseErrorActionPreference = $true   # a failing pip/cargo stops the step
           python -m venv .venv
-          .venv\Scripts\python -m pip install --upgrade pip
-          .venv\Scripts\pip install -e . "pyinstaller==$env:PYINSTALLER_VERSION"
+          # pinned and hash-checked (build-catalog.ps1 installs and checks the catalogue's own pins)
+          .venv\Scripts\python -m pip install --require-hashes --no-deps -r packaging\requirements-engine.txt
+          .venv\Scripts\python -m pip install --no-deps -e .
+          .venv\Scripts\python -m pip install "pyinstaller==$env:PYINSTALLER_VERSION"
+          .venv\Scripts\python -m pip check
 
-      - uses: dtolnay/rust-toolchain@stable
-
-      - uses: Swatinem/rust-cache@v2
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable (2026-11-07)
         with:
-          workspaces: desktop/src-tauri
+          toolchain: stable   # pinned by SHA, the action no longer reads it from the ref
+
+      # No build cache here (B5): what ships is built from source, never from a cache another ref
+      # or run could have filled. The test job keeps its cache.
 
       # 2. Unsigned engine and app ------------------------------------------
       - name: PyInstaller bootloader (compiled from source with MSVC)
         run: .\packaging\build-bootloader.ps1
 
-      - name: Engine (bakin-engine.exe)
-        run: .\packaging\build-engine.ps1
+      - name: Catalogue engine (bakin-catalog.exe, MIT; the only Python the 1.0 ships)
+        run: .\packaging\build-catalog.ps1
 
       - name: Third-party notices for this build
         # Regenerated from what this run actually bundled; the installer
         # ships this file.
         run: .venv\Scripts\python packaging\notices.py
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: desktop/package-lock.json
-
-      - name: npm ci
+      - name: App (the native bakin.exe, without the test probe)
         working-directory: desktop
-        run: npm ci
-
-      - name: App (tauri build --no-bundle)
-        working-directory: desktop
-        run: npx tauri build --no-bundle --ci
+        env:
+          BAKIN_VERSION: ${{ steps.version.outputs.version }}   # the native updater's VERSION
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          cargo build --release --locked -p bakin
+          $exe = 'target\release\bakin.exe'
+          if ([Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($exe)).Contains('bakin-probe/')) { throw 'bakin.exe contains the test probe' }
 
       # 3. [SignPath] sign the binaries before they go into the installer ---
       - name: '[SignPath] Stage binaries'
@@ -163,13 +194,13 @@ jobs:
         run: |
           $stage = Join-Path $env:RUNNER_TEMP 'unsigned'
           New-Item -ItemType Directory -Force $stage | Out-Null
-          Copy-Item desktop\src-tauri\target\release\bakin-desktop.exe $stage
-          Copy-Item -Recurse desktop\src-tauri\engine-dist\bakin-engine (Join-Path $stage 'bakin-engine')
+          Copy-Item desktop\target\release\bakin.exe $stage
+          Copy-Item -Recurse desktop\engine-dist\bakin-catalog (Join-Path $stage 'bakin-catalog')
 
       - name: '[SignPath] Upload unsigned binaries'
         id: upload-unsigned-binaries
         if: vars.SIGNPATH_ENABLED == 'true'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: unsigned-binaries
           path: ${{ runner.temp }}/unsigned
@@ -177,7 +208,7 @@ jobs:
 
       - name: '[SignPath] Sign binaries'
         if: vars.SIGNPATH_ENABLED == 'true'
-        uses: signpath/github-action-submit-signing-request@v3
+        uses: signpath/github-action-submit-signing-request@f6d04783b4569d051e0c80105fe66e82819d0092 # v3.0
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
@@ -192,35 +223,42 @@ jobs:
         if: vars.SIGNPATH_ENABLED == 'true'
         run: |
           $signed = Join-Path $env:RUNNER_TEMP 'signed'
-          Copy-Item -Force (Join-Path $signed 'bakin-desktop.exe') desktop\src-tauri\target\release\bakin-desktop.exe
-          Remove-Item -Recurse -Force desktop\src-tauri\engine-dist\bakin-engine
-          Copy-Item -Recurse (Join-Path $signed 'bakin-engine') desktop\src-tauri\engine-dist\bakin-engine
-          foreach ($exe in 'desktop\src-tauri\target\release\bakin-desktop.exe', 'desktop\src-tauri\engine-dist\bakin-engine\bakin-engine.exe') {
+          Copy-Item -Force (Join-Path $signed 'bakin.exe') desktop\target\release\bakin.exe
+          Remove-Item -Recurse -Force desktop\engine-dist\bakin-catalog
+          Copy-Item -Recurse (Join-Path $signed 'bakin-catalog') desktop\engine-dist\bakin-catalog
+          foreach ($exe in 'desktop\target\release\bakin.exe', 'desktop\engine-dist\bakin-catalog\bakin-catalog.exe') {
             $auth = Get-AuthenticodeSignature $exe
             if ($auth.Status -ne 'Valid') { throw "${exe}: signature is $($auth.Status)" }
             Write-Host "${exe}: Valid ($($auth.SignerCertificate.Subject))"
           }
 
-      # 4. NSIS installer from the binaries above ---------------------------
-      - name: Installer (tauri bundle)
-        working-directory: desktop
+      # 4. The native installer and package from the binaries above (β B3) --
+      # Bakin's own NSIS script (packaging/installer/bakin.nsi): per user, no WebView2, upgrades a
+      # 0.24 in place; a 0.24 updates with it through its own updater (windows-x86_64).
+      # NSIS pinned and verified (B5, QA C580): the archive the Tauri CLI pins (SHA-1) and every
+      # extracted file against packaging/nsis-3.13.sha256; never the runner's or choco's makensis.
+      - name: NSIS
+        id: nsis
         run: |
-          # The updater signature is made in the release job, over the final
-          # (possibly Authenticode-signed) installer, so the bundler must not
-          # make one here: no updater key in this job.
-          $conf = Join-Path $env:RUNNER_TEMP 'bundle.conf.json'
-          '{"bundle":{"createUpdaterArtifacts":false}}' | Set-Content -Encoding utf8NoBOM $conf
-          npx tauri bundle --bundles nsis --ci --config $conf
+          $makensis = .\packaging\get-nsis.ps1 -Dest (Join-Path $env:RUNNER_TEMP 'nsis')
+          "makensis=$makensis" >> $env:GITHUB_OUTPUT
 
-      - name: Locate installer
+      - name: Installer and native package
         id: setup
         run: |
           $version = '${{ steps.version.outputs.version }}'
-          $setup = "desktop\src-tauri\target\release\bundle\nsis\Bakin_${version}_x64-setup.exe"
-          if (-not (Test-Path $setup)) { throw "missing $setup" }
+          $exe = 'desktop\target\release\bakin.exe'
+          $catalog = 'desktop\engine-dist\bakin-catalog'
           $out = Join-Path $env:RUNNER_TEMP 'installer'
           New-Item -ItemType Directory -Force $out | Out-Null
-          Copy-Item $setup $out
+          $setup = Join-Path $out "Bakin_${version}_x64-setup.exe"
+          .\packaging\build-installer.ps1 -Exe $exe -Out $setup -Version $version -CatalogDir $catalog -Makensis '${{ steps.nsis.outputs.makensis }}'
+          # the native app's own package: bakin.exe and engine\bakin-catalog\ (release.ps1 New-NativePackage)
+          $stage = Join-Path $env:RUNNER_TEMP 'native-stage'
+          New-Item -ItemType Directory -Force (Join-Path $stage 'engine') | Out-Null
+          Copy-Item $exe (Join-Path $stage 'bakin.exe')
+          Copy-Item -Recurse $catalog (Join-Path $stage 'engine\bakin-catalog')
+          Compress-Archive -Path (Join-Path $stage 'bakin.exe'), (Join-Path $stage 'engine') -DestinationPath (Join-Path $out "Bakin_${version}_x64-native.zip") -CompressionLevel Optimal
           "dir=$out" >> $env:GITHUB_OUTPUT
           "name=$(Split-Path $setup -Leaf)" >> $env:GITHUB_OUTPUT
 
@@ -228,15 +266,15 @@ jobs:
       - name: '[SignPath] Upload unsigned installer'
         id: upload-unsigned-installer
         if: vars.SIGNPATH_ENABLED == 'true'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: unsigned-installer
-          path: ${{ steps.setup.outputs.dir }}
+          path: ${{ steps.setup.outputs.dir }}/${{ steps.setup.outputs.name }}
           if-no-files-found: error
 
       - name: '[SignPath] Sign installer'
         if: vars.SIGNPATH_ENABLED == 'true'
-        uses: signpath/github-action-submit-signing-request@v3
+        uses: signpath/github-action-submit-signing-request@f6d04783b4569d051e0c80105fe66e82819d0092 # v3.0
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
@@ -261,7 +299,7 @@ jobs:
         run: Copy-Item THIRD-PARTY-NOTICES.md '${{ steps.setup.outputs.dir }}'
 
       - name: Upload installer
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bakin-installer
           path: ${{ steps.setup.outputs.dir }}
@@ -275,36 +313,38 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: bakin-installer
           path: ${{ runner.temp }}/release
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: Tauri CLI
+      - name: Tauri CLI (only its signer: the updater key's format)
         working-directory: desktop
         run: npm ci --ignore-scripts
 
-      # 6. minisign updater signature over the final installer --------------
-      - name: Updater signature
+      # 6. minisign updater signature over the final installer and package --
+      - name: Updater signatures
         working-directory: desktop
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: |
           $version = '${{ needs.build.outputs.version }}'
-          $setup = Join-Path $env:RUNNER_TEMP "release\Bakin_${version}_x64-setup.exe"
-          if (-not (Test-Path $setup)) { throw "missing $setup" }
-          npx tauri signer sign $setup
-          if ($LASTEXITCODE) { throw 'tauri signer sign failed' }
-          if (-not (Test-Path "$setup.sig")) { throw "missing $setup.sig" }
+          foreach ($name in "Bakin_${version}_x64-setup.exe", "Bakin_${version}_x64-native.zip") {
+            $f = Join-Path $env:RUNNER_TEMP "release\$name"
+            if (-not (Test-Path $f)) { throw "missing $f" }
+            npx tauri signer sign $f
+            if ($LASTEXITCODE) { throw "tauri signer sign failed ($name)" }
+            if (-not (Test-Path "$f.sig")) { throw "missing $f.sig" }
+          }
 
       # 7. latest.json, SHA-256 and notes -----------------------------------
       - name: Manifest and notes
@@ -313,6 +353,7 @@ jobs:
           $tag = "v$version"
           $dir = Join-Path $env:RUNNER_TEMP 'release'
           $setupName = "Bakin_${version}_x64-setup.exe"
+          $zipName = "Bakin_${version}_x64-native.zip"
           $setup = Join-Path $dir $setupName
           $utf8 = [Text.UTF8Encoding]::new($false)
 
@@ -321,7 +362,10 @@ jobs:
 
           # The updater shows the sections newer than the user's version, so
           # latest.json carries the whole changelog (as packaging/release.ps1).
+          # windows-x86_64: the installer (a 0.x Tauri app updates with it, /P /UPDATE /R);
+          # windows-x86_64-zip: the native app's own package.
           $notes = (Get-Content CHANGELOG.md -Raw -Encoding utf8) -replace '(?sm)\A.*?(?=^## )', ''
+          $base = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$tag"
           $latest = [ordered]@{
             version   = $version
             notes     = $notes.Trim()
@@ -329,7 +373,11 @@ jobs:
             platforms = [ordered]@{
               'windows-x86_64' = [ordered]@{
                 signature = (Get-Content "$setup.sig" -Raw).Trim()
-                url       = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$tag/$setupName"
+                url       = "$base/$setupName"
+              }
+              'windows-x86_64-zip' = [ordered]@{
+                signature = (Get-Content (Join-Path $dir "$zipName.sig") -Raw).Trim()
+                url       = "$base/$zipName"
               }
             }
           }
@@ -341,7 +389,7 @@ jobs:
           Write-Host "sha256: $sha256"
 
       - name: Draft release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           draft: true
           tag_name: v${{ needs.build.outputs.version }}
@@ -352,5 +400,6 @@ jobs:
           files: |
             ${{ runner.temp }}/release/Bakin_${{ needs.build.outputs.version }}_x64-setup.exe
             ${{ runner.temp }}/release/Bakin_${{ needs.build.outputs.version }}_x64-setup.exe.sha256
+            ${{ runner.temp }}/release/Bakin_${{ needs.build.outputs.version }}_x64-native.zip
             ${{ runner.temp }}/release/latest.json
             ${{ runner.temp }}/release/THIRD-PARTY-NOTICES.md

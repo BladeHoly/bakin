@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>tooltip</title>
+<!-- the title hint: Bakin's own small dark label (.pl-hover, app.css 834-835) under a round icon button (.selbar .gm-chip-round) -->
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/core/tokens.css">
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+.pl-hover { padding: var(--sp-2) var(--sp-6); border-radius: var(--r-8); background: var(--c-shade-4); color: var(--c-white); font-size: var(--fs-12); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gm-chip-round { width: 2rem; min-height: 2rem; padding: 0; }
+.gm-chip-round svg { width: 16px; height: 16px; }
+</style>
+</head>
+<body>
+<div class="col" style="gap:6px; align-items:flex-start">
+  <button class="gm-chip gm-chip-plain gm-chip-round" aria-label="Más acciones" title="Más acciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+  <span class="pl-hover">Más acciones</span>
+</div>
+<script src="kit.js"></script>
+</body>
+</html>

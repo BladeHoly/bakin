@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>actionbar</title>
+<!-- Bakin's selection bar: .gm-actionbar.selbar (index.html 255-276, app.css 348-355) -->
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/core/tokens.css">
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* app.css 350-355 */
+.selbar .gm-chip { font-size: var(--fs-13); padding-inline: var(--sp-12); }
+.selbar .gm-chip-round { width: 2rem; padding: 0; }
+.selbar svg { width: 16px; height: 16px; }
+.gm-chip.danger { color: var(--c-danger-soft); }
+.gm-chip.x-hover { background: var(--gm-chip-fill-hover); }
+</style>
+</head>
+<body>
+<div class="gm-actionbar selbar">
+  <strong class="gm-actionbar-count">3 seleccionadas</strong>
+  <div class="gm-actionbar-actions">
+    <button class="gm-chip gm-chip-plain">Agregar a la cola</button>
+    <button class="gm-chip gm-chip-plain">♥ Favorita</button>
+    <button class="gm-chip gm-chip-plain" data-id="sel-tag">Etiquetar…</button>
+    <button class="gm-chip gm-chip-plain gm-chip-round" aria-label="Más acciones" title="Más acciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+    <button class="gm-chip gm-chip-plain danger">Eliminar</button>
+    <button class="gm-chip gm-chip-primary" data-id="sel-done">Listo</button>
+  </div>
+</div>
+<script src="kit.js"></script>
+</body>
+</html>

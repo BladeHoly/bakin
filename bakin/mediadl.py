@@ -32,11 +32,16 @@ from pathlib import Path
 from typing import Callable
 
 from . import tools
-from .paths import app_dir, is_inside
+from .paths import app_dir, expand_user, is_private
 from .redact import redact
 
 CREATE_NO_WINDOW = 0x08000000
 ARCHIVE = "archive.txt"
+# A name in a «, »-separated artist list said again later (any case): yt-dlp's re.sub with
+# DEDUPE_TO keeps the first and drops that repeat; one per pass (QA C1027)
+DEDUPE_ARTISTS = r"(?i)^((?:[^,]+, )*?)([^,]+)((?:, [^,]+)*?), \2(?=,|$)"
+DEDUPE_TO = r"\1\2\3"
+DEDUPE_PASSES = 4
 MARKER = ".bakin-media.json"     # marks a media folder as a library collection
 AUDIO_FORMATS = ("mp3", "m4a", "opus", "flac", "ogg", "wav", "best")
 AUDIO_QUALITIES = ("0", "320", "192", "128")
@@ -168,11 +173,19 @@ def clean_preset(p: dict) -> dict:
     # subfolders are fine («%(uploader)s/%(title)s»), climbing out or a drive is not: the files
     # land where the preset's folder says, never elsewhere (security review 2026-11-07)
     parts = re.split(r"[\\/]+", out["template"])
-    if ".." in parts or re.match(r"^([A-Za-z]:|[\\/])", out["template"]):
+    # nor through yt-dlp's syntax (`%(id&..|)s`, `%(x|..)s`, `%(upload_date>..)s`), and the
+    # extension comes last: the same rule as bakin-core's clean_preset (B5, QA C588)
+    fields_ok = all(re.fullmatch(r"[A-Za-z0-9_.,+\-]+(>[%A-Za-z0-9 _\-]*)?", f)
+                    for f in re.findall(r"%\(([^)]*)\)", out["template"]))
+    tpl = out["template"]
+    if (".." in parts or re.match(r"^([A-Za-z]:|[\\/])", tpl) or not fields_ok
+            or ("%(ext)s" in tpl and not tpl.endswith(".%(ext)s"))):
         out["template"] = TEMPLATES["artist"]
     if "%(ext)s" not in out["template"]:
         out["template"] += ".%(ext)s"
-    out["folder"] = str(out["folder"]).strip() or "Música"
+    folder = str(out["folder"]).strip()
+    # relative to the download folder, never above it; an absolute folder the user picked stays
+    out["folder"] = "Música" if not folder or ".." in (p.strip() for p in re.split(r"[\\/]+", folder)) else folder
     for k in ("embed_thumbnail", "embed_metadata", "archive", "builtin"):
         out[k] = bool(out[k])
     return out
@@ -399,7 +412,7 @@ def _clock(n: int) -> str:
 
 
 def destination(preset: dict, root: Path) -> Path:
-    folder = Path(preset["folder"]).expanduser()
+    folder = expand_user(preset["folder"])
     return folder if folder.is_absolute() else root / folder
 
 
@@ -487,12 +500,30 @@ def cookie_args(preset: dict) -> list[str]:
             raise MediaError("Las cookies guardadas en Bakin no están listas.")
         return ["--cookies", str(path)]
     if preset["cookies_source"] == "file":
-        f = Path(preset["cookies_file"]).expanduser()
+        f = expand_user(preset["cookies_file"])
         if not f.is_file():
             raise MediaError("No se encontró el archivo de cookies del preset.")
         return ["--cookies", str(f)]
     spec = preset["cookies_browser"] + (f":{preset['cookies_profile']}" if preset["cookies_profile"] else "")
     return ["--cookies-from-browser", spec]
+
+
+# Text fields a site controls that a template may put in a file or folder name (QA C137). yt-dlp
+# sanitises each one, but keeps a field that is exactly «..» (a playlist called «..» with the
+# «Playlist o álbum en orden» preset went one folder up) and Windows' device names (a folder
+# «CON» can't be made; «nul.txt - x.opus» writes nowhere). Only text fields: a number would make
+# yt-dlp print a WARNING for every video.
+NAME_FIELDS = {"title", "fulltitle", "alt_title", "uploader", "uploader_id", "channel", "creator", "artist",
+               "album", "album_artist", "track", "playlist", "playlist_title", "playlist_uploader", "series",
+               "season", "episode", "location", "extractor", "extractor_key"}
+UNSAFE_NAME = r"^(?:[\s.]*$|(?i:con|prn|aux|nul|com[0-9]|lpt[0-9])(?=\s*(?:\.|$)))"
+
+
+def safe_name_args(*templates: str) -> list[str]:
+    """yt-dlp arguments that change a name field that would climb out of the folder or be a device
+    («..» → «.._», «CON» → «CON_», «nul.txt» → «nul_.txt»), before the name is made."""
+    fields = sorted({f for t in templates for f in re.findall(r"%\((\w+)", t or "")} & NAME_FIELDS)
+    return ["--replace-in-metadata", ",".join(fields), UNSAFE_NAME, r"\g<0>_"] if fields else []
 
 
 def build_args(preset: dict, url: str, out_dir: Path, *, with_cookies: bool) -> list[str]:
@@ -537,7 +568,13 @@ def build_args(preset: dict, url: str, out_dir: Path, *, with_cookies: bool) -> 
     if section:  # the clip gets its own name: "Title [id] (tramo 1h02m10s-1h15m00s)"
         a, _, b = section.partition("-")
         template = template.replace(".%(ext)s", f" (tramo {_clock(int(a))}-{_clock(int(b)) if b else 'fin'}).%(ext)s")
-    args += ["--no-overwrites", "--output", str(out_dir / cap_template(template, out_dir))]
+    args += ["--no-overwrites", "--output", str(out_dir / cap_template(template, out_dir)), "--windows-filenames"]
+    args += safe_name_args(template, "%(title)s" if preset.get("split_chapters") else "")
+    if preset["embed_metadata"]:
+        # YouTube Music credits a name more than once («A, B, A, A»): each pass drops one repeat
+        # from the artist tags written into the file (QA C1027), after the names' own guard
+        for _ in range(DEDUPE_PASSES):
+            args += ["--replace-in-metadata", "artist,album_artist", DEDUPE_ARTISTS, DEDUPE_TO]
     if preset["sleep_max"]:
         args += ["--sleep-interval", str(preset["sleep_min"]), "--max-sleep-interval", str(preset["sleep_max"])]
     args += ["--retries", str(preset["retries"]), "--fragment-retries", str(preset["retries"]),
@@ -550,9 +587,68 @@ def build_args(preset: dict, url: str, out_dir: Path, *, with_cookies: bool) -> 
         args += ["--limit-rate", preset["rate_limit"]]
     if preset["playlist_items"]:
         args += ["--playlist-items", preset["playlist_items"]]
+    elif not preset.get("_all_items"):
+        # no link brings more than this without asking; an endless mix never runs unbounded (C952)
+        args += ["--playlist-end", str(PLAYLIST_CAP)]
+    kind = link_kind(url)  # a radio or mix is only its song, a single video only itself (C950)
+    if kind == "radio" or (not kind and _YT_VIDEO.match((url or "").strip())):
+        url = without_list(url)
+        args += ["--no-playlist"]
     if preset.get("_max_downloads"):
         args += ["--max-downloads", str(preset["_max_downloads"])]  # today's remaining budget
     return args + ["--", url]
+
+
+# The links' lists (QA C950–C952): the same as bakin-core's mediadl::{link_kind, without_list,
+# link_for, PLAYLIST_CAP}.
+PLAYLIST_CAP = 500
+_YT_VIDEO = re.compile(r"(?i)^(https?://)?((www|m|music)\.)?(youtube\.com/(watch\?(.*&)?v=[\w-]{6,}|shorts/[\w-]{6,})"
+                       r"|youtu\.be/[\w-]{6,})")
+
+
+def _query(url: str):
+    if "?" not in url:
+        return None
+    q = url.index("?") + 1
+    end = url.find("#", q)
+    end = len(url) if end < 0 else end
+    pairs = [tuple(p.split("=", 1)) if "=" in p else (p, "") for p in url[q:end].split("&") if p]
+    return q, end, pairs
+
+
+def link_kind(url: str) -> str:
+    """"radio" (a video with YouTube's auto mix: list RD…, or start_radio=1), "mixed" (a video
+    inside a real playlist) or ""."""
+    url = (url or "").strip()
+    q = _query(url) if _YT_VIDEO.match(url) else None
+    if not q:
+        return ""
+    pairs = q[2]
+    lst = next((v for k, v in pairs if k == "list"), "")
+    if lst.startswith("RD") or any(k == "start_radio" and v == "1" for k, v in pairs):
+        return "radio"
+    return "mixed" if lst else ""
+
+
+def without_list(url: str) -> str:
+    """The link without its list (list, start_radio, index, pp): only that video."""
+    url = (url or "").strip()
+    q = _query(url)
+    if not q:
+        return url
+    start, end, pairs = q
+    kept = [k if not v else f"{k}={v}" for k, v in pairs if k not in ("list", "start_radio", "index", "pp")]
+    head, tail = url[:start - 1], url[end:]
+    return f"{head}?{'&'.join(kept)}{tail}" if kept else head + tail
+
+
+def link_for(url: str, whole_list: bool = False) -> str:
+    """The link a download takes: a radio is only its song; a video in a real playlist too, unless
+    the whole list was chosen."""
+    kind = link_kind(url)
+    if kind == "radio" or (kind == "mixed" and not whole_list):
+        return without_list(url)
+    return (url or "").strip()
 
 
 # ------------------------------------------------------------------ running
@@ -602,8 +698,7 @@ class Runner:
         exe = tools.find("yt-dlp")
         if exe is None:
             raise MediaError("Falta yt-dlp: instálalo desde «Herramientas».")
-        self.proc = subprocess.Popen([str(exe), *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                     stdin=subprocess.DEVNULL, env=tools.child_env(), creationflags=CREATE_NO_WINDOW)
+        self.proc = tools.popen([str(exe), *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         seen = {"done": [], "errors": [], "started": [], "n_entries": None, "cookies_expired": False}
         killer = threading.Thread(target=self._watch_cancel, daemon=True)
         killer.start()
@@ -681,7 +776,7 @@ def cookies_file_status(path: str) -> dict:
     YouTube login, and when that login's cookies expire."""
     out = {"file": str(path), "exists": False, "count": 0, "youtube_session": False, "expires": None,
            "expired": False, "mtime": None}
-    p = Path(path).expanduser()
+    p = expand_user(path)
     try:
         st = p.stat()
         if not p.is_file():
@@ -885,8 +980,7 @@ def analyze(url: str, preset: dict, cancel: threading.Event | None = None) -> di
             args += ["--js-runtimes", f"deno:{deno}"]
         if with_cookies:
             args += cookie_args(preset)
-        proc = subprocess.Popen(args + ["--", url], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE, env=tools.child_env(), creationflags=CREATE_NO_WINDOW)
+        proc = tools.popen(args + ["--", url], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
             out, err = proc.communicate(timeout=300)
         except subprocess.TimeoutExpired:
@@ -953,8 +1047,7 @@ def list_ids(url: str, preset: dict, cancel: threading.Event) -> list[str]:
     deno = tools.find("deno")
     if deno:
         args += ["--js-runtimes", f"deno:{deno}"]
-    proc = subprocess.Popen(args + ["--", url], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, env=tools.child_env(), creationflags=CREATE_NO_WINDOW)
+    proc = tools.popen(args + ["--", url], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
         out, err = proc.communicate(timeout=1200)
     except subprocess.TimeoutExpired:
@@ -986,8 +1079,7 @@ def list_entries(url: str, preset: dict) -> list[tuple[str, str]]:
     args = [str(exe), "--flat-playlist", "--print", "%(ie_key)s %(id)s", "--no-warnings"]
     if preset["cookies_mode"] == "always" or is_private_list(url):
         args += cookie_args(preset)
-    proc = subprocess.Popen(args + ["--", url], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, env=tools.child_env(), creationflags=CREATE_NO_WINDOW)
+    proc = tools.popen(args + ["--", url], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
         out, err = proc.communicate(timeout=1200)
     except subprocess.TimeoutExpired:
@@ -1100,6 +1192,6 @@ def is_media_folder(d: Path) -> bool:
 
 def check_folder(preset: dict, root: Path) -> str | None:
     d = destination(preset, root)
-    if is_inside(d, app_dir()):
+    if is_private(d, app_dir()):
         return "La carpeta del preset no puede estar dentro de los datos privados de Bakin."
     return None

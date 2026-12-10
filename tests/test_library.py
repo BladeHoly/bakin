@@ -1,5 +1,6 @@
 """The library (bakin.library + bakin.service): reads what is on disk."""
 
+import json
 import os
 import struct
 from pathlib import Path
@@ -304,14 +305,17 @@ def test_a_downloading_songs_cover_is_not_a_photo(tmp_path, monkeypatch):
     service.save_settings({**service.load_settings(), "out_dir": str(root)})
     names = sorted(i["name"] for i in service.Service().library_items({"kinds": ["image"]}, 0, 50)["items"])
     assert names == ["wallhaven-abc123.jpg"]  # a music folder's pictures are covers, all of them
-    # in the user's own folders nothing is hidden
+    # a folder of the user's that is mostly pictures shows them all, a song's cover too (C970
+    # replaced C920's «named like a song»: a folder is Música's or Imágenes', not each file)
     mine = tmp_path / "Mis cosas"
     mine.mkdir()
     (mine / "tapa.jpg").write_bytes(jpeg_bytes(40, 40))
     (mine / "tapa.mp3").write_bytes(b"\0" * 100)
+    (mine / "playa.jpg").write_bytes(jpeg_bytes(40, 40))
     svc = service.Service()
     svc.library_add_folder(str(mine))
-    assert "tapa.jpg" in [i["name"] for i in svc.library_items({"kinds": ["image"]}, 0, 50)["items"]]
+    names = [i["name"] for i in svc.library_items({"kinds": ["image"]}, 0, 50)["items"]]
+    assert "playa.jpg" in names and "tapa.jpg" in names
 
 
 def test_music_sorts_both_ways_with_empty_values_last():
@@ -326,3 +330,39 @@ def test_music_sorts_both_ways_with_empty_values_last():
     assert ids("title") == ["b", "a", "c"] and ids("title_desc") == ["a", "b", "c"]     # no title: last, both ways
     assert ids("artist") == ["c", "a", "b"] and ids("artist_desc") == ["a", "c", "b"]
     assert ids("duration_asc") == ["b", "a", "c"] and ids("duration") == ["a", "b", "c"]  # no length: last
+
+
+def test_a_folder_added_from_musica_keeps_only_its_songs_and_a_music_subfolder_too(tmp_path):
+    """QA C970, engine side (bakin-core: the test of the same name)."""
+    dl = tmp_path / "dl"
+    dl.mkdir()
+    service.save_settings({**service.load_settings(), "out_dir": str(dl)})
+    disco = tmp_path / "Discos"
+    disco.mkdir()
+    (disco / "a.mp3").write_bytes(b"\0" * 100)
+    for i in range(4):
+        (disco / f"scan-{i}.jpg").write_bytes(jpeg_bytes(40, 40))
+    cosas = tmp_path / "Cosas"
+    (cosas / "Music" / "Cover").mkdir(parents=True)
+    (cosas / "Fotos").mkdir()
+    (cosas / "Music" / "b.mp3").write_bytes(b"\0" * 100)
+    (cosas / "Music" / "Cover" / "big.jpg").write_bytes(jpeg_bytes(40, 40))
+    (cosas / "Fotos" / "yo.jpg").write_bytes(jpeg_bytes(40, 40))
+    from bakin.paths import app_dir
+    (app_dir() / "media.json").write_text(json.dumps({"presets": [{"folder": str(cosas / "Music"), "mode": "audio"}]}),
+                                         encoding="utf-8")
+    svc = service.Service()
+    assert svc.library_add_folder(str(disco), "music")["ok"]
+    assert svc.library_add_folder(str(cosas))["ok"]
+    todo = {"kinds": ["image", "video", "other"]}
+    assert [i["name"] for i in svc.library_items(todo, 0, 50)["items"]] == ["yo.jpg"]
+    assert svc.library_overview()["photos"] == 1
+    assert sorted(i["name"] for i in svc.library_items({"kinds": ["audio"]}, 0, 50)["items"]) == ["a.mp3", "b.mp3"]
+    # added before Bakin remembered where: mostly songs, so Música's
+    old = tmp_path / "Viejo"
+    old.mkdir()
+    for n in ("1.mp3", "2.mp3"):
+        (old / n).write_bytes(b"\0" * 100)
+    (old / "folder.jpg").write_bytes(jpeg_bytes(40, 40))
+    svc.library_add_folder(str(old))
+    assert svc.library_overview()["photos"] == svc.library_items(todo, 0, 50)["total"] == 1

@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "items": {
+  "Populares/NEW_01.jpg": {
+   "fav": true,
+   "tags": [
+    "Cosplay",
+    "rosa «ñ»"
+   ]
+  },
+  "nuevo/ß.png": {
+   "fav": true
+  },
+  "nuevo/x.png": {
+   "tags": [
+    "a\"b\\c\n"
+   ]
+  }
+ },
+ "deleted": {
+  "borrado.jpg": {
+   "at": "2026-11-07T00:00:00Z",
+   "size": 12
+  }
+ }
+}

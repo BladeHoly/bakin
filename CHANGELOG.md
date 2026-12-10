@@ -4,6 +4,21 @@ Resumen de los cambios de cada versión, la más nueva arriba. Bakin muestra
 desde aquí lo que cambió entre tu versión y la nueva cuando hay una
 actualización. Formato: `## <versión> — <fecha>` y una lista corta.
 
+## 1.0.0 — 2026-12-09
+
+- Bakin es ahora una app nativa de Windows, rehecha de cero: la misma Bakin que conoces, pero abre en menos de un segundo, con menos de 100 MB de memoria (antes podía pasar de 150). El modo mínimo pesa menos de 50 MB.
+- Las descargas, las conversiones, la biblioteca y los fondos corren dentro de Bakin, sin un motor aparte esperando: todo responde antes. Solo la búsqueda en YouTube Music y los nombres de Spotify usan un ayudante chico que se abre cuando hace falta y se cierra solo.
+- Apariencia: elige Sobrio (opaca, la más liviana), Vidrio o Cristal, o arma la tuya con «Personalizado» (transparencia, desenfoque y vidrio). Las instalaciones nuevas empiezan en Cristal; si ya usabas Bakin, se queda como la tenías.
+- Fondos de Wallhaven: tilda los que quieras en la selección y elige la medida para todos o para cada uno (la original, la de tus monitores, 4K, 1440p o 1080p) y si llena la pantalla o se ve entera. Desde Imágenes, «Volver a bajar en otra medida…» guarda la nueva al lado de la que ya tienes.
+- Limpiar títulos y artistas con MusicBrainz y buscar letras en LRCLIB: vienen apagados, te dicen qué se manda antes de buscar, lo que cambiaría tus tags queda para que lo revises y «Deshacer lo último» lo vuelve atrás.
+- Copia de seguridad: «Deshacer la última importación» deja todo como estaba antes de importar, y te avisa si algo cambió desde entonces.
+- En tu casa, en la app nueva: tu música en el celular por la red de casa, y los enlaces que mandas desde el teléfono van directo a la cola, con un aviso de Windows.
+- Instalador nuevo, por usuario y sin pedir permisos de administrador. Las actualizaciones se bajan solas, se instalan cuando dices (o al salir de Bakin), nunca con una descarga en curso, y si algo falla vuelven atrás.
+- Bakin tiene su ícono propio: en la ventana, la barra de tareas, el menú Inicio y la bandeja.
+- Ya no hace falta WebView2, y el motor de descargas en Python de la 0.24 ya no se instala: Bakin es un solo programa más el ayudante del catálogo.
+- Límites conocidos: los videos de Imágenes se abren con tu reproductor (todavía no se reproducen dentro del visor), y los lectores de pantalla (Narrador, NVDA) todavía se están probando.
+- Si tienes la 0.24: «Actualizar ahora» instala la 1.0 en la misma carpeta, encima de la anterior. Tus datos, ajustes, atajos, seguidos, presets, la cola y lo que estabas viendo siguen ahí, y los accesos del menú Inicio, el escritorio y la barra de tareas abren la Bakin nueva. La música se corta un momento mientras se actualiza; si algo falla a mitad, la 0.24 queda como estaba y vuelve a abrir.
+
 ## 0.24.1 — 2026-11-07
 
 - Tu sesión de YouTube desde el navegador, sin exportar nada: con la extensión de Bakin, clic derecho en su ícono › «Darle a Bakin mi sesión de YouTube». Sirve también con Brave, Chrome y Edge, que no dejan leer sus cookies de otra forma. Si ya tenías la extensión, tócale «Recargar» en la página de extensiones.

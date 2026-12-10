@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>quantity</title>
+<!-- gm-quantity as quantity.js builds it (the buttons around the input, disabled at the ends) -->
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/core/tokens.css">
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>.gm-quantity-step.x-hover { background: var(--gm-chip-fill-hover, rgb(255 255 255 / 0.16)); }
+gm-quantity > input.x-focus { outline: 0; border-radius: 6px; box-shadow: var(--gm-focus); }</style>
+</head>
+<body>
+<div class="row" style="align-items:center">
+  <gm-quantity><button type="button" class="gm-quantity-step" aria-label="Uno menos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input type="number" min="1" max="100" step="5" value="90" aria-label="Calidad de imagen" data-id="quantity-quality"><button type="button" class="gm-quantity-step" aria-label="Uno más" data-id="quantity-quality-more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></gm-quantity>
+  <gm-quantity><button type="button" class="gm-quantity-step" aria-label="Uno menos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input type="number" min="1" max="100" value="100" aria-label="Copias"><button type="button" class="gm-quantity-step" aria-label="Uno más" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></gm-quantity>
+  <gm-quantity><button type="button" class="gm-quantity-step" aria-label="Uno menos" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input type="number" min="1" max="8" value="2" aria-label="Hilos" disabled><button type="button" class="gm-quantity-step" aria-label="Uno más" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></gm-quantity>
+</div>
+<script src="kit.js"></script>
+</body>
+</html>

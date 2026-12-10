@@ -1,0 +1,18 @@
+{
+ "_v": 1,
+ "items": [],
+ "holds": {
+  "media": {
+   "until": null,
+   "reason": "429"
+  },
+  "wallhaven": {
+   "until": null,
+   "reason": "429"
+  },
+  "convert": {
+   "until": null,
+   "reason": "429"
+  }
+ }
+}

@@ -1,0 +1,42 @@
+[package]
+name = "bakin-proto-glass"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Throwaway 1.0 step-zero prototype (Z2): three glass modes, measured"
+
+# Standalone: joins no workspace.
+[workspace]
+
+[dependencies]
+gpui = { package = "gpui-pre", version = "=0.3.11", default-features = false, features = ["windows-manifest"] }
+# gpui-pre's Windows backend lives in gpui-pre-windows; gpui-pre-platform picks it.
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.11", default-features = false }
+raw-window-handle = "0.6"
+image = { version = "0.25", default-features = false, features = ["png"] }
+# Same windows-rs as gpui-pre-windows, so it builds once.
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_DirectComposition",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Performance",
+    "Win32_System_ProcessStatus",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[features]
+# Saves a PNG of GPUI's own frame (Window::render_to_image, test-support only). Measurements use
+# the build without it.
+shot = ["gpui/test-support", "gpui_platform/test-support"]
+
+[profile.release]
+debug = false

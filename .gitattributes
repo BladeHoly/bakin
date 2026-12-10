@@ -4,3 +4,8 @@
 *.ico binary
 *.icns binary
 *.jpg binary
+# Cross-test fixtures are compared byte for byte (Python writes JSON with CRLF on Windows)
+tests/fixtures/core/** -text
+tests/fixtures/music/** -text
+# The user's own icon art (Inkscape): kept byte for byte
+assets/brand/*.svg -text

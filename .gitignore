@@ -19,14 +19,17 @@ downloads/
 
 # Local config overrides
 config.toml
+# ...except cargo's workspace config: it puts the build where the packaging scripts look
+!desktop/.cargo/config.toml
 .env
 .env.*
 
-# Desktop shell (Tauri): dependencies, build output, generated schemas
+# The app: node tools (the updater signer), build output, the frozen catalogue engine
 desktop/node_modules/
-desktop/src-tauri/target/
-desktop/src-tauri/gen/
-desktop/src-tauri/engine-dist/
+desktop/target/
+desktop/engine-dist/
+# the Tauri shell's build folders, if an old checkout still has them
+desktop/src-tauri/
 
 # Python
 .venv/

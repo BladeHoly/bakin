@@ -5,6 +5,14 @@ songs picked go to the queue as links, like any other.
 Polite by default: a search only when asked (Enter), results kept 10 minutes and pages a day, the
 covers on disk, at most `HOURLY` catalogue requests an hour (Configuración can lift it), and a
 stop of an hour when YouTube says «too many requests» or asks if we're a bot.
+
+The pause, the hour's requests and the answers are kept on disk (`cache/`), not only in memory:
+the catalogue's engine (`bakin.catalog_engine`, PLAN-1.0 B4) leaves after a minute without calls,
+and coming back must neither forget YouTube's «wait» nor ask again what it already answered.
+
+A test copy (BAKIN_HOME) never goes online: it answers from a recorded catalogue
+(`BAKIN_FAKE_YTMUSIC`, or `ytmusic.json` in `BAKIN_NET_FIXTURES`), and without one every request
+fails as «no connection».
 """
 
 from __future__ import annotations
@@ -12,6 +20,8 @@ from __future__ import annotations
 import base64
 import hashlib
 import io
+import json
+import os
 import threading
 import time
 from collections import deque
@@ -24,6 +34,8 @@ SEARCH_TTL = 600
 PAGE_TTL = 86400
 HOURLY = 100
 COOLDOWN = 3600
+TIMEOUT = 15  # seconds per request: a slow site is said as one, not waited on for half a minute
+CACHE_MAX = 200
 THUMB_HOSTS = (".googleusercontent.com", ".ytimg.com", ".ggpht.com")
 
 
@@ -44,46 +56,181 @@ _client = None
 _cache: dict[tuple, tuple[float, object]] = {}
 _calls: deque[float] = deque()
 _paused_until = 0.0
+_loaded = False  # the pause and the hour's requests read from disk (once per data folder)
+
+
+def _test_copy() -> bool:
+    return bool(os.environ.get("BAKIN_HOME"))
+
+
+def recorded_file() -> Path | None:
+    """The recorded catalogue a test copy answers from, if any (never outside a test copy)."""
+    if not _test_copy():
+        return None
+    fake = os.environ.get("BAKIN_FAKE_YTMUSIC")
+    if fake:
+        return Path(fake)
+    fx = os.environ.get("BAKIN_NET_FIXTURES")
+    if fx and (Path(fx) / "ytmusic.json").is_file():
+        return Path(fx) / "ytmusic.json"
+    return None
 
 
 class _Recorded:
-    """The UI test's catalogue: answers from a saved JSON, never the network (only in a test
-    copy: BAKIN_HOME must be set too)."""
+    """A test copy's catalogue: answers from a saved JSON, never the network. Besides the plain
+    `search`/`artist`/`album`/`playlist` answers it can hold answers per query (`queries`, the
+    words as typed, case and spaces aside) and per id (`artists`, `albums`, `playlists`), and
+    failures (`errors`: a query or an id → `"timeout"`, `"offline"` or the error's text, like
+    «HTTP 429» or YouTube's «Sign in to confirm you're not a bot»)."""
 
-    def __init__(self, path: str):
-        import json
+    def __init__(self, path: str | Path):
         self.data = json.loads(Path(path).read_text(encoding="utf-8"))
+        self.calls = 0
+
+    def _ask(self, key: str) -> None:
+        self.calls += 1
+        err = (self.data.get("errors") or {}).get(key)
+        if not err:
+            return
+        import requests
+        if err == "timeout":
+            raise requests.Timeout("recorded: the site did not answer in time")
+        if err == "offline":
+            raise requests.ConnectionError("recorded: no connection")
+        raise Exception(err)
+
+    def _one(self, many: str, one: str, key: str, default=None):
+        self._ask(key)
+        got = (self.data.get(many) or {}).get(key)
+        if got is not None:
+            return got
+        if default is not None:
+            return self.data.get(one, default)
+        return self.data[one]
 
     def search(self, q, filter, limit, ignore_spelling):
+        key = " ".join(str(q).split()).casefold()
+        self._ask(key)
+        per_query = (self.data.get("queries") or {}).get(key)
+        if per_query is not None:
+            return per_query.get(filter, [])
         return self.data.get("search", {}).get(filter, [])
 
     def get_artist(self, browse_id):
-        return self.data["artist"]
+        return self._one("artists", "artist", browse_id)
 
     def get_album(self, browse_id):
-        return self.data["album"]
+        return self._one("albums", "album", browse_id)
 
     def get_playlist(self, playlist_id, limit):
-        return self.data.get("playlist", {"title": "", "tracks": []})
+        return self._one("playlists", "playlist", playlist_id, {"title": "", "tracks": []})
+
+
+def _session():
+    """requests' session for ytmusicapi: a shorter timeout than its 30 s; in a test copy, one that
+    never connects (the same «no connection» the user would see)."""
+    import requests
+
+    if _test_copy():
+        class NoNetwork(requests.Session):
+            def request(self, *a, **kw):
+                raise requests.ConnectionError("a test copy never goes online")
+        return NoNetwork()
+    s = requests.Session()
+    real = s.request
+    s.request = lambda *a, **kw: real(*a, **{"timeout": TIMEOUT, **kw})  # type: ignore[method-assign]
+    return s
 
 
 def _yt():
     global _client
-    import os
     with _lock:
         if _client is None:
-            fake = os.environ.get("BAKIN_FAKE_YTMUSIC")
-            if fake and os.environ.get("BAKIN_HOME"):
-                _client = _Recorded(fake)
+            recorded = recorded_file()
+            if recorded is not None:
+                _client = _Recorded(recorded)
             else:
                 from ytmusicapi import YTMusic
-                _client = YTMusic()  # in English: with language="es" its parsers find no results (1.12.3)
+                # in English: with language="es" its parsers find no results (1.12.3)
+                _client = YTMusic(requests_session=_session())
         return _client
+
+
+# ------------------------------------------------------- what survives the engine leaving
+
+def _limits_file() -> Path:
+    return app_dir() / "cache" / "catalog-limits.json"
+
+
+def _cache_dir() -> Path:
+    return app_dir() / "cache" / "catalog"
+
+
+def _write_atomic(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _load_limits(now: float) -> None:
+    """YouTube's pause and the hour's requests from the last engine (call with `_lock` held)."""
+    global _loaded, _paused_until
+    if _loaded:
+        return
+    _loaded = True
+    try:
+        d = json.loads(_limits_file().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    if not isinstance(d, dict):
+        return
+    try:
+        _paused_until = max(_paused_until, min(float(d.get("paused_until") or 0), now + COOLDOWN))
+    except (TypeError, ValueError):
+        pass
+    old = [t for t in d.get("calls") or [] if isinstance(t, (int, float)) and 0 <= now - t < 3600]
+    merged = sorted(set(old) | set(_calls))
+    _calls.clear()
+    _calls.extend(merged)
+
+
+def _save_limits() -> None:
+    try:
+        _write_atomic(_limits_file(), json.dumps({"paused_until": _paused_until, "calls": list(_calls)}))
+    except OSError:
+        pass  # a full or read-only disk: the limits still hold in memory
+
+
+def _disk_name(key: tuple) -> Path:
+    return _cache_dir() / (hashlib.sha1(json.dumps(key, ensure_ascii=False).encode()).hexdigest() + ".json")
+
+
+def _disk_get(key: tuple, ttl: int, now: float):
+    try:
+        d = json.loads(_disk_name(key).read_text(encoding="utf-8"))
+        if list(d["key"]) == list(key) and 0 <= now - float(d["t"]) < ttl:
+            return float(d["t"]), d["value"]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None
+
+
+def _disk_put(key: tuple, now: float, value) -> None:
+    try:
+        _write_atomic(_disk_name(key), json.dumps({"key": key, "t": now, "value": value}, ensure_ascii=False, default=str))
+        files = list(_cache_dir().glob("*.json"))
+        if len(files) > CACHE_MAX:  # the oldest go, like the memory's
+            for f in sorted(files, key=lambda f: f.stat().st_mtime)[: len(files) - CACHE_MAX + 50]:
+                f.unlink(missing_ok=True)
+    except OSError:
+        pass
 
 
 def _spend(hourly: int, now: float) -> None:
     """One catalogue request against the hour's budget (0 = no limit)."""
     with _lock:
+        _load_limits(now)
         if _paused_until > now:
             raise Busy("YouTube pidió esperar: el catálogo vuelve en un rato.", _paused_until)
         while _calls and now - _calls[0] > 3600:
@@ -92,6 +239,7 @@ def _spend(hourly: int, now: float) -> None:
             until = _calls[0] + 3600
             raise Busy(f"Llegaste al tope de {hourly} búsquedas por hora (Configuración › Rendimiento).", until)
         _calls.append(now)
+        _save_limits()
 
 
 def _offline(exc: BaseException) -> bool:
@@ -105,9 +253,20 @@ def _offline(exc: BaseException) -> bool:
     return False
 
 
+def _slow(exc: BaseException) -> bool:
+    import requests
+    seen = exc
+    while seen is not None:
+        if isinstance(seen, (requests.Timeout, TimeoutError)):
+            return True
+        seen = seen.__cause__ or seen.__context__
+    return False
+
+
 def _blocked(exc: Exception) -> bool:
     text = f"{exc.__class__.__name__} {exc}".lower()
-    return any(w in text for w in ("429", "too many requests", "not a bot", "captcha", "sign in to confirm"))
+    return any(w in text for w in ("429", "too many requests", "not a bot", "captcha", "sign in to confirm",
+                                   "unusual traffic"))
 
 
 def _ask(key: tuple, ttl: int, hourly: int, fn):
@@ -118,6 +277,11 @@ def _ask(key: tuple, ttl: int, hourly: int, fn):
         hit = _cache.get(key)
         if hit and now - hit[0] < ttl:
             return hit[1]
+    disk = _disk_get(key, ttl, now)
+    if disk is not None:
+        with _lock:
+            _cache[key] = disk
+        return disk[1]
     _spend(hourly, now)
     try:
         value = fn()
@@ -125,25 +289,30 @@ def _ask(key: tuple, ttl: int, hourly: int, fn):
         if _blocked(exc):
             with _lock:
                 _paused_until = now + COOLDOWN
+                _save_limits()
             raise Busy("YouTube pidió esperar: el catálogo vuelve en una hora.", _paused_until) from exc
+        if _slow(exc):
+            raise CatalogError("YouTube Music está tardando demasiado en responder: prueba en un rato.") from exc
         if _offline(exc):
             raise CatalogError("No se pudo conectar con YouTube Music: revisa la conexión a internet.") from exc
         raise CatalogError("YouTube Music no respondió como se esperaba. Si sigue, actualiza Bakin.") from exc
     with _lock:
         _cache[key] = (now, value)
-        if len(_cache) > 200:  # the oldest go
+        if len(_cache) > CACHE_MAX:  # the oldest go
             for k in sorted(_cache, key=lambda k: _cache[k][0])[:50]:
                 del _cache[k]
+    _disk_put(key, now, value)
     return value
 
 
 def reset() -> None:  # tests
-    global _client, _paused_until
+    global _client, _paused_until, _loaded
     with _lock:
         _client = None
         _cache.clear()
         _calls.clear()
         _paused_until = 0.0
+        _loaded = False
 
 
 # ------------------------------------------------------------------ cards
@@ -197,7 +366,42 @@ def search(q: str, kind: str = "songs", hourly: int = HOURLY) -> list[dict]:
     raw = _ask(("search", q.casefold(), kind), SEARCH_TTL, hourly,
                lambda: _yt().search(q, filter=kind, limit=40, ignore_spelling=False))
     one = kind[:-1]
-    return [c for c in (card(r, one) for r in raw or []) if c]
+    return mark_same([c for c in (card(r, one) for r in raw or []) if c])
+
+
+_VIDEO_WORDS = ("official music video", "official video", "official audio", "official lyric video",
+                "lyric video", "video oficial", "audio oficial", "video lyrics", "lyrics", "letra",
+                "visualizer", "visualiser", "music video", "videoclip", "official", "oficial", "audio", "video")
+
+
+def _song_key(c: dict) -> tuple:
+    """A song as words: its title without «(Official Video)» and the like, its versions (a live or
+    a remix is another song), its first artist."""
+    from . import matching
+    title = matching._norm(c.get("title") or "")
+    for w in _VIDEO_WORDS:
+        title = f" {title} ".replace(f" {w} ", " ").strip()
+    artist = matching._norm((c.get("artist") or "").split(",")[0])
+    return " ".join(title.split()), artist, tuple(sorted(matching._versions(c.get("title") or "")))
+
+
+def mark_same(cards: list[dict]) -> list[dict]:
+    """The same song found more than once (the album's audio, its video, a lyric video…): every
+    copy but one gets `same_as` (the id of the one to prefer: the official audio if there is one).
+    Nothing is hidden: the window says it and lets the user pick either."""
+    groups: dict[tuple, list[dict]] = {}
+    for c in cards:
+        if c.get("kind") == "song" and c.get("title"):
+            groups.setdefault(_song_key(c), []).append(c)
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        main = next((c for c in group if c.get("official")), group[0])
+        for c in group:
+            d_main, d = main.get("duration"), c.get("duration")
+            if c is not main and (not d_main or not d or abs(float(d_main) - float(d)) <= 3):
+                c["same_as"] = main["id"]
+    return cards
 
 
 def artist(browse_id: str, hourly: int = HOURLY) -> dict:

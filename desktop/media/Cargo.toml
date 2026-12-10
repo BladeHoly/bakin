@@ -1,0 +1,27 @@
+[package]
+name = "bakin-media"
+version = "0.1.0"
+description = "Bakin's music in the shell process: the player, Windows' media controls (SMTC), cached covers and local lyrics (no UI)"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+# the player (src/player.rs): decoding, libopus for Opus, the Windows audio output and
+# resampling to the output's rate. Same versions and features the Tauri shell had.
+symphonia = { version = "0.6.1", default-features = false, features = ["mp3", "aac", "isomp4", "flac", "vorbis", "ogg", "wav", "pcm"] }
+symphonia-adapter-libopus = "0.3"
+cpal = "0.18"
+rubato = "5"
+audioadapter-buffers = "5.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# the covers' cache names (covers.rs) and the local lyrics' file names (lyrics.rs)
+sha1_smol = "1"
+# the Development Performance Telemetry (bakin_core::perf, off by default): time to start
+# playing, opening the next song, underruns
+bakin-core = { path = "../core", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+# the decoder thread's priority (player.rs); media keys and the Windows media overlay (smtc.rs)
+windows = { version = "0.62", features = ["Media", "Foundation", "Storage_Streams", "Win32_Foundation", "Win32_System_WinRT", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }

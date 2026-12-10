@@ -101,9 +101,8 @@ def measure(path: Path, cancel: threading.Event | None = None) -> dict | None:
     cmd = [str(ffmpeg), "-nostdin", "-hide_banner", "-nostats", "-i", str(path), "-map", "0:a:0",
            "-af", "ebur128=peak=true:framelog=quiet", "-f", "null", "-"]
     try:
-        proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-                                env=tools.child_env(),
-                                creationflags=tools.CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS)
+        proc = tools.popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                           creationflags=BELOW_NORMAL_PRIORITY_CLASS)
     except OSError:
         return None
     deadline = time.monotonic() + TIMEOUT

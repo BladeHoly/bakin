@@ -3,6 +3,7 @@
 import json
 import threading
 import time
+from pathlib import Path
 
 import pytest
 
@@ -222,3 +223,111 @@ def test_cancel_current_keeps_the_queue(svc, monkeypatch):
     a._current = a._queue.pop(0)
     assert a.cancel_current() == {"ok": True}
     assert a._cancel.is_set() and len(a._queue) == 1      # the next one still waits
+
+
+# ------------------------------------------------- the queue in the shell (PLAN-1.0 α5, Q1/Q6)
+
+FIXTURE = Path(__file__).parent / "fixtures" / "core" / "queue" / "queue-python.json"
+
+
+def _fixture_queue(svc, tmp_path):
+    """The queue the Rust side's test reads (desktop/core/tests/queue.rs): one of each kind, held."""
+    from bakin import wallhaven
+    a = svc()
+    wav = tmp_path / "tema.wav"
+    wav.write_bytes(b"RIFF")
+    assert a.start("download", "https://www.youtube.com/watch?v=aaaaaaaaaaa", {"preset": "bimusic"})["ok"]
+    with a._lock:
+        assert a._start_media("https://www.youtube.com/watch?v=bbbbbbbbbbb", {}, retry_on_partial=True,
+                              title="Mejorar: b.opus → OPUS",
+                              replaces={"id": "md:Música|b.opus", "path": r"D:\Bajadas\Música\b.opus", "yt_id": "bbbbbbbbbbb"})["ok"]
+    assert a.start("download", mediadl.LIKED_MUSIC_URL, {"preset": "biliked"})["ok"]
+    assert a.wallhaven_download({"type": "search", "filters": {"q": "gatos ñandú"}, "limit": 12})["ok"]
+    monkey_convert_ok = a.convert_start([str(wav)], {"target": "mp3"})
+    assert monkey_convert_ok["ok"], monkey_convert_ok
+    for i in a._queue:
+        if "root" in i:
+            i["root"] = Path(r"D:\Bajadas")
+    a.pause_queue("Se llegó al límite diario (prueba).", until=1800003600.5, scope="media")
+    a._save_queue(force=True)
+    text = (service.app_dir() / "queue.json").read_text(encoding="utf-8")
+    return text.replace(json.dumps(str(wav))[1:-1], "@WAV@"), wav
+
+
+def test_queue_fixture_is_what_python_writes(svc, monkeypatch, tmp_path):
+    # BAKIN_UPDATE_FIXTURES=1 writes it again (then cargo test -p bakin-core checks Rust against it)
+    import os
+    monkeypatch.setattr(service, "tools_missing_ffmpeg", lambda: False)
+    no_worker(monkeypatch)
+    text, _ = _fixture_queue(svc, tmp_path)
+    if os.environ.get("BAKIN_UPDATE_FIXTURES") == "1":
+        FIXTURE.parent.mkdir(parents=True, exist_ok=True)
+        FIXTURE.write_text(text, encoding="utf-8", newline="")
+    assert text == FIXTURE.read_text(encoding="utf-8")
+
+
+def test_a_queue_saved_by_rust_comes_back_byte_for_byte(svc, monkeypatch, tmp_path):
+    # the fixture is also what Rust writes (queue.rs: a_python_queue_comes_back_byte_for_byte);
+    # Python loads it and saves the same bytes
+    no_worker(monkeypatch)
+    wav = tmp_path / "tema.wav"
+    wav.write_bytes(b"RIFF")
+    text = FIXTURE.read_text(encoding="utf-8").replace("@WAV@", json.dumps(str(wav))[1:-1])
+    (service.app_dir() / "queue.json").write_text(text, encoding="utf-8")
+    a = svc()
+    assert [i["kind"] for i in a._queue] == ["wallhaven", "convert", "media", "media", "expand"]
+    assert a._holds["media"]["until"] == 1800003600.5
+    a._save_queue(force=True)
+    assert (service.app_dir() / "queue.json").read_text(encoding="utf-8") == text
+
+
+def test_live_queue_round_trip_with_rust(svc, monkeypatch, tmp_path):
+    # bakin-core-probe loads and saves: a queue Python wrote, and one it wrote, back in Python
+    import shutil
+    import subprocess
+    if shutil.which("cargo") is None:
+        pytest.skip("cargo isn't installed: cargo test -p bakin-core covers the fixture")
+    desktop = Path(__file__).parent.parent / "desktop"
+    subprocess.run(["cargo", "build", "-q", "-p", "bakin-core", "--bin", "bakin-core-probe"], cwd=desktop, check=True)
+    probe = desktop / "target" / "debug" / "bakin-core-probe.exe"
+    monkeypatch.setattr(service, "tools_missing_ffmpeg", lambda: False)
+    no_worker(monkeypatch)
+    text, wav = _fixture_queue(svc, tmp_path)
+    real = text.replace("@WAV@", json.dumps(str(wav))[1:-1])
+    src, out = tmp_path / "py.json", tmp_path / "rs.json"
+    src.write_text(real, encoding="utf-8")
+    subprocess.run([str(probe), "queue", str(src), str(out)], check=True)
+    assert out.read_text(encoding="utf-8") == real
+    (service.app_dir() / "queue.json").write_text(out.read_text(encoding="utf-8"), encoding="utf-8")
+    b = svc()
+    b._save_queue(force=True)
+    assert (service.app_dir() / "queue.json").read_text(encoding="utf-8") == real
+
+
+def test_follows_are_prepared_before_they_are_saved(svc):
+    a = svc()
+    r = a.follow_prepare("https://www.youtube.com/@canal", "bimusic", 48)
+    assert r["ok"] and r["follow"]["preset"] == "bimusic" and r["follow"]["every_hours"] == 48
+    assert not (service.app_dir() / "follows.json").exists()
+    assert not a.follow_prepare("no es un enlace")["ok"]
+    r = a.wallhaven_follow_prepare({"type": "search", "filters": {"q": "gatos"}}, 12)
+    assert r["ok"] and r["follow"]["kind"] == "wallhaven" and r["follow"]["url"].startswith("wallhaven:")
+    assert not a.wallhaven_follow_prepare({"type": "wallpaper", "id": "abcd"})["ok"]
+
+
+def test_the_fake_engine_downloads_a_wav_in_two_seconds(svc, monkeypatch, tmp_path):
+    # PLAN-1.0 Q6 (C12 in the smoke): BAKIN_FAKE_ENGINE=1 never runs yt-dlp
+    monkeypatch.setenv("BAKIN_FAKE_ENGINE", "1")
+    monkeypatch.setattr(tools, "missing", lambda required=None: ["yt-dlp"])  # not needed for the fake
+    monkeypatch.setattr(mediadl, "download", lambda *a, **k: pytest.fail("yt-dlp ran"))
+    no_worker(monkeypatch)
+    events = []
+    a = svc(events.append)
+    assert a.start("download", "https://www.youtube.com/watch?v=fakefake001", {"preset": "bimusic"})["ok"]
+    t0 = time.time()
+    assert a._run_media(a._queue.pop(0)) == "ok"
+    assert 1.5 < time.time() - t0 < 6
+    files = [e["path"] for e in events if e["kind"] == "media_file"]
+    assert len(files) == 1 and files[0].endswith(".wav") and Path(files[0]).stat().st_size > 1000
+    fin = [e for e in events if e["kind"] == "finished"][-1]
+    assert fin["outcome"] == "ok" and fin["count"] == 1

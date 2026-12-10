@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from bakin import loudness, tools
+from conftest import REAL_LOCALAPPDATA  # the user's tools, read only (C910)
 
 SONG = """\
 Input #0, mp3, from 'song.mp3':
@@ -219,7 +220,7 @@ def test_measure_without_ffmpeg(monkeypatch, tmp_path):
 
 
 def _ffmpeg() -> str | None:
-    p = Path(os.environ.get("LOCALAPPDATA", "")) / "BakinData" / "tools" / "ffmpeg" / "ffmpeg.exe"
+    p = Path(REAL_LOCALAPPDATA) / "BakinData" / "tools" / "ffmpeg" / "ffmpeg.exe"
     return str(p) if p.is_file() else shutil.which("ffmpeg")
 
 

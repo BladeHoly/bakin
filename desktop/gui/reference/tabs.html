@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>tabs</title>
+<!-- gm-tabs' .gm-tablist (the droplet under the selected tab) and Bakin's view switch (gm-segmented material=frost, app.css 294-295) -->
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/core/tokens.css">
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* app.css 294-295 */
+.view-switch { flex: none; }
+.view-switch .gm-segment { position: relative; padding-inline: var(--sp-16); font-size: var(--fs-14); }
+</style>
+</head>
+<body>
+<div class="col" style="gap:16px; align-items:flex-start">
+  <div class="gm-tablist" role="tablist" style="margin-bottom:0">
+    <button class="gm-tab-button" role="tab" aria-selected="false">General</button>
+    <button class="gm-tab-button x-active" role="tab" aria-selected="true" data-id="tabs-music">Música</button>
+    <button class="gm-tab-button" role="tab" aria-selected="false">Imágenes</button>
+    <button class="gm-tab-button" role="tab" aria-selected="false">Descargas</button>
+  </div>
+  <gm-segmented class="view-switch" material="frost" role="radiogroup" aria-label="Vista">
+    <button class="gm-segment x-active" role="radio" aria-checked="true">Música</button>
+    <button class="gm-segment" role="radio" aria-checked="false">Imágenes</button>
+  </gm-segmented>
+</div>
+<script src="kit.js"></script>
+</body>
+</html>

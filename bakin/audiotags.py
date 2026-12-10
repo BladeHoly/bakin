@@ -109,6 +109,39 @@ def _first(tags, *names) -> str:
     return ""
 
 
+def _riff_info(path: Path) -> dict:
+    """A WAV's LIST/INFO text chunks ({"INAM": title, ...}), or {} if it has none."""
+    out = {}
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(12)
+            if len(head) < 12 or head[:4] != b"RIFF" or head[8:12] != b"WAVE":
+                return out
+            while True:
+                h = fh.read(8)
+                if len(h) < 8:
+                    break
+                cid, size = h[:4], int.from_bytes(h[4:], "little")
+                if cid == b"LIST" and size >= 4 and fh.read(4) == b"INFO":
+                    body = fh.read(min(size - 4, 1 << 16))
+                    i = 0
+                    while i + 8 <= len(body):
+                        k, n = body[i:i + 4].decode("latin-1"), int.from_bytes(body[i + 4:i + 8], "little")
+                        v = body[i + 8:i + 8 + n].split(b"\0", 1)[0]
+                        try:
+                            text = v.decode("utf-8")
+                        except UnicodeDecodeError:
+                            text = v.decode("latin-1")
+                        if text.strip():
+                            out.setdefault(k, text.strip())
+                        i += 8 + n + (n & 1)
+                    break
+                fh.seek(size + (size & 1) - (4 if cid == b"LIST" and size >= 4 else 0), 1)
+    except OSError:
+        pass
+    return out
+
+
 def _codec(f) -> str:
     name = type(f).__name__.lower()
     if name in ("mp3", "easymp3"):
@@ -128,7 +161,7 @@ def _codec(f) -> str:
 
 
 def read(path: Path) -> dict:
-    out = {"title": "", "artist": "", "album": "", "duration": None, "bitrate": None,
+    out = {"title": "", "artist": "", "album": "", "album_artist": "", "duration": None, "bitrate": None,
            "codec": path.suffix[1:].lower(), "lossless": False, "yt_id": None}
     m = ID_IN_NAME.search(path.stem)
     if m:
@@ -158,6 +191,13 @@ def read(path: Path) -> dict:
     out["title"] = _first(tags, "TIT2", "title", "\xa9nam", "TITLE")
     out["artist"] = _first(tags, "TPE1", "artist", "\xa9ART", "ARTIST", "TPE2", "albumartist", "aART")
     out["album"] = _first(tags, "TALB", "album", "\xa9alb", "ALBUM")
+    out["album_artist"] = _first(tags, "TPE2", "albumartist", "aART", "ALBUMARTIST")  # «Various Artists» (C921)
+    if out["codec"] == "pcm" and path.suffix.lower() == ".wav":
+        # ID3 first, then RIFF INFO (mutagen doesn't read it; the native core does, C635)
+        info = _riff_info(path)
+        for key, chunk in (("title", "INAM"), ("artist", "IART"), ("album", "IPRD")):
+            if not out[key]:
+                out[key] = info.get(chunk, "")
     if not out["yt_id"] and tags:
         try:
             values = [str(v) for v in (tags.values() if hasattr(tags, "values") else [])]

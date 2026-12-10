@@ -1,0 +1,112 @@
+{
+ "notas.mp3": {
+  "title": "",
+  "artist": "",
+  "album": "",
+  "album_artist": "",
+  "duration": null,
+  "bitrate": null,
+  "codec": "mp3",
+  "lossless": false,
+  "yt_id": null
+ },
+ "Nuevo [ccccccccccc].opus": {
+  "title": "Nuevo",
+  "artist": "Beta",
+  "album": "Dos",
+  "album_artist": "",
+  "duration": 1.0,
+  "bitrate": 203,
+  "codec": "opus",
+  "lossless": false,
+  "yt_id": "ccccccccccc"
+ },
+ "Onda.wav": {
+  "title": "Onda",
+  "artist": "Epsilon",
+  "album": "",
+  "album_artist": "",
+  "duration": 1.0,
+  "bitrate": 706,
+  "codec": "pcm",
+  "lossless": true,
+  "yt_id": null
+ },
+ "Perfecto.flac": {
+  "title": "Perfecto",
+  "artist": "Gamma",
+  "album": "",
+  "album_artist": "",
+  "duration": 1.0,
+  "bitrate": 124,
+  "codec": "flac",
+  "lossless": true,
+  "yt_id": null
+ },
+ "sin id.mp3": {
+  "title": "Suelto",
+  "artist": "Alfa",
+  "album": "",
+  "album_artist": "",
+  "duration": 1.0,
+  "bitrate": 128,
+  "codec": "mp3",
+  "lossless": false,
+  "yt_id": "bbbbbbbbbbb"
+ },
+ "sin tags.flac": {
+  "title": "",
+  "artist": "",
+  "album": "",
+  "album_artist": "",
+  "duration": 1.0,
+  "bitrate": 124,
+  "codec": "flac",
+  "lossless": true,
+  "yt_id": null
+ },
+ "Viejo.wma": {
+  "title": "Ventanas",
+  "artist": "",
+  "album": "",
+  "album_artist": "",
+  "duration": 1.0,
+  "bitrate": 128,
+  "codec": "asf",
+  "lossless": false,
+  "yt_id": null
+ },
+ "Vorbis.ogg": {
+  "title": "Ogg",
+  "artist": "Delta",
+  "album": "Tres",
+  "album_artist": "",
+  "duration": 1.0,
+  "bitrate": 80,
+  "codec": "vorbis",
+  "lossless": false,
+  "yt_id": null
+ },
+ "Zeta - Viejo [aaaaaaaaaaa].mp3": {
+  "title": "Viejo",
+  "artist": "Zeta",
+  "album": "Uno",
+  "album_artist": "",
+  "duration": 1.0,
+  "bitrate": 128,
+  "codec": "mp3",
+  "lossless": false,
+  "yt_id": "aaaaaaaaaaa"
+ },
+ "Ñandú – canción.m4a": {
+  "title": "Canción ñ ß",
+  "artist": "Ñandú",
+  "album": "Ríos",
+  "album_artist": "Ñandú",
+  "duration": 1.0,
+  "bitrate": 91,
+  "codec": "aac",
+  "lossless": false,
+  "yt_id": null
+ }
+}

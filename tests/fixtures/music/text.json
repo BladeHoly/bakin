@@ -1,0 +1,8234 @@
+{
+ "normalize": [
+  [
+   "Song (Official Video)",
+   "song"
+  ],
+  [
+   "Song [4K] (Lyrics)",
+   "song"
+  ],
+  [
+   "Song - Remastered 2009",
+   "song"
+  ],
+  [
+   "Song (Remix)",
+   "song remix"
+  ],
+  [
+   "Song (Live)",
+   "song live"
+  ],
+  [
+   "Song (Official Live Video)",
+   "song live"
+  ],
+  [
+   "Song [Slowed + Reverb]",
+   "song slowed reverb"
+  ],
+  [
+   "Song - Sped Up",
+   "song sped up"
+  ],
+  [
+   "Canción  de   AMOR!!",
+   "cancion de amor"
+  ],
+  [
+   "Song feat. Somebody",
+   "song"
+  ],
+  [
+   "Song (feat. Somebody) [Remix]",
+   "song remix"
+  ],
+  [
+   "Song (Part 2)",
+   "song part 2"
+  ],
+  [
+   "Song feat. X - Live",
+   "song live"
+  ],
+  [
+   "Straße (Audio)",
+   "strasse"
+  ],
+  [
+   "ΣΊΣΥΦΟΣ",
+   "σισυφοσ"
+  ],
+  [
+   "Ünïcödé — Tëst (Video Oficial)",
+   "unicode test"
+  ],
+  [
+   "夜に駆ける",
+   "夜に駆ける"
+  ],
+  [
+   "Song ft. B - Official Audio",
+   "song"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "  ",
+   ""
+  ],
+  [
+   "(Official Video)",
+   ""
+  ],
+  [
+   "Song (Taylor's Version)",
+   "song taylor s version"
+  ],
+  [
+   "Song - 2011 Remaster",
+   "song"
+  ],
+  [
+   "Song (En Vivo)",
+   "song en vivo"
+  ],
+  [
+   "Artist",
+   "artist"
+  ],
+  [
+   "Artist, B",
+   "artist b"
+  ],
+  [
+   "Artist & B",
+   "artist b"
+  ],
+  [
+   "Artist feat. B",
+   "artist"
+  ],
+  [
+   "Artist - Topic",
+   "artist topic"
+  ],
+  [
+   "Beyoncé",
+   "beyonce"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "The Band",
+   "the band"
+  ],
+  [
+   "Bad Bunny - Tití Me Preguntó (Official Video) [dQw4w9WgXcQ].opus",
+   "bad bunny titi me pregunto dqw4w9wgxcq opus"
+  ],
+  [
+   "Artist - Song [Unreleased1].opus",
+   "artist song unreleased1 opus"
+  ],
+  [
+   "Artist - Song [Instrumentl].opus",
+   "artist song instrumentl opus"
+  ],
+  [
+   "AC⧸DC - Back In Black [dQw4w9WgXcQ].opus",
+   "ac dc back in black dqw4w9wgxcq opus"
+  ],
+  [
+   "01 - Intro.flac",
+   "01 intro flac"
+  ],
+  [
+   "Song Title | Artist Name [dQw4w9WgXcQ].opus",
+   "song title artist name dqw4w9wgxcq opus"
+  ],
+  [
+   "QUEEN - BOHEMIAN RHAPSODY (OFFICIAL VIDEO) [dQw4w9WgXcQ].opus",
+   "queen bohemian rhapsody dqw4w9wgxcq opus"
+  ],
+  [
+   "YOASOBI「夜に駆ける」 Official Music Video [dQw4w9WgXcQ].opus",
+   "yoasobi 夜に駆ける official music video dqw4w9wgxcq opus"
+  ],
+  [
+   "Despacito (Remix) - Luis Fonsi [dQw4w9WgXcQ].opus",
+   "despacito remix luis fonsi dqw4w9wgxcq opus"
+  ],
+  [
+   "Artist feat. Guest - Song [dQw4w9WgXcQ].opus",
+   "artist song dqw4w9wgxcq opus"
+  ],
+  [
+   "Calvin Harris ft. Rihanna - This Is What You Came For.opus",
+   "calvin harris this is what you came for opus"
+  ],
+  [
+   "ROCKY II - EYE OF THE TIGER [dQw4w9WgXcQ].opus",
+   "rocky ii eye of the tiger dqw4w9wgxcq opus"
+  ],
+  [
+   "x.opus",
+   "x opus"
+  ],
+  [
+   "",
+   ""
+  ]
+ ],
+ "main_artist": [
+  [
+   "Artist",
+   "artist",
+   "artist"
+  ],
+  [
+   "Artist, B",
+   "artist",
+   "artist"
+  ],
+  [
+   "Artist & B",
+   "artist",
+   "artist"
+  ],
+  [
+   "Artist feat. B",
+   "artist",
+   "artist"
+  ],
+  [
+   "Artist - Topic",
+   "artist",
+   "artist - topic"
+  ],
+  [
+   "Beyoncé",
+   "beyonce",
+   "beyoncé"
+  ],
+  [
+   "",
+   "",
+   ""
+  ],
+  [
+   "The Band",
+   "the band",
+   "the band"
+  ],
+  [
+   "Song (Official Video)",
+   "song",
+   "song (official video)"
+  ],
+  [
+   "Song [4K] (Lyrics)",
+   "song",
+   "song [4k] (lyrics)"
+  ],
+  [
+   "Song - Remastered 2009",
+   "song",
+   "song - remastered 2009"
+  ],
+  [
+   "Song (Remix)",
+   "song remix",
+   "song (remix)"
+  ],
+  [
+   "Song (Live)",
+   "song live",
+   "song (live)"
+  ],
+  [
+   "Song (Official Live Video)",
+   "song live",
+   "song (official live video)"
+  ],
+  [
+   "Song [Slowed + Reverb]",
+   "song slowed reverb",
+   "song [slowed + reverb]"
+  ],
+  [
+   "Song - Sped Up",
+   "song sped up",
+   "song - sped up"
+  ],
+  [
+   "Canción  de   AMOR!!",
+   "cancion de amor",
+   "canción  de   amor!!"
+  ],
+  [
+   "Song feat. Somebody",
+   "song",
+   "song"
+  ],
+  [
+   "Song (feat. Somebody) [Remix]",
+   "song",
+   "song (feat. somebody) [remix]"
+  ],
+  [
+   "Song (Part 2)",
+   "song part 2",
+   "song (part 2)"
+  ],
+  [
+   "Song feat. X - Live",
+   "song",
+   "song"
+  ],
+  [
+   "Straße (Audio)",
+   "strasse",
+   "strasse (audio)"
+  ],
+  [
+   "ΣΊΣΥΦΟΣ",
+   "σισυφοσ",
+   "σίσυφοσ"
+  ],
+  [
+   "Ünïcödé — Tëst (Video Oficial)",
+   "unicode test",
+   "ünïcödé — tëst (video oficial)"
+  ],
+  [
+   "夜に駆ける",
+   "夜に駆ける",
+   "夜に駆ける"
+  ],
+  [
+   "Song ft. B - Official Audio",
+   "song",
+   "song"
+  ],
+  [
+   "",
+   "",
+   ""
+  ],
+  [
+   "  ",
+   "",
+   ""
+  ],
+  [
+   "(Official Video)",
+   "",
+   "(official video)"
+  ],
+  [
+   "Song (Taylor's Version)",
+   "song taylor s version",
+   "song (taylor's version)"
+  ],
+  [
+   "Song - 2011 Remaster",
+   "song",
+   "song - 2011 remaster"
+  ],
+  [
+   "Song (En Vivo)",
+   "song en vivo",
+   "song (en vivo)"
+  ]
+ ],
+ "dupes": {
+  "items": [
+   {
+    "id": "s0",
+    "name": "Bad Bunny - Tití Me Preguntó (Official Video) [dQw4w9WgXcQ].opus",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": null,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1000,
+    "mtime": 5000,
+    "fav": true,
+    "plays": 0,
+    "last_played": 1700000000,
+    "date": 1600000000,
+    "rel": "000.opus"
+   },
+   {
+    "id": "s1",
+    "name": "Artist, B - Song (Official Video).mp3",
+    "title": "Song (Official Video)",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1001,
+    "mtime": 4999,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "001.opus"
+   },
+   {
+    "id": "s2",
+    "name": "Artist & B - Song (Official Video).aac",
+    "title": "Song (Official Video)",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1002,
+    "mtime": 4998,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "002.opus"
+   },
+   {
+    "id": "s3",
+    "name": "AC⧸DC - Back In Black [dQw4w9WgXcQ].opus",
+    "title": "Song (Official Video)",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 190,
+    "size": 1003,
+    "mtime": 4997,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000003,
+    "date": 1600259200,
+    "rel": "003.opus"
+   },
+   {
+    "id": "s4",
+    "name": "Artist - Topic - Song (Official Video).vorbis",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1004,
+    "mtime": 4996,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "004.opus"
+   },
+   {
+    "id": "s5",
+    "name": "Beyoncé - Song (Official Video).wma",
+    "title": "Song (Official Video)",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1005,
+    "mtime": 4995,
+    "fav": true,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "005.opus"
+   },
+   {
+    "id": "s6",
+    "name": "QUEEN - BOHEMIAN RHAPSODY (OFFICIAL VIDEO) [dQw4w9WgXcQ].opus",
+    "title": "Song (Official Video)",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1006,
+    "mtime": 4994,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000006,
+    "date": 1600518400,
+    "rel": "006.opus"
+   },
+   {
+    "id": "s7",
+    "name": "The Band - Song (Official Video).mp3",
+    "title": "Song (Official Video)",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1007,
+    "mtime": 4993,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "007.opus"
+   },
+   {
+    "id": "s8",
+    "name": "Artist - Song [4K] (Lyrics).aac",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1008,
+    "mtime": 4992,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "008.opus"
+   },
+   {
+    "id": "s9",
+    "name": "Artist, B - Song [4K] (Lyrics).flac",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 160,
+    "size": 1009,
+    "mtime": 4991,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000009,
+    "date": 1600000000,
+    "rel": "009.opus"
+   },
+   {
+    "id": "s10",
+    "name": "Calvin Harris ft. Rihanna - This Is What You Came For.opus",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1010,
+    "mtime": 4990,
+    "fav": true,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "010.opus"
+   },
+   {
+    "id": "s11",
+    "name": "Artist feat. B - Song [4K] (Lyrics).wma",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": null,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1011,
+    "mtime": 4989,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "011.opus"
+   },
+   {
+    "id": "s12",
+    "name": "Artist - Topic - Song [4K] (Lyrics).opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1012,
+    "mtime": 4988,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000012,
+    "date": 1600259200,
+    "rel": "012.opus"
+   },
+   {
+    "id": "s13",
+    "name": "",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1013,
+    "mtime": 4987,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "013.opus"
+   },
+   {
+    "id": "s14",
+    "name": " - Song [4K] (Lyrics).aac",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1014,
+    "mtime": 4986,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "014.opus"
+   },
+   {
+    "id": "s15",
+    "name": "The Band - Song [4K] (Lyrics).flac",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 130,
+    "size": 1015,
+    "mtime": 4985,
+    "fav": true,
+    "plays": 3,
+    "last_played": 1700000015,
+    "date": 1600518400,
+    "rel": "015.opus"
+   },
+   {
+    "id": "s16",
+    "name": "Artist - Song - Remastered 2009.vorbis",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1016,
+    "mtime": 4984,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "016.opus"
+   },
+   {
+    "id": "s17",
+    "name": "AC⧸DC - Back In Black [dQw4w9WgXcQ].opus",
+    "title": "Song - Remastered 2009",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1017,
+    "mtime": 4983,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "017.opus"
+   },
+   {
+    "id": "s18",
+    "name": "Artist & B - Song - Remastered 2009.opus",
+    "title": "Song - Remastered 2009",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1018,
+    "mtime": 4982,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000018,
+    "date": 1600000000,
+    "rel": "018.opus"
+   },
+   {
+    "id": "s19",
+    "name": "Artist feat. B - Song - Remastered 2009.mp3",
+    "title": "Song - Remastered 2009",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1019,
+    "mtime": 4981,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "019.opus"
+   },
+   {
+    "id": "s20",
+    "name": "QUEEN - BOHEMIAN RHAPSODY (OFFICIAL VIDEO) [dQw4w9WgXcQ].opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1020,
+    "mtime": 4980,
+    "fav": true,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "020.opus"
+   },
+   {
+    "id": "s21",
+    "name": "Beyoncé - Song - Remastered 2009.flac",
+    "title": "Song - Remastered 2009",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 100,
+    "size": 1021,
+    "mtime": 4979,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000021,
+    "date": 1600259200,
+    "rel": "021.opus"
+   },
+   {
+    "id": "s22",
+    "name": " - Song - Remastered 2009.vorbis",
+    "title": "Song - Remastered 2009",
+    "artist": "",
+    "album": "",
+    "duration": null,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1022,
+    "mtime": 4978,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "022.opus"
+   },
+   {
+    "id": "s23",
+    "name": "Artist feat. Guest - Song [dQw4w9WgXcQ].opus",
+    "title": "Song - Remastered 2009",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1023,
+    "mtime": 4977,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "023.opus"
+   },
+   {
+    "id": "s24",
+    "name": "Calvin Harris ft. Rihanna - This Is What You Came For.opus",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1024,
+    "mtime": 4976,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000024,
+    "date": 1600518400,
+    "rel": "024.opus"
+   },
+   {
+    "id": "s25",
+    "name": "Artist, B - Song (Remix).mp3",
+    "title": "Song (Remix)",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1025,
+    "mtime": 4975,
+    "fav": true,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "025.opus"
+   },
+   {
+    "id": "s26",
+    "name": "Artist & B - Song (Remix).aac",
+    "title": "Song (Remix)",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1026,
+    "mtime": 4974,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "026.opus"
+   },
+   {
+    "id": "s27",
+    "name": "",
+    "title": "Song (Remix)",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 280,
+    "size": 1027,
+    "mtime": 4973,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000027,
+    "date": 1600000000,
+    "rel": "027.opus"
+   },
+   {
+    "id": "s28",
+    "name": "Artist - Topic - Song (Remix).vorbis",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1028,
+    "mtime": 4972,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "028.opus"
+   },
+   {
+    "id": "s29",
+    "name": "Beyoncé - Song (Remix).wma",
+    "title": "Song (Remix)",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1029,
+    "mtime": 4971,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "029.opus"
+   },
+   {
+    "id": "s30",
+    "name": "Artist - Song [Instrumentl].opus",
+    "title": "Song (Remix)",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1030,
+    "mtime": 4970,
+    "fav": true,
+    "plays": 0,
+    "last_played": 1700000030,
+    "date": 1600259200,
+    "rel": "030.opus"
+   },
+   {
+    "id": "s31",
+    "name": "The Band - Song (Remix).mp3",
+    "title": "Song (Remix)",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1031,
+    "mtime": 4969,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "031.opus"
+   },
+   {
+    "id": "s32",
+    "name": "Artist - Song (Live).aac",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1032,
+    "mtime": 4968,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "032.opus"
+   },
+   {
+    "id": "s33",
+    "name": "Artist, B - Song (Live).flac",
+    "title": "Song (Live)",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": null,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 250,
+    "size": 1033,
+    "mtime": 4967,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000033,
+    "date": 1600518400,
+    "rel": "033.opus"
+   },
+   {
+    "id": "s34",
+    "name": "QUEEN - BOHEMIAN RHAPSODY (OFFICIAL VIDEO) [dQw4w9WgXcQ].opus",
+    "title": "Song (Live)",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1034,
+    "mtime": 4966,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "034.opus"
+   },
+   {
+    "id": "s35",
+    "name": "Artist feat. B - Song (Live).wma",
+    "title": "Song (Live)",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1035,
+    "mtime": 4965,
+    "fav": true,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "035.opus"
+   },
+   {
+    "id": "s36",
+    "name": "Artist - Topic - Song (Live).opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1036,
+    "mtime": 4964,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000036,
+    "date": 1600000000,
+    "rel": "036.opus"
+   },
+   {
+    "id": "s37",
+    "name": "Artist feat. Guest - Song [dQw4w9WgXcQ].opus",
+    "title": "Song (Live)",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1037,
+    "mtime": 4963,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "037.opus"
+   },
+   {
+    "id": "s38",
+    "name": " - Song (Live).aac",
+    "title": "Song (Live)",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1038,
+    "mtime": 4962,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "038.opus"
+   },
+   {
+    "id": "s39",
+    "name": "The Band - Song (Live).flac",
+    "title": "Song (Live)",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 220,
+    "size": 1039,
+    "mtime": 4961,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000039,
+    "date": 1600259200,
+    "rel": "039.opus"
+   },
+   {
+    "id": "s40",
+    "name": "Artist - Song (Official Live Video).vorbis",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1040,
+    "mtime": 4960,
+    "fav": true,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "040.opus"
+   },
+   {
+    "id": "s41",
+    "name": "",
+    "title": "Song (Official Live Video)",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1041,
+    "mtime": 4959,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "041.opus"
+   },
+   {
+    "id": "s42",
+    "name": "Artist & B - Song (Official Live Video).opus",
+    "title": "Song (Official Live Video)",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1042,
+    "mtime": 4958,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000042,
+    "date": 1600518400,
+    "rel": "042.opus"
+   },
+   {
+    "id": "s43",
+    "name": "Artist feat. B - Song (Official Live Video).mp3",
+    "title": "Song (Official Live Video)",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1043,
+    "mtime": 4957,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "043.opus"
+   },
+   {
+    "id": "s44",
+    "name": "Artist - Song [Instrumentl].opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": null,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1044,
+    "mtime": 4956,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "044.opus"
+   },
+   {
+    "id": "s45",
+    "name": "Beyoncé - Song (Official Live Video).flac",
+    "title": "Song (Official Live Video)",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 190,
+    "size": 1045,
+    "mtime": 4955,
+    "fav": true,
+    "plays": 3,
+    "last_played": 1700000045,
+    "date": 1600000000,
+    "rel": "045.opus"
+   },
+   {
+    "id": "s46",
+    "name": " - Song (Official Live Video).vorbis",
+    "title": "Song (Official Live Video)",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1046,
+    "mtime": 4954,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "046.opus"
+   },
+   {
+    "id": "s47",
+    "name": "Song Title | Artist Name [dQw4w9WgXcQ].opus",
+    "title": "Song (Official Live Video)",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1047,
+    "mtime": 4953,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "047.opus"
+   },
+   {
+    "id": "s48",
+    "name": "QUEEN - BOHEMIAN RHAPSODY (OFFICIAL VIDEO) [dQw4w9WgXcQ].opus",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1048,
+    "mtime": 4952,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000048,
+    "date": 1600259200,
+    "rel": "048.opus"
+   },
+   {
+    "id": "s49",
+    "name": "Artist, B - Song [Slowed + Reverb].mp3",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1049,
+    "mtime": 4951,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "049.opus"
+   },
+   {
+    "id": "s50",
+    "name": "Artist & B - Song [Slowed + Reverb].aac",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1050,
+    "mtime": 4950,
+    "fav": true,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "050.opus"
+   },
+   {
+    "id": "s51",
+    "name": "Artist feat. Guest - Song [dQw4w9WgXcQ].opus",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 160,
+    "size": 1051,
+    "mtime": 4949,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000051,
+    "date": 1600518400,
+    "rel": "051.opus"
+   },
+   {
+    "id": "s52",
+    "name": "Artist - Topic - Song [Slowed + Reverb].vorbis",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1052,
+    "mtime": 4948,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "052.opus"
+   },
+   {
+    "id": "s53",
+    "name": "Beyoncé - Song [Slowed + Reverb].wma",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1053,
+    "mtime": 4947,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "053.opus"
+   },
+   {
+    "id": "s54",
+    "name": "x.opus",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1054,
+    "mtime": 4946,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000054,
+    "date": 1600000000,
+    "rel": "054.opus"
+   },
+   {
+    "id": "s55",
+    "name": "The Band - Song [Slowed + Reverb].mp3",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": null,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1055,
+    "mtime": 4945,
+    "fav": true,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "055.opus"
+   },
+   {
+    "id": "s56",
+    "name": "Artist - Song - Sped Up.aac",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1056,
+    "mtime": 4944,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "056.opus"
+   },
+   {
+    "id": "s57",
+    "name": "Artist, B - Song - Sped Up.flac",
+    "title": "Song - Sped Up",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 130,
+    "size": 1057,
+    "mtime": 4943,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000057,
+    "date": 1600259200,
+    "rel": "057.opus"
+   },
+   {
+    "id": "s58",
+    "name": "Artist - Song [Instrumentl].opus",
+    "title": "Song - Sped Up",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1058,
+    "mtime": 4942,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "058.opus"
+   },
+   {
+    "id": "s59",
+    "name": "Artist feat. B - Song - Sped Up.wma",
+    "title": "Song - Sped Up",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1059,
+    "mtime": 4941,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "059.opus"
+   },
+   {
+    "id": "s60",
+    "name": "Artist - Topic - Song - Sped Up.opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1060,
+    "mtime": 4940,
+    "fav": true,
+    "plays": 0,
+    "last_played": 1700000060,
+    "date": 1600518400,
+    "rel": "060.opus"
+   },
+   {
+    "id": "s61",
+    "name": "Song Title | Artist Name [dQw4w9WgXcQ].opus",
+    "title": "Song - Sped Up",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1061,
+    "mtime": 4939,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "061.opus"
+   },
+   {
+    "id": "s62",
+    "name": " - Song - Sped Up.aac",
+    "title": "Song - Sped Up",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1062,
+    "mtime": 4938,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "062.opus"
+   },
+   {
+    "id": "s63",
+    "name": "The Band - Song - Sped Up.flac",
+    "title": "Song - Sped Up",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 100,
+    "size": 1063,
+    "mtime": 4937,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000063,
+    "date": 1600000000,
+    "rel": "063.opus"
+   },
+   {
+    "id": "s64",
+    "name": "Artist - Canción  de   AMOR!!.vorbis",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1064,
+    "mtime": 4936,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "064.opus"
+   },
+   {
+    "id": "s65",
+    "name": "Artist feat. Guest - Song [dQw4w9WgXcQ].opus",
+    "title": "Canción  de   AMOR!!",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1065,
+    "mtime": 4935,
+    "fav": true,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "065.opus"
+   },
+   {
+    "id": "s66",
+    "name": "Artist & B - Canción  de   AMOR!!.opus",
+    "title": "Canción  de   AMOR!!",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": null,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1066,
+    "mtime": 4934,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000066,
+    "date": 1600259200,
+    "rel": "066.opus"
+   },
+   {
+    "id": "s67",
+    "name": "Artist feat. B - Canción  de   AMOR!!.mp3",
+    "title": "Canción  de   AMOR!!",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1067,
+    "mtime": 4933,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "067.opus"
+   },
+   {
+    "id": "s68",
+    "name": "x.opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1068,
+    "mtime": 4932,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "068.opus"
+   },
+   {
+    "id": "s69",
+    "name": "Beyoncé - Canción  de   AMOR!!.flac",
+    "title": "Canción  de   AMOR!!",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 280,
+    "size": 1069,
+    "mtime": 4931,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000069,
+    "date": 1600518400,
+    "rel": "069.opus"
+   },
+   {
+    "id": "s70",
+    "name": " - Canción  de   AMOR!!.vorbis",
+    "title": "Canción  de   AMOR!!",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1070,
+    "mtime": 4930,
+    "fav": true,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "070.opus"
+   },
+   {
+    "id": "s71",
+    "name": "Artist - Song [Unreleased1].opus",
+    "title": "Canción  de   AMOR!!",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1071,
+    "mtime": 4929,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "071.opus"
+   },
+   {
+    "id": "s72",
+    "name": "Artist - Song [Instrumentl].opus",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1072,
+    "mtime": 4928,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000072,
+    "date": 1600000000,
+    "rel": "072.opus"
+   },
+   {
+    "id": "s73",
+    "name": "Artist, B - Song feat. Somebody.mp3",
+    "title": "Song feat. Somebody",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1073,
+    "mtime": 4927,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "073.opus"
+   },
+   {
+    "id": "s74",
+    "name": "Artist & B - Song feat. Somebody.aac",
+    "title": "Song feat. Somebody",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1074,
+    "mtime": 4926,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "074.opus"
+   },
+   {
+    "id": "s75",
+    "name": "Song Title | Artist Name [dQw4w9WgXcQ].opus",
+    "title": "Song feat. Somebody",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 250,
+    "size": 1075,
+    "mtime": 4925,
+    "fav": true,
+    "plays": 3,
+    "last_played": 1700000075,
+    "date": 1600259200,
+    "rel": "075.opus"
+   },
+   {
+    "id": "s76",
+    "name": "Artist - Topic - Song feat. Somebody.vorbis",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1076,
+    "mtime": 4924,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "076.opus"
+   },
+   {
+    "id": "s77",
+    "name": "Beyoncé - Song feat. Somebody.wma",
+    "title": "Song feat. Somebody",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": null,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1077,
+    "mtime": 4923,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "077.opus"
+   },
+   {
+    "id": "s78",
+    "name": "Despacito (Remix) - Luis Fonsi [dQw4w9WgXcQ].opus",
+    "title": "Song feat. Somebody",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1078,
+    "mtime": 4922,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000078,
+    "date": 1600518400,
+    "rel": "078.opus"
+   },
+   {
+    "id": "s79",
+    "name": "The Band - Song feat. Somebody.mp3",
+    "title": "Song feat. Somebody",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1079,
+    "mtime": 4921,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "079.opus"
+   },
+   {
+    "id": "s80",
+    "name": "Artist - Song (feat. Somebody) [Remix].aac",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1080,
+    "mtime": 4920,
+    "fav": true,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "080.opus"
+   },
+   {
+    "id": "s81",
+    "name": "Artist, B - Song (feat. Somebody) [Remix].flac",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 220,
+    "size": 1081,
+    "mtime": 4919,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000081,
+    "date": 1600000000,
+    "rel": "081.opus"
+   },
+   {
+    "id": "s82",
+    "name": "x.opus",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1082,
+    "mtime": 4918,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "082.opus"
+   },
+   {
+    "id": "s83",
+    "name": "Artist feat. B - Song (feat. Somebody) [Remix].wma",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1083,
+    "mtime": 4917,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "083.opus"
+   },
+   {
+    "id": "s84",
+    "name": "Artist - Topic - Song (feat. Somebody) [Remix].opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1084,
+    "mtime": 4916,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000084,
+    "date": 1600259200,
+    "rel": "084.opus"
+   },
+   {
+    "id": "s85",
+    "name": "Artist - Song [Unreleased1].opus",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1085,
+    "mtime": 4915,
+    "fav": true,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "085.opus"
+   },
+   {
+    "id": "s86",
+    "name": " - Song (feat. Somebody) [Remix].aac",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1086,
+    "mtime": 4914,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "086.opus"
+   },
+   {
+    "id": "s87",
+    "name": "The Band - Song (feat. Somebody) [Remix].flac",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 190,
+    "size": 1087,
+    "mtime": 4913,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000087,
+    "date": 1600518400,
+    "rel": "087.opus"
+   },
+   {
+    "id": "s88",
+    "name": "Artist - Song (Part 2).vorbis",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": null,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1088,
+    "mtime": 4912,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "088.opus"
+   },
+   {
+    "id": "s89",
+    "name": "Song Title | Artist Name [dQw4w9WgXcQ].opus",
+    "title": "Song (Part 2)",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1089,
+    "mtime": 4911,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "089.opus"
+   },
+   {
+    "id": "s90",
+    "name": "Artist & B - Song (Part 2).opus",
+    "title": "Song (Part 2)",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1090,
+    "mtime": 4910,
+    "fav": true,
+    "plays": 0,
+    "last_played": 1700000090,
+    "date": 1600000000,
+    "rel": "090.opus"
+   },
+   {
+    "id": "s91",
+    "name": "Artist feat. B - Song (Part 2).mp3",
+    "title": "Song (Part 2)",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1091,
+    "mtime": 4909,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "091.opus"
+   },
+   {
+    "id": "s92",
+    "name": "Despacito (Remix) - Luis Fonsi [dQw4w9WgXcQ].opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1092,
+    "mtime": 4908,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "092.opus"
+   },
+   {
+    "id": "s93",
+    "name": "Beyoncé - Song (Part 2).flac",
+    "title": "Song (Part 2)",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 160,
+    "size": 1093,
+    "mtime": 4907,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000093,
+    "date": 1600259200,
+    "rel": "093.opus"
+   },
+   {
+    "id": "s94",
+    "name": " - Song (Part 2).vorbis",
+    "title": "Song (Part 2)",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1094,
+    "mtime": 4906,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "094.opus"
+   },
+   {
+    "id": "s95",
+    "name": "ROCKY II - EYE OF THE TIGER [dQw4w9WgXcQ].opus",
+    "title": "Song (Part 2)",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1095,
+    "mtime": 4905,
+    "fav": true,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "095.opus"
+   },
+   {
+    "id": "s96",
+    "name": "x.opus",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1096,
+    "mtime": 4904,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000096,
+    "date": 1600518400,
+    "rel": "096.opus"
+   },
+   {
+    "id": "s97",
+    "name": "Artist, B - Song feat. X - Live.mp3",
+    "title": "Song feat. X - Live",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1097,
+    "mtime": 4903,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "097.opus"
+   },
+   {
+    "id": "s98",
+    "name": "Artist & B - Song feat. X - Live.aac",
+    "title": "Song feat. X - Live",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1098,
+    "mtime": 4902,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "098.opus"
+   },
+   {
+    "id": "s99",
+    "name": "Artist - Song [Unreleased1].opus",
+    "title": "Song feat. X - Live",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": null,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 130,
+    "size": 1099,
+    "mtime": 4901,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000099,
+    "date": 1600000000,
+    "rel": "099.opus"
+   },
+   {
+    "id": "s100",
+    "name": "Artist - Topic - Song feat. X - Live.vorbis",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1100,
+    "mtime": 4900,
+    "fav": true,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "100.opus"
+   },
+   {
+    "id": "s101",
+    "name": "Beyoncé - Song feat. X - Live.wma",
+    "title": "Song feat. X - Live",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1101,
+    "mtime": 4899,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "101.opus"
+   },
+   {
+    "id": "s102",
+    "name": "01 - Intro.flac",
+    "title": "Song feat. X - Live",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1102,
+    "mtime": 4898,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000102,
+    "date": 1600259200,
+    "rel": "102.opus"
+   },
+   {
+    "id": "s103",
+    "name": "The Band - Song feat. X - Live.mp3",
+    "title": "Song feat. X - Live",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1103,
+    "mtime": 4897,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "103.opus"
+   },
+   {
+    "id": "s104",
+    "name": "Artist - Straße (Audio).aac",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1104,
+    "mtime": 4896,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "104.opus"
+   },
+   {
+    "id": "s105",
+    "name": "Artist, B - Straße (Audio).flac",
+    "title": "Straße (Audio)",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 100,
+    "size": 1105,
+    "mtime": 4895,
+    "fav": true,
+    "plays": 3,
+    "last_played": 1700000105,
+    "date": 1600518400,
+    "rel": "105.opus"
+   },
+   {
+    "id": "s106",
+    "name": "Despacito (Remix) - Luis Fonsi [dQw4w9WgXcQ].opus",
+    "title": "Straße (Audio)",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1106,
+    "mtime": 4894,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "106.opus"
+   },
+   {
+    "id": "s107",
+    "name": "Artist feat. B - Straße (Audio).wma",
+    "title": "Straße (Audio)",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1107,
+    "mtime": 4893,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "107.opus"
+   },
+   {
+    "id": "s108",
+    "name": "Artist - Topic - Straße (Audio).opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1108,
+    "mtime": 4892,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000108,
+    "date": 1600000000,
+    "rel": "108.opus"
+   },
+   {
+    "id": "s109",
+    "name": "ROCKY II - EYE OF THE TIGER [dQw4w9WgXcQ].opus",
+    "title": "Straße (Audio)",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1109,
+    "mtime": 4891,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "109.opus"
+   },
+   {
+    "id": "s110",
+    "name": " - Straße (Audio).aac",
+    "title": "Straße (Audio)",
+    "artist": "",
+    "album": "",
+    "duration": null,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1110,
+    "mtime": 4890,
+    "fav": true,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "110.opus"
+   },
+   {
+    "id": "s111",
+    "name": "The Band - Straße (Audio).flac",
+    "title": "Straße (Audio)",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 280,
+    "size": 1111,
+    "mtime": 4889,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000111,
+    "date": 1600259200,
+    "rel": "111.opus"
+   },
+   {
+    "id": "s112",
+    "name": "Artist - ΣΊΣΥΦΟΣ.vorbis",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1112,
+    "mtime": 4888,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "112.opus"
+   },
+   {
+    "id": "s113",
+    "name": "Artist - Song [Unreleased1].opus",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1113,
+    "mtime": 4887,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "113.opus"
+   },
+   {
+    "id": "s114",
+    "name": "Artist & B - ΣΊΣΥΦΟΣ.opus",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1114,
+    "mtime": 4886,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000114,
+    "date": 1600518400,
+    "rel": "114.opus"
+   },
+   {
+    "id": "s115",
+    "name": "Artist feat. B - ΣΊΣΥΦΟΣ.mp3",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1115,
+    "mtime": 4885,
+    "fav": true,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "115.opus"
+   },
+   {
+    "id": "s116",
+    "name": "01 - Intro.flac",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1116,
+    "mtime": 4884,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "116.opus"
+   },
+   {
+    "id": "s117",
+    "name": "Beyoncé - ΣΊΣΥΦΟΣ.flac",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 250,
+    "size": 1117,
+    "mtime": 4883,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000117,
+    "date": 1600000000,
+    "rel": "117.opus"
+   },
+   {
+    "id": "s118",
+    "name": " - ΣΊΣΥΦΟΣ.vorbis",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1118,
+    "mtime": 4882,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "118.opus"
+   },
+   {
+    "id": "s119",
+    "name": "YOASOBI「夜に駆ける」 Official Music Video [dQw4w9WgXcQ].opus",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1119,
+    "mtime": 4881,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "119.opus"
+   },
+   {
+    "id": "s120",
+    "name": "Despacito (Remix) - Luis Fonsi [dQw4w9WgXcQ].opus",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1120,
+    "mtime": 4880,
+    "fav": true,
+    "plays": 0,
+    "last_played": 1700000120,
+    "date": 1600259200,
+    "rel": "120.opus"
+   },
+   {
+    "id": "s121",
+    "name": "Artist, B - Ünïcödé — Tëst (Video Oficial).mp3",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": null,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1121,
+    "mtime": 4879,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "121.opus"
+   },
+   {
+    "id": "s122",
+    "name": "Artist & B - Ünïcödé — Tëst (Video Oficial).aac",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1122,
+    "mtime": 4878,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "122.opus"
+   },
+   {
+    "id": "s123",
+    "name": "ROCKY II - EYE OF THE TIGER [dQw4w9WgXcQ].opus",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 220,
+    "size": 1123,
+    "mtime": 4877,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000123,
+    "date": 1600518400,
+    "rel": "123.opus"
+   },
+   {
+    "id": "s124",
+    "name": "Artist - Topic - Ünïcödé — Tëst (Video Oficial).vorbis",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1124,
+    "mtime": 4876,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "124.opus"
+   },
+   {
+    "id": "s125",
+    "name": "Beyoncé - Ünïcödé — Tëst (Video Oficial).wma",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1125,
+    "mtime": 4875,
+    "fav": true,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "125.opus"
+   },
+   {
+    "id": "s126",
+    "name": "Bad Bunny - Tití Me Preguntó (Official Video) [dQw4w9WgXcQ].opus",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1126,
+    "mtime": 4874,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000126,
+    "date": 1600000000,
+    "rel": "126.opus"
+   },
+   {
+    "id": "s127",
+    "name": "The Band - Ünïcödé — Tëst (Video Oficial).mp3",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1127,
+    "mtime": 4873,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "127.opus"
+   },
+   {
+    "id": "s128",
+    "name": "Artist - 夜に駆ける.aac",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1128,
+    "mtime": 4872,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "128.opus"
+   },
+   {
+    "id": "s129",
+    "name": "Artist, B - 夜に駆ける.flac",
+    "title": "夜に駆ける",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 190,
+    "size": 1129,
+    "mtime": 4871,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000129,
+    "date": 1600259200,
+    "rel": "129.opus"
+   },
+   {
+    "id": "s130",
+    "name": "01 - Intro.flac",
+    "title": "夜に駆ける",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1130,
+    "mtime": 4870,
+    "fav": true,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "130.opus"
+   },
+   {
+    "id": "s131",
+    "name": "Artist feat. B - 夜に駆ける.wma",
+    "title": "夜に駆ける",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1131,
+    "mtime": 4869,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "131.opus"
+   },
+   {
+    "id": "s132",
+    "name": "Artist - Topic - 夜に駆ける.opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": null,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1132,
+    "mtime": 4868,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000132,
+    "date": 1600518400,
+    "rel": "132.opus"
+   },
+   {
+    "id": "s133",
+    "name": "YOASOBI「夜に駆ける」 Official Music Video [dQw4w9WgXcQ].opus",
+    "title": "夜に駆ける",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1133,
+    "mtime": 4867,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "133.opus"
+   },
+   {
+    "id": "s134",
+    "name": " - 夜に駆ける.aac",
+    "title": "夜に駆ける",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1134,
+    "mtime": 4866,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "134.opus"
+   },
+   {
+    "id": "s135",
+    "name": "The Band - 夜に駆ける.flac",
+    "title": "夜に駆ける",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 160,
+    "size": 1135,
+    "mtime": 4865,
+    "fav": true,
+    "plays": 3,
+    "last_played": 1700000135,
+    "date": 1600000000,
+    "rel": "135.opus"
+   },
+   {
+    "id": "s136",
+    "name": "Artist - Song ft. B - Official Audio.vorbis",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1136,
+    "mtime": 4864,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "136.opus"
+   },
+   {
+    "id": "s137",
+    "name": "ROCKY II - EYE OF THE TIGER [dQw4w9WgXcQ].opus",
+    "title": "Song ft. B - Official Audio",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1137,
+    "mtime": 4863,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "137.opus"
+   },
+   {
+    "id": "s138",
+    "name": "Artist & B - Song ft. B - Official Audio.opus",
+    "title": "Song ft. B - Official Audio",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1138,
+    "mtime": 4862,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000138,
+    "date": 1600259200,
+    "rel": "138.opus"
+   },
+   {
+    "id": "s139",
+    "name": "Artist feat. B - Song ft. B - Official Audio.mp3",
+    "title": "Song ft. B - Official Audio",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1139,
+    "mtime": 4861,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "139.opus"
+   },
+   {
+    "id": "s140",
+    "name": "Bad Bunny - Tití Me Preguntó (Official Video) [dQw4w9WgXcQ].opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1140,
+    "mtime": 4860,
+    "fav": true,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "140.opus"
+   },
+   {
+    "id": "s141",
+    "name": "Beyoncé - Song ft. B - Official Audio.flac",
+    "title": "Song ft. B - Official Audio",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 130,
+    "size": 1141,
+    "mtime": 4859,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000141,
+    "date": 1600518400,
+    "rel": "141.opus"
+   },
+   {
+    "id": "s142",
+    "name": " - Song ft. B - Official Audio.vorbis",
+    "title": "Song ft. B - Official Audio",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1142,
+    "mtime": 4858,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "142.opus"
+   },
+   {
+    "id": "s143",
+    "name": "AC⧸DC - Back In Black [dQw4w9WgXcQ].opus",
+    "title": "Song ft. B - Official Audio",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": null,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1143,
+    "mtime": 4857,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "143.opus"
+   },
+   {
+    "id": "s144",
+    "name": "01 - Intro.flac",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1144,
+    "mtime": 4856,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000144,
+    "date": 1600000000,
+    "rel": "144.opus"
+   },
+   {
+    "id": "s145",
+    "name": "Artist, B - .mp3",
+    "title": "",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1145,
+    "mtime": 4855,
+    "fav": true,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "145.opus"
+   },
+   {
+    "id": "s146",
+    "name": "Artist & B - .aac",
+    "title": "",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1146,
+    "mtime": 4854,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "146.opus"
+   },
+   {
+    "id": "s147",
+    "name": "YOASOBI「夜に駆ける」 Official Music Video [dQw4w9WgXcQ].opus",
+    "title": "",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 100,
+    "size": 1147,
+    "mtime": 4853,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000147,
+    "date": 1600259200,
+    "rel": "147.opus"
+   },
+   {
+    "id": "s148",
+    "name": "Artist - Topic - .vorbis",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1148,
+    "mtime": 4852,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "148.opus"
+   },
+   {
+    "id": "s149",
+    "name": "Beyoncé - .wma",
+    "title": "",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1149,
+    "mtime": 4851,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "149.opus"
+   },
+   {
+    "id": "s150",
+    "name": "Calvin Harris ft. Rihanna - This Is What You Came For.opus",
+    "title": "",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1150,
+    "mtime": 4850,
+    "fav": true,
+    "plays": 0,
+    "last_played": 1700000150,
+    "date": 1600518400,
+    "rel": "150.opus"
+   },
+   {
+    "id": "s151",
+    "name": "The Band - .mp3",
+    "title": "",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1151,
+    "mtime": 4849,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "151.opus"
+   },
+   {
+    "id": "s152",
+    "name": "Artist -   .aac",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1152,
+    "mtime": 4848,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "152.opus"
+   },
+   {
+    "id": "s153",
+    "name": "Artist, B -   .flac",
+    "title": "  ",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 280,
+    "size": 1153,
+    "mtime": 4847,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000153,
+    "date": 1600000000,
+    "rel": "153.opus"
+   },
+   {
+    "id": "s154",
+    "name": "Bad Bunny - Tití Me Preguntó (Official Video) [dQw4w9WgXcQ].opus",
+    "title": "  ",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": null,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1154,
+    "mtime": 4846,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "154.opus"
+   },
+   {
+    "id": "s155",
+    "name": "Artist feat. B -   .wma",
+    "title": "  ",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1155,
+    "mtime": 4845,
+    "fav": true,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "155.opus"
+   },
+   {
+    "id": "s156",
+    "name": "Artist - Topic -   .opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1156,
+    "mtime": 4844,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000156,
+    "date": 1600259200,
+    "rel": "156.opus"
+   },
+   {
+    "id": "s157",
+    "name": "AC⧸DC - Back In Black [dQw4w9WgXcQ].opus",
+    "title": "  ",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1157,
+    "mtime": 4843,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "157.opus"
+   },
+   {
+    "id": "s158",
+    "name": " -   .aac",
+    "title": "  ",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1158,
+    "mtime": 4842,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "158.opus"
+   },
+   {
+    "id": "s159",
+    "name": "The Band -   .flac",
+    "title": "  ",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 250,
+    "size": 1159,
+    "mtime": 4841,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000159,
+    "date": 1600518400,
+    "rel": "159.opus"
+   },
+   {
+    "id": "s160",
+    "name": "Artist - (Official Video).vorbis",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1160,
+    "mtime": 4840,
+    "fav": true,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "160.opus"
+   },
+   {
+    "id": "s161",
+    "name": "YOASOBI「夜に駆ける」 Official Music Video [dQw4w9WgXcQ].opus",
+    "title": "(Official Video)",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1161,
+    "mtime": 4839,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "161.opus"
+   },
+   {
+    "id": "s162",
+    "name": "Artist & B - (Official Video).opus",
+    "title": "(Official Video)",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1162,
+    "mtime": 4838,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000162,
+    "date": 1600000000,
+    "rel": "162.opus"
+   },
+   {
+    "id": "s163",
+    "name": "Artist feat. B - (Official Video).mp3",
+    "title": "(Official Video)",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1163,
+    "mtime": 4837,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "163.opus"
+   },
+   {
+    "id": "s164",
+    "name": "Calvin Harris ft. Rihanna - This Is What You Came For.opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1164,
+    "mtime": 4836,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "164.opus"
+   },
+   {
+    "id": "s165",
+    "name": "Beyoncé - (Official Video).flac",
+    "title": "(Official Video)",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": null,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 220,
+    "size": 1165,
+    "mtime": 4835,
+    "fav": true,
+    "plays": 3,
+    "last_played": 1700000165,
+    "date": 1600259200,
+    "rel": "165.opus"
+   },
+   {
+    "id": "s166",
+    "name": " - (Official Video).vorbis",
+    "title": "(Official Video)",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1166,
+    "mtime": 4834,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "166.opus"
+   },
+   {
+    "id": "s167",
+    "name": "",
+    "title": "(Official Video)",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1167,
+    "mtime": 4833,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "167.opus"
+   },
+   {
+    "id": "s168",
+    "name": "Bad Bunny - Tití Me Preguntó (Official Video) [dQw4w9WgXcQ].opus",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1168,
+    "mtime": 4832,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000168,
+    "date": 1600518400,
+    "rel": "168.opus"
+   },
+   {
+    "id": "s169",
+    "name": "Artist, B - Song (Taylor's Version).mp3",
+    "title": "Song (Taylor's Version)",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1169,
+    "mtime": 4831,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "169.opus"
+   },
+   {
+    "id": "s170",
+    "name": "Artist & B - Song (Taylor's Version).aac",
+    "title": "Song (Taylor's Version)",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1170,
+    "mtime": 4830,
+    "fav": true,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "170.opus"
+   },
+   {
+    "id": "s171",
+    "name": "AC⧸DC - Back In Black [dQw4w9WgXcQ].opus",
+    "title": "Song (Taylor's Version)",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 190,
+    "size": 1171,
+    "mtime": 4829,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000171,
+    "date": 1600000000,
+    "rel": "171.opus"
+   },
+   {
+    "id": "s172",
+    "name": "Artist - Topic - Song (Taylor's Version).vorbis",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1172,
+    "mtime": 4828,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "172.opus"
+   },
+   {
+    "id": "s173",
+    "name": "Beyoncé - Song (Taylor's Version).wma",
+    "title": "Song (Taylor's Version)",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1173,
+    "mtime": 4827,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "173.opus"
+   },
+   {
+    "id": "s174",
+    "name": "QUEEN - BOHEMIAN RHAPSODY (OFFICIAL VIDEO) [dQw4w9WgXcQ].opus",
+    "title": "Song (Taylor's Version)",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1174,
+    "mtime": 4826,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000174,
+    "date": 1600259200,
+    "rel": "174.opus"
+   },
+   {
+    "id": "s175",
+    "name": "The Band - Song (Taylor's Version).mp3",
+    "title": "Song (Taylor's Version)",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1175,
+    "mtime": 4825,
+    "fav": true,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "175.opus"
+   },
+   {
+    "id": "s176",
+    "name": "Artist - Song - 2011 Remaster.aac",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": null,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1176,
+    "mtime": 4824,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "176.opus"
+   },
+   {
+    "id": "s177",
+    "name": "Artist, B - Song - 2011 Remaster.flac",
+    "title": "Song - 2011 Remaster",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 160,
+    "size": 1177,
+    "mtime": 4823,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000177,
+    "date": 1600518400,
+    "rel": "177.opus"
+   },
+   {
+    "id": "s178",
+    "name": "Calvin Harris ft. Rihanna - This Is What You Came For.opus",
+    "title": "Song - 2011 Remaster",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1178,
+    "mtime": 4822,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "178.opus"
+   },
+   {
+    "id": "s179",
+    "name": "Artist feat. B - Song - 2011 Remaster.wma",
+    "title": "Song - 2011 Remaster",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1179,
+    "mtime": 4821,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "179.opus"
+   },
+   {
+    "id": "s180",
+    "name": "Artist - Topic - Song - 2011 Remaster.opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1180,
+    "mtime": 4820,
+    "fav": true,
+    "plays": 0,
+    "last_played": 1700000180,
+    "date": 1600000000,
+    "rel": "180.opus"
+   },
+   {
+    "id": "s181",
+    "name": "",
+    "title": "Song - 2011 Remaster",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1181,
+    "mtime": 4819,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "181.opus"
+   },
+   {
+    "id": "s182",
+    "name": " - Song - 2011 Remaster.aac",
+    "title": "Song - 2011 Remaster",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 100,
+    "size": 1182,
+    "mtime": 4818,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "182.opus"
+   },
+   {
+    "id": "s183",
+    "name": "The Band - Song - 2011 Remaster.flac",
+    "title": "Song - 2011 Remaster",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 130,
+    "size": 1183,
+    "mtime": 4817,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000183,
+    "date": 1600259200,
+    "rel": "183.opus"
+   },
+   {
+    "id": "s184",
+    "name": "Artist - Song (En Vivo).vorbis",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "duration": 200.0,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1184,
+    "mtime": 4816,
+    "fav": false,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600345600,
+    "rel": "184.opus"
+   },
+   {
+    "id": "s185",
+    "name": "AC⧸DC - Back In Black [dQw4w9WgXcQ].opus",
+    "title": "Song (En Vivo)",
+    "artist": "Artist, B",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 190,
+    "size": 1185,
+    "mtime": 4815,
+    "fav": true,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600432000,
+    "rel": "185.opus"
+   },
+   {
+    "id": "s186",
+    "name": "Artist & B - Song (En Vivo).opus",
+    "title": "Song (En Vivo)",
+    "artist": "Artist & B",
+    "album": "",
+    "duration": 201.8,
+    "codec": "opus",
+    "lossless": false,
+    "bitrate": 220,
+    "size": 1186,
+    "mtime": 4814,
+    "fav": false,
+    "plays": 0,
+    "last_played": 1700000186,
+    "date": 1600518400,
+    "rel": "186.opus"
+   },
+   {
+    "id": "s187",
+    "name": "Artist feat. B - Song (En Vivo).mp3",
+    "title": "Song (En Vivo)",
+    "artist": "Artist feat. B",
+    "album": "Álbum",
+    "duration": null,
+    "codec": "mp3",
+    "lossless": false,
+    "bitrate": 250,
+    "size": 1187,
+    "mtime": 4813,
+    "fav": false,
+    "plays": 1,
+    "last_played": 0,
+    "date": 1600604800,
+    "rel": "187.opus"
+   },
+   {
+    "id": "s188",
+    "name": "QUEEN - BOHEMIAN RHAPSODY (OFFICIAL VIDEO) [dQw4w9WgXcQ].opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "duration": 200.0,
+    "codec": "aac",
+    "lossless": false,
+    "bitrate": 280,
+    "size": 1188,
+    "mtime": 4812,
+    "fav": false,
+    "plays": 2,
+    "last_played": 0,
+    "date": 1600691200,
+    "rel": "188.opus"
+   },
+   {
+    "id": "s189",
+    "name": "Beyoncé - Song (En Vivo).flac",
+    "title": "Song (En Vivo)",
+    "artist": "Beyoncé",
+    "album": "Álbum",
+    "duration": 200.9,
+    "codec": "flac",
+    "lossless": true,
+    "bitrate": 100,
+    "size": 1189,
+    "mtime": 4811,
+    "fav": false,
+    "plays": 3,
+    "last_played": 1700000189,
+    "date": 1600000000,
+    "rel": "189.opus"
+   },
+   {
+    "id": "s190",
+    "name": " - Song (En Vivo).vorbis",
+    "title": "Song (En Vivo)",
+    "artist": "",
+    "album": "",
+    "duration": 201.8,
+    "codec": "vorbis",
+    "lossless": false,
+    "bitrate": 130,
+    "size": 1190,
+    "mtime": 4810,
+    "fav": true,
+    "plays": 4,
+    "last_played": 0,
+    "date": 1600086400,
+    "rel": "190.opus"
+   },
+   {
+    "id": "s191",
+    "name": "Artist feat. Guest - Song [dQw4w9WgXcQ].opus",
+    "title": "Song (En Vivo)",
+    "artist": "The Band",
+    "album": "Álbum",
+    "duration": 202.7,
+    "codec": "wma",
+    "lossless": false,
+    "bitrate": 160,
+    "size": 1191,
+    "mtime": 4809,
+    "fav": false,
+    "plays": 5,
+    "last_played": 0,
+    "date": 1600172800,
+    "rel": "191.opus"
+   }
+  ],
+  "groups": [
+   {
+    "key": "|song live",
+    "best": "s46",
+    "items": [
+     "s46",
+     "s38"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|artist b",
+    "best": "s153",
+    "items": [
+     "s153",
+     "s146",
+     "s145"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|bohemian rhapsody",
+    "best": "s48",
+    "items": [
+     "s48",
+     "s188",
+     "s20"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|cancion de amor",
+    "best": "s66",
+    "items": [
+     "s66",
+     "s64",
+     "s65"
+    ],
+    "why": "Mismo título y artista (sin duración para comparar)",
+    "sure": false
+   },
+   {
+    "key": "artist|intro",
+    "best": "s144",
+    "items": [
+     "s144",
+     "s116"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|luis fonsi",
+    "best": "s120",
+    "items": [
+     "s120",
+     "s92"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|song",
+    "best": "s177",
+    "items": [
+     "s177",
+     "s9",
+     "s138",
+     "s18",
+     "s72",
+     "s74",
+     "s178",
+     "s136",
+     "s10",
+     "s16",
+     "s2",
+     "s8",
+     "s73",
+     "s1",
+     "s137",
+     "s17"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|song|1",
+    "best": "s75",
+    "items": [
+     "s75",
+     "s3",
+     "s139",
+     "s19",
+     "s179"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|song en vivo",
+    "best": "s186",
+    "items": [
+     "s186",
+     "s184",
+     "s185"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|song live",
+    "best": "s33",
+    "items": [
+     "s33",
+     "s42",
+     "s34",
+     "s40",
+     "s32",
+     "s98",
+     "s97",
+     "s41"
+    ],
+    "why": "Mismo título y artista (sin duración para comparar)",
+    "sure": false
+   },
+   {
+    "key": "artist|song live|1",
+    "best": "s43",
+    "items": [
+     "s43",
+     "s35"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|song part 2",
+    "best": "s90",
+    "items": [
+     "s90",
+     "s91",
+     "s89"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|song remix",
+    "best": "s81",
+    "items": [
+     "s81",
+     "s30",
+     "s82",
+     "s26",
+     "s80",
+     "s25"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|song remix|1",
+    "best": "s27",
+    "items": [
+     "s27",
+     "s83"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|song slowed reverb",
+    "best": "s51",
+    "items": [
+     "s51",
+     "s50",
+     "s49"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|song sped up",
+    "best": "s57",
+    "items": [
+     "s57",
+     "s58",
+     "s56"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|song taylor s version",
+    "best": "s171",
+    "items": [
+     "s171",
+     "s170",
+     "s169"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|strasse",
+    "best": "s105",
+    "items": [
+     "s105",
+     "s104",
+     "s106"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|this is what you came for",
+    "best": "s24",
+    "items": [
+     "s24",
+     "s164"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|titi me pregunto",
+    "best": "s168",
+    "items": [
+     "s168",
+     "s0",
+     "s140"
+    ],
+    "why": "Mismo título y artista (sin duración para comparar)",
+    "sure": false
+   },
+   {
+    "key": "artist|topic",
+    "best": "s156",
+    "items": [
+     "s156",
+     "s148"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|topic remix",
+    "best": "s84",
+    "items": [
+     "s84",
+     "s28"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|topic song",
+    "best": "s180",
+    "items": [
+     "s180",
+     "s12",
+     "s76",
+     "s4"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|unicode test",
+    "best": "s123",
+    "items": [
+     "s123",
+     "s122",
+     "s121"
+    ],
+    "why": "Mismo título y artista (sin duración para comparar)",
+    "sure": false
+   },
+   {
+    "key": "artist|x",
+    "best": "s96",
+    "items": [
+     "s96",
+     "s68"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|σισυφοσ",
+    "best": "s114",
+    "items": [
+     "s114",
+     "s112",
+     "s113"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "artist|夜に駆ける",
+    "best": "s129",
+    "items": [
+     "s129",
+     "s130",
+     "s128"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "beyonce|song",
+    "best": "s141",
+    "items": [
+     "s141",
+     "s21",
+     "s181",
+     "s13",
+     "s5"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "beyonce|song live",
+    "best": "s45",
+    "items": [
+     "s45",
+     "s37",
+     "s101"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "beyonce|song remix",
+    "best": "s85",
+    "items": [
+     "s85",
+     "s29"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "song|song",
+    "best": "s142",
+    "items": [
+     "s142",
+     "s182"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "the band|song",
+    "best": "s183",
+    "items": [
+     "s183",
+     "s15",
+     "s79",
+     "s7",
+     "s23"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "the band|song live",
+    "best": "s39",
+    "items": [
+     "s39",
+     "s103",
+     "s47"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "the band|song remix",
+    "best": "s87",
+    "items": [
+     "s87",
+     "s31"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   },
+   {
+    "key": "the band|the band",
+    "best": "s159",
+    "items": [
+     "s159",
+     "s151"
+    ],
+    "why": "Mismo título, artista y duración",
+    "sure": true
+   }
+  ]
+ },
+ "tagclean": [
+  [
+   {
+    "name": "Bad Bunny - Tití Me Preguntó (Official Video) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Bad Bunny",
+    "title": "Tití Me Preguntó",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "Daddy Yankee - Gasolina (Video Oficial) [dQw4w9WgXcQ].m4a"
+   },
+   {
+    "artist": "Daddy Yankee",
+    "title": "Gasolina",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Video Oficial»"
+   }
+  ],
+  [
+   {
+    "name": "Shakira - Hips Don't Lie (Audio Oficial) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Shakira",
+    "title": "Hips Don't Lie",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Audio Oficial»"
+   }
+  ],
+  [
+   {
+    "name": "Drake - Passionfruit (Lyrics) [dQw4w9WgXcQ].mp3"
+   },
+   {
+    "artist": "Drake",
+    "title": "Passionfruit",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Lyrics»"
+   }
+  ],
+  [
+   {
+    "name": "Maná - Rayando el Sol (Letra) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Maná",
+    "title": "Rayando el Sol",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Letra»"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song [Official Music Video] [HD] [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Official Music Video» y más"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song (Official Visualizer) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Official Visualizer»"
+   }
+  ],
+  [
+   {
+    "name": "Artist – Song (Lyric Video) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Lyric Video»"
+   }
+  ],
+  [
+   {
+    "name": "Artist — Song (4K) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «4K»"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song - Official Video [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "Taylor Swift - Clean [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Taylor Swift",
+    "title": "Clean",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "Artist - \"Song\" [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song.flac"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song (Slowed + Reverb) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song (Slowed + Reverb)",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song (Live at Wembley) [HD] [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song (Live at Wembley)",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «HD»"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song (Acoustic Version) (Official Audio) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song (Acoustic Version)",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Official Audio»"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song (Remix) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song (Remix)",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "Calvin Harris ft. Rihanna - This Is What You Came For (Official Video) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Calvin Harris",
+    "title": "This Is What You Came For",
+    "album": null,
+    "featuring": [
+     "Rihanna"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song (feat. Other & Third) [Official Audio] [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Other",
+     "Third"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte; quita «Official Audio»"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song (with Guest) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Guest"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song featuring Guest (Remix) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song (Remix)",
+    "album": null,
+    "featuring": [
+     "Guest"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "Artist feat. Guest - Song [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Guest"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "米津玄師 - Lemon [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "米津玄師",
+    "title": "Lemon",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "YOASOBI「夜に駆ける」 Official Music Video [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "YOASOBI",
+    "title": "夜に駆ける",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "Aimer - 残響散歌 (Official Video) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Aimer",
+    "title": "残響散歌",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "QUEEN - BOHEMIAN RHAPSODY (OFFICIAL VIDEO) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Queen",
+    "title": "Bohemian Rhapsody",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa de MAYÚSCULAS a mayúsculas iniciales; quita «OFFICIAL VIDEO»"
+   }
+  ],
+  [
+   {
+    "name": "DJ SNAKE - LET ME LOVE YOU (LYRIC VIDEO) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "DJ Snake",
+    "title": "Let Me Love You",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa de MAYÚSCULAS a mayúsculas iniciales; quita «LYRIC VIDEO»"
+   }
+  ],
+  [
+   {
+    "name": "ROCKY II - EYE OF THE TIGER [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Rocky II",
+    "title": "Eye Of The Tiger",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa de MAYÚSCULAS a mayúsculas iniciales"
+   }
+  ],
+  [
+   {
+    "name": "Rosalía - DESPECHÁ (Official Video) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Rosalía",
+    "title": "DESPECHÁ",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Tití Me Preguntó",
+    "artist": "Bad Bunny - Topic"
+   },
+   {
+    "artist": "Bad Bunny",
+    "title": "Tití Me Preguntó",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista"
+   }
+  ],
+  [
+   {
+    "name": "x.flac",
+    "title": "Bohemian Rhapsody - Remastered 2011",
+    "artist": "Queen"
+   },
+   {
+    "artist": "Queen",
+    "title": "Bohemian Rhapsody",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «Remastered 2011»"
+   }
+  ],
+  [
+   {
+    "name": "x.flac",
+    "title": "Wish You Were Here (2011 Remastered)",
+    "artist": "Pink Floyd"
+   },
+   {
+    "artist": "Pink Floyd",
+    "title": "Wish You Were Here",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «2011 Remastered»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Bad Bunny - Tití Me Preguntó (Official Video)",
+    "artist": "BadBunnyVEVO",
+    "uploader": "BadBunnyVEVO"
+   },
+   {
+    "artist": "Bad Bunny",
+    "title": "Tití Me Preguntó",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «VEVO» del artista; quita el artista repetido del título; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (feat. Guest)",
+    "artist": "Artist"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Guest"
+    ],
+    "confidence": "high",
+    "why": "Pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Real Artist - Song",
+    "artist": "Some Records",
+    "uploader": "Some Records"
+   },
+   {
+    "artist": "Real Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «Some Records» parece el sello o el canal"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Me Porto Bonito",
+    "artist": "BadBunnyVEVO"
+   },
+   {
+    "artist": "Bad Bunny",
+    "title": "Me Porto Bonito",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Quita «VEVO» del artista; el artista puede ser el canal"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Video)",
+    "artist": "Some Records",
+    "uploader": "Some Records"
+   },
+   {
+    "artist": "Some Records",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "Despacito - Luis Fonsi [dQw4w9WgXcQ].opus",
+    "uploader": "Luis Fonsi"
+   },
+   {
+    "artist": "Luis Fonsi",
+    "title": "Despacito",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Orden dudoso: parece «Título - Artista»"
+   }
+  ],
+  [
+   {
+    "name": "Despacito (Remix) - Luis Fonsi [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Despacito (Remix)",
+    "title": "Luis Fonsi",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; separación dudosa"
+   }
+  ],
+  [
+   {
+    "name": "Song Title | Artist Name [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Song Title",
+    "title": "Artist Name",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; separación dudosa"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song - Live [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song - Live",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; separación dudosa"
+   }
+  ],
+  [
+   {
+    "name": "01 - Intro.flac"
+   },
+   {
+    "artist": "",
+    "title": "Intro",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Quita el número de pista"
+   }
+  ],
+  [
+   {
+    "name": "Song (Official Video) [dQw4w9WgXcQ].opus",
+    "uploader": "Some Artist - Topic"
+   },
+   {
+    "artist": "Some Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Artista tomado del canal; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "Bad Bunny - Tití Me Preguntó (Official Video) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Bad Bunny",
+    "title": "Tití Me Preguntó",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song [Unreleased1].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "Artist - Song [Instrumentl].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song [Instrumentl]",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "AC⧸DC - Back In Black [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "AC/DC",
+    "title": "Back In Black",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "01 - Intro.flac"
+   },
+   {
+    "artist": "",
+    "title": "Intro",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Quita el número de pista"
+   }
+  ],
+  [
+   {
+    "name": "Song Title | Artist Name [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Song Title",
+    "title": "Artist Name",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; separación dudosa"
+   }
+  ],
+  [
+   {
+    "name": "QUEEN - BOHEMIAN RHAPSODY (OFFICIAL VIDEO) [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Queen",
+    "title": "Bohemian Rhapsody",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa de MAYÚSCULAS a mayúsculas iniciales; quita «OFFICIAL VIDEO»"
+   }
+  ],
+  [
+   {
+    "name": "YOASOBI「夜に駆ける」 Official Music Video [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "YOASOBI",
+    "title": "夜に駆ける",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "Despacito (Remix) - Luis Fonsi [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Despacito (Remix)",
+    "title": "Luis Fonsi",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; separación dudosa"
+   }
+  ],
+  [
+   {
+    "name": "Artist feat. Guest - Song [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Guest"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "Calvin Harris ft. Rihanna - This Is What You Came For.opus"
+   },
+   {
+    "artist": "Calvin Harris",
+    "title": "This Is What You Came For",
+    "album": null,
+    "featuring": [
+     "Rihanna"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "ROCKY II - EYE OF THE TIGER [dQw4w9WgXcQ].opus"
+   },
+   {
+    "artist": "Rocky II",
+    "title": "Eye Of The Tiger",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa de MAYÚSCULAS a mayúsculas iniciales"
+   }
+  ],
+  [
+   {
+    "name": "x.opus"
+   },
+   null
+  ],
+  [
+   {
+    "name": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Video)",
+    "artist": "Artist",
+    "album": "Song (Official Video)",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": "Song",
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Video)",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   {
+    "artist": "Artist, B",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Video)",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist & B",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Video)",
+    "artist": "Artist feat. B",
+    "album": "Song (Official Video)",
+    "uploader": "Artist feat. B"
+   },
+   {
+    "artist": "Artist feat. B",
+    "title": "Song",
+    "album": "Song",
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Video)",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Video)",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   {
+    "artist": "Beyoncé",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Video)",
+    "artist": "",
+    "album": "Song (Official Video)",
+    "uploader": ""
+   },
+   {
+    "artist": "",
+    "title": "Song",
+    "album": "Song",
+    "featuring": [],
+    "confidence": "low",
+    "why": "Quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Video)",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   {
+    "artist": "The Band",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «Official Video»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «4K» y más"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "Artist, B",
+    "album": "Song [4K] (Lyrics)",
+    "uploader": "Artist, B"
+   },
+   {
+    "artist": "Artist, B",
+    "title": "Song",
+    "album": "Song",
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «4K» y más"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist & B",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «4K» y más"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   {
+    "artist": "Artist feat. B",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «4K» y más"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "Artist - Topic",
+    "album": "Song [4K] (Lyrics)",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": "Song",
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista; quita «4K» y más"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   {
+    "artist": "Beyoncé",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «4K» y más"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Quita «4K» y más"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [4K] (Lyrics)",
+    "artist": "The Band",
+    "album": "Song [4K] (Lyrics)",
+    "uploader": "The Band"
+   },
+   {
+    "artist": "The Band",
+    "title": "Song",
+    "album": "Song",
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «4K» y más"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Remastered 2009",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «Remastered 2009»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Remastered 2009",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   {
+    "artist": "Song",
+    "title": "Remastered 2009",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Remastered 2009",
+    "artist": "Artist & B",
+    "album": "Song - Remastered 2009",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist & B",
+    "title": "Song",
+    "album": "Song",
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «Remastered 2009»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Remastered 2009",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   {
+    "artist": "Song",
+    "title": "Remastered 2009",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Remastered 2009",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista; quita «Remastered 2009»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Remastered 2009",
+    "artist": "Beyoncé",
+    "album": "Song - Remastered 2009",
+    "uploader": "Beyoncé"
+   },
+   {
+    "artist": "Song",
+    "title": "Remastered 2009",
+    "album": "Song",
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Remastered 2009",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Song",
+    "title": "Remastered 2009",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Remastered 2009",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   {
+    "artist": "Song",
+    "title": "Remastered 2009",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Remix)",
+    "artist": "Artist",
+    "album": "Song (Remix)",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Remix)",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Remix)",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Remix)",
+    "artist": "Artist feat. B",
+    "album": "Song (Remix)",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Remix)",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song (Remix)",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Remix)",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Remix)",
+    "artist": "",
+    "album": "Song (Remix)",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Remix)",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Live)",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Live)",
+    "artist": "Artist, B",
+    "album": "Song (Live)",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Live)",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Live)",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Live)",
+    "artist": "Artist - Topic",
+    "album": "Song (Live)",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song (Live)",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Live)",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Live)",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Live)",
+    "artist": "The Band",
+    "album": "Song (Live)",
+    "uploader": "The Band"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Live Video)",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Live Video)",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Live Video)",
+    "artist": "Artist & B",
+    "album": "Song (Official Live Video)",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Live Video)",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Live Video)",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song (Official Live Video)",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Live Video)",
+    "artist": "Beyoncé",
+    "album": "Song (Official Live Video)",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Live Video)",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Official Live Video)",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "Artist",
+    "album": "Song [Slowed + Reverb]",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "Artist feat. B",
+    "album": "Song [Slowed + Reverb]",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song [Slowed + Reverb]",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "",
+    "album": "Song [Slowed + Reverb]",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song [Slowed + Reverb]",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Sped Up",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Song",
+    "title": "Sped Up",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «Artist» parece el sello o el canal"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Sped Up",
+    "artist": "Artist, B",
+    "album": "Song - Sped Up",
+    "uploader": "Artist, B"
+   },
+   {
+    "artist": "Song",
+    "title": "Sped Up",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «Artist, B» parece el sello o el canal"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Sped Up",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Song",
+    "title": "Sped Up",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «Artist & B» parece el sello o el canal"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Sped Up",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   {
+    "artist": "Song",
+    "title": "Sped Up",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «Artist feat. B» parece el sello o el canal"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Sped Up",
+    "artist": "Artist - Topic",
+    "album": "Song - Sped Up",
+    "uploader": ""
+   },
+   {
+    "artist": "Song",
+    "title": "Sped Up",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Quita «- Topic» del artista; separa artista y título; «Artist - Topic» parece el sello o el canal"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Sped Up",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   {
+    "artist": "Song",
+    "title": "Sped Up",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «Beyoncé» parece el sello o el canal"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Sped Up",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Song",
+    "title": "Sped Up",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - Sped Up",
+    "artist": "The Band",
+    "album": "Song - Sped Up",
+    "uploader": "The Band"
+   },
+   {
+    "artist": "Song",
+    "title": "Sped Up",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «The Band» parece el sello o el canal"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Canción  de   AMOR!!",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Canción  de   AMOR!!",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Canción  de   AMOR!!",
+    "artist": "Artist & B",
+    "album": "Canción  de   AMOR!!",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Canción  de   AMOR!!",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Canción  de   AMOR!!",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Canción de AMOR!!",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Canción  de   AMOR!!",
+    "artist": "Beyoncé",
+    "album": "Canción  de   AMOR!!",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Canción  de   AMOR!!",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Canción  de   AMOR!!",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. Somebody",
+    "artist": "Artist",
+    "album": "Song feat. Somebody",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "high",
+    "why": "Pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. Somebody",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   {
+    "artist": "Artist, B",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. Somebody",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist & B",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "high",
+    "why": "Pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. Somebody",
+    "artist": "Artist feat. B",
+    "album": "Song feat. Somebody",
+    "uploader": "Artist feat. B"
+   },
+   {
+    "artist": "Artist feat. B",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. Somebody",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. Somebody",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   {
+    "artist": "Beyoncé",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. Somebody",
+    "artist": "",
+    "album": "Song feat. Somebody",
+    "uploader": ""
+   },
+   {
+    "artist": "",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "low",
+    "why": "Pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. Somebody",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   {
+    "artist": "The Band",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song [Remix]",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "high",
+    "why": "Pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "Artist, B",
+    "album": "Song (feat. Somebody) [Remix]",
+    "uploader": "Artist, B"
+   },
+   {
+    "artist": "Artist, B",
+    "title": "Song [Remix]",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist & B",
+    "title": "Song [Remix]",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "high",
+    "why": "Pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   {
+    "artist": "Artist feat. B",
+    "title": "Song [Remix]",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "Artist - Topic",
+    "album": "Song (feat. Somebody) [Remix]",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song [Remix]",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   {
+    "artist": "Beyoncé",
+    "title": "Song [Remix]",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "",
+    "title": "Song [Remix]",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "low",
+    "why": "Pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (feat. Somebody) [Remix]",
+    "artist": "The Band",
+    "album": "Song (feat. Somebody) [Remix]",
+    "uploader": "The Band"
+   },
+   {
+    "artist": "The Band",
+    "title": "Song [Remix]",
+    "album": null,
+    "featuring": [
+     "Somebody"
+    ],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Part 2)",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Part 2)",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Part 2)",
+    "artist": "Artist & B",
+    "album": "Song (Part 2)",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Part 2)",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Part 2)",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song (Part 2)",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Part 2)",
+    "artist": "Beyoncé",
+    "album": "Song (Part 2)",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Part 2)",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Part 2)",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. X - Live",
+    "artist": "Artist",
+    "album": "Song feat. X - Live",
+    "uploader": ""
+   },
+   {
+    "artist": "Song",
+    "title": "Live",
+    "album": null,
+    "featuring": [
+     "X"
+    ],
+    "confidence": "low",
+    "why": "Separa artista y título; «Artist» parece el sello o el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. X - Live",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   {
+    "artist": "Song",
+    "title": "Live",
+    "album": null,
+    "featuring": [
+     "X"
+    ],
+    "confidence": "low",
+    "why": "Separa artista y título; «Artist, B» parece el sello o el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. X - Live",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Song",
+    "title": "Live",
+    "album": null,
+    "featuring": [
+     "X"
+    ],
+    "confidence": "low",
+    "why": "Separa artista y título; «Artist & B» parece el sello o el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. X - Live",
+    "artist": "Artist feat. B",
+    "album": "Song feat. X - Live",
+    "uploader": "Artist feat. B"
+   },
+   {
+    "artist": "Song",
+    "title": "Live",
+    "album": null,
+    "featuring": [
+     "X"
+    ],
+    "confidence": "low",
+    "why": "Separa artista y título; «Artist feat. B» parece el sello o el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. X - Live",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Song",
+    "title": "Live",
+    "album": null,
+    "featuring": [
+     "X"
+    ],
+    "confidence": "low",
+    "why": "Quita «- Topic» del artista; separa artista y título; «Artist - Topic» parece el sello o el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. X - Live",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   {
+    "artist": "Song",
+    "title": "Live",
+    "album": null,
+    "featuring": [
+     "X"
+    ],
+    "confidence": "low",
+    "why": "Separa artista y título; «Beyoncé» parece el sello o el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. X - Live",
+    "artist": "",
+    "album": "Song feat. X - Live",
+    "uploader": ""
+   },
+   {
+    "artist": "Song",
+    "title": "Live",
+    "album": null,
+    "featuring": [
+     "X"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song feat. X - Live",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   {
+    "artist": "Song",
+    "title": "Live",
+    "album": null,
+    "featuring": [
+     "X"
+    ],
+    "confidence": "low",
+    "why": "Separa artista y título; «The Band» parece el sello o el canal; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Straße (Audio)",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Straße",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «Audio»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Straße (Audio)",
+    "artist": "Artist, B",
+    "album": "Straße (Audio)",
+    "uploader": "Artist, B"
+   },
+   {
+    "artist": "Artist, B",
+    "title": "Straße",
+    "album": "Straße",
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «Audio»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Straße (Audio)",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist & B",
+    "title": "Straße",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «Audio»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Straße (Audio)",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   {
+    "artist": "Artist feat. B",
+    "title": "Straße",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «Audio»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Straße (Audio)",
+    "artist": "Artist - Topic",
+    "album": "Straße (Audio)",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Straße",
+    "album": "Straße",
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista; quita «Audio»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Straße (Audio)",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   {
+    "artist": "Beyoncé",
+    "title": "Straße",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «Audio»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Straße (Audio)",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "",
+    "title": "Straße",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Quita «Audio»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Straße (Audio)",
+    "artist": "The Band",
+    "album": "Straße (Audio)",
+    "uploader": "The Band"
+   },
+   {
+    "artist": "The Band",
+    "title": "Straße",
+    "album": "Straße",
+    "featuring": [],
+    "confidence": "low",
+    "why": "El artista puede ser el canal; quita «Audio»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "Artist & B",
+    "album": "ΣΊΣΥΦΟΣ",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "ΣΊΣΥΦΟΣ",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "Beyoncé",
+    "album": "ΣΊΣΥΦΟΣ",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "ΣΊΣΥΦΟΣ",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "Artist",
+    "album": "Ünïcödé — Tëst (Video Oficial)",
+    "uploader": ""
+   },
+   {
+    "artist": "Ünïcödé",
+    "title": "Tëst",
+    "album": "Ünïcödé — Tëst",
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «Artist» parece el sello o el canal; quita «Video Oficial»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   {
+    "artist": "Ünïcödé",
+    "title": "Tëst",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «Artist, B» parece el sello o el canal; quita «Video Oficial»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Ünïcödé",
+    "title": "Tëst",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «Artist & B» parece el sello o el canal; quita «Video Oficial»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "Artist feat. B",
+    "album": "Ünïcödé — Tëst (Video Oficial)",
+    "uploader": "Artist feat. B"
+   },
+   {
+    "artist": "Ünïcödé",
+    "title": "Tëst",
+    "album": "Ünïcödé — Tëst",
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «Artist feat. B» parece el sello o el canal; quita «Video Oficial»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Ünïcödé",
+    "title": "Tëst",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Quita «- Topic» del artista; separa artista y título; «Artist - Topic» parece el sello o el canal; quita «Video Oficial»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   {
+    "artist": "Ünïcödé",
+    "title": "Tëst",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «Beyoncé» parece el sello o el canal; quita «Video Oficial»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "",
+    "album": "Ünïcödé — Tëst (Video Oficial)",
+    "uploader": ""
+   },
+   {
+    "artist": "Ünïcödé",
+    "title": "Tëst",
+    "album": "Ünïcödé — Tëst",
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título; quita «Video Oficial»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Ünïcödé — Tëst (Video Oficial)",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   {
+    "artist": "Ünïcödé",
+    "title": "Tëst",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Separa artista y título; «The Band» parece el sello o el canal; quita «Video Oficial»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "夜に駆ける",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "夜に駆ける",
+    "artist": "Artist, B",
+    "album": "夜に駆ける",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "夜に駆ける",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "夜に駆ける",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "夜に駆ける",
+    "artist": "Artist - Topic",
+    "album": "夜に駆ける",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "夜に駆ける",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "夜に駆ける",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "夜に駆ける",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "夜に駆ける",
+    "artist": "The Band",
+    "album": "夜に駆ける",
+    "uploader": "The Band"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song ft. B - Official Audio",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "B"
+    ],
+    "confidence": "high",
+    "why": "Pasa los invitados (feat.) aparte; quita «Official Audio»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song ft. B - Official Audio",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   {
+    "artist": "Song",
+    "title": "Official Audio",
+    "album": null,
+    "featuring": [
+     "B"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song ft. B - Official Audio",
+    "artist": "Artist & B",
+    "album": "Song ft. B - Official Audio",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist & B",
+    "title": "Song",
+    "album": "Song ft. B",
+    "featuring": [
+     "B"
+    ],
+    "confidence": "high",
+    "why": "Pasa los invitados (feat.) aparte; quita «Official Audio»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song ft. B - Official Audio",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   {
+    "artist": "Song",
+    "title": "Official Audio",
+    "album": null,
+    "featuring": [
+     "B"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song ft. B - Official Audio",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [
+     "B"
+    ],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista; pasa los invitados (feat.) aparte; quita «Official Audio»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song ft. B - Official Audio",
+    "artist": "Beyoncé",
+    "album": "Song ft. B - Official Audio",
+    "uploader": "Beyoncé"
+   },
+   {
+    "artist": "Song",
+    "title": "Official Audio",
+    "album": "Song ft. B",
+    "featuring": [
+     "B"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song ft. B - Official Audio",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Song",
+    "title": "Official Audio",
+    "album": null,
+    "featuring": [
+     "B"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song ft. B - Official Audio",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   {
+    "artist": "Song",
+    "title": "Official Audio",
+    "album": null,
+    "featuring": [
+     "B"
+    ],
+    "confidence": "high",
+    "why": "Separa artista y título; pasa los invitados (feat.) aparte"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "x",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Quita «- Topic» del artista; artista tomado del canal"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "  ",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "  ",
+    "artist": "Artist, B",
+    "album": "  ",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "  ",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "  ",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "  ",
+    "artist": "Artist - Topic",
+    "album": "  ",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "x",
+    "album": null,
+    "featuring": [],
+    "confidence": "low",
+    "why": "Quita «- Topic» del artista; artista tomado del canal"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "  ",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "  ",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "  ",
+    "artist": "The Band",
+    "album": "  ",
+    "uploader": "The Band"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "(Official Video)",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "(Official Video)",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "(Official Video)",
+    "artist": "Artist & B",
+    "album": "(Official Video)",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "(Official Video)",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "(Official Video)",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "(Official Video)",
+    "artist": "Beyoncé",
+    "album": "(Official Video)",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "(Official Video)",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "(Official Video)",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Taylor's Version)",
+    "artist": "Artist",
+    "album": "Song (Taylor's Version)",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Taylor's Version)",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Taylor's Version)",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Taylor's Version)",
+    "artist": "Artist feat. B",
+    "album": "Song (Taylor's Version)",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Taylor's Version)",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song (Taylor's Version)",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Taylor's Version)",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Taylor's Version)",
+    "artist": "",
+    "album": "Song (Taylor's Version)",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (Taylor's Version)",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - 2011 Remaster",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «2011 Remaster»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - 2011 Remaster",
+    "artist": "Artist, B",
+    "album": "Song - 2011 Remaster",
+    "uploader": "Artist, B"
+   },
+   {
+    "artist": "Song",
+    "title": "2011 Remaster",
+    "album": "Song",
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - 2011 Remaster",
+    "artist": "Artist & B",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist & B",
+    "title": "Song",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «2011 Remaster»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - 2011 Remaster",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   {
+    "artist": "Song",
+    "title": "2011 Remaster",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - 2011 Remaster",
+    "artist": "Artist - Topic",
+    "album": "Song - 2011 Remaster",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song",
+    "album": "Song",
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista; quita «2011 Remaster»"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - 2011 Remaster",
+    "artist": "Beyoncé",
+    "album": "",
+    "uploader": "Beyoncé"
+   },
+   {
+    "artist": "Song",
+    "title": "2011 Remaster",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - 2011 Remaster",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Song",
+    "title": "2011 Remaster",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song - 2011 Remaster",
+    "artist": "The Band",
+    "album": "Song - 2011 Remaster",
+    "uploader": "The Band"
+   },
+   {
+    "artist": "Song",
+    "title": "2011 Remaster",
+    "album": "Song",
+    "featuring": [],
+    "confidence": "high",
+    "why": "Separa artista y título"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (En Vivo)",
+    "artist": "Artist",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (En Vivo)",
+    "artist": "Artist, B",
+    "album": "",
+    "uploader": "Artist, B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (En Vivo)",
+    "artist": "Artist & B",
+    "album": "Song (En Vivo)",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (En Vivo)",
+    "artist": "Artist feat. B",
+    "album": "",
+    "uploader": "Artist feat. B"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (En Vivo)",
+    "artist": "Artist - Topic",
+    "album": "",
+    "uploader": ""
+   },
+   {
+    "artist": "Artist",
+    "title": "Song (En Vivo)",
+    "album": null,
+    "featuring": [],
+    "confidence": "high",
+    "why": "Quita «- Topic» del artista"
+   }
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (En Vivo)",
+    "artist": "Beyoncé",
+    "album": "Song (En Vivo)",
+    "uploader": "Beyoncé"
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (En Vivo)",
+    "artist": "",
+    "album": "",
+    "uploader": ""
+   },
+   null
+  ],
+  [
+   {
+    "name": "x.opus",
+    "title": "Song (En Vivo)",
+    "artist": "The Band",
+    "album": "",
+    "uploader": "The Band"
+   },
+   null
+  ]
+ ],
+ "rules_now": 1600345600,
+ "rules": [
+  [
+   {
+    "match": "all",
+    "rules": [
+     {
+      "field": "artist",
+      "op": "contains",
+      "value": "artist"
+     }
+    ],
+    "sort": "plays"
+   },
+   [
+    "s11",
+    "s17",
+    "s35",
+    "s41",
+    "s59",
+    "s65",
+    "s83",
+    "s89",
+    "s107",
+    "s113",
+    "s131",
+    "s137",
+    "s155",
+    "s161",
+    "s179",
+    "s185",
+    "s4",
+    "s10",
+    "s16",
+    "s28",
+    "s34",
+    "s40",
+    "s52",
+    "s58",
+    "s64",
+    "s76",
+    "s82",
+    "s88",
+    "s100",
+    "s106",
+    "s112",
+    "s124",
+    "s130",
+    "s136",
+    "s148",
+    "s154",
+    "s160",
+    "s172",
+    "s178",
+    "s184",
+    "s177",
+    "s171",
+    "s153",
+    "s147",
+    "s129",
+    "s123",
+    "s105",
+    "s99",
+    "s81",
+    "s75",
+    "s57",
+    "s51",
+    "s33",
+    "s27",
+    "s9",
+    "s3",
+    "s2",
+    "s8",
+    "s20",
+    "s26",
+    "s32",
+    "s44",
+    "s50",
+    "s56",
+    "s68",
+    "s74",
+    "s80",
+    "s92",
+    "s98",
+    "s104",
+    "s116",
+    "s122",
+    "s128",
+    "s140",
+    "s146",
+    "s152",
+    "s164",
+    "s170",
+    "s176",
+    "s188",
+    "s1",
+    "s19",
+    "s25",
+    "s43",
+    "s49",
+    "s67",
+    "s73",
+    "s91",
+    "s97",
+    "s115",
+    "s121",
+    "s139",
+    "s145",
+    "s163",
+    "s169",
+    "s187",
+    "s186",
+    "s180",
+    "s168",
+    "s162",
+    "s156",
+    "s144",
+    "s138",
+    "s132",
+    "s120",
+    "s114",
+    "s108",
+    "s96",
+    "s90",
+    "s84",
+    "s72",
+    "s66",
+    "s60",
+    "s48",
+    "s42",
+    "s36",
+    "s24",
+    "s18",
+    "s12",
+    "s0"
+   ]
+  ],
+  [
+   {
+    "match": "any",
+    "rules": [
+     {
+      "field": "fav",
+      "op": "is",
+      "value": true
+     },
+     {
+      "field": "minutes",
+      "op": "gte",
+      "value": 3.4
+     }
+    ],
+    "sort": "title",
+    "limit": 10
+   },
+   [
+    "s155",
+    "s165",
+    "s65",
+    "s70",
+    "s185",
+    "s190",
+    "s85",
+    "s35",
+    "s45",
+    "s5"
+   ]
+  ],
+  [
+   {
+    "rules": [
+     {
+      "field": "played_days",
+      "op": "not_within",
+      "value": 30
+     },
+     {
+      "field": "codec",
+      "op": "is",
+      "value": "OPUS"
+     }
+    ],
+    "sort": "last_played"
+   },
+   []
+  ],
+  [
+   {
+    "rules": [
+     {
+      "field": "added_days",
+      "op": "within",
+      "value": 3
+     },
+     {
+      "field": "title",
+      "op": "not_contains",
+      "value": "song"
+     }
+    ],
+    "sort": "artist"
+   },
+   [
+    "s8",
+    "s16",
+    "s24",
+    "s32",
+    "s40",
+    "s48",
+    "s56",
+    "s64",
+    "s80",
+    "s88",
+    "s96",
+    "s104",
+    "s112",
+    "s120",
+    "s128",
+    "s136",
+    "s152",
+    "s160",
+    "s168",
+    "s176",
+    "s184",
+    "s66",
+    "s106",
+    "s114",
+    "s122",
+    "s130",
+    "s146",
+    "s154",
+    "s4",
+    "s12",
+    "s20",
+    "s28",
+    "s44",
+    "s52",
+    "s60",
+    "s68",
+    "s76",
+    "s84",
+    "s92",
+    "s100",
+    "s116",
+    "s124",
+    "s132",
+    "s140",
+    "s148",
+    "s156",
+    "s164",
+    "s172",
+    "s188",
+    "s67",
+    "s107",
+    "s115",
+    "s123",
+    "s131",
+    "s147",
+    "s155",
+    "s163",
+    "s65",
+    "s105",
+    "s113",
+    "s121",
+    "s129",
+    "s145",
+    "s161",
+    "s69",
+    "s109",
+    "s125",
+    "s133",
+    "s149",
+    "s157",
+    "s165",
+    "s71",
+    "s111",
+    "s119",
+    "s127",
+    "s151",
+    "s159",
+    "s167",
+    "s158",
+    "s166",
+    "s70",
+    "s110",
+    "s118",
+    "s134",
+    "s150"
+   ]
+  ],
+  [
+   {
+    "rules": [
+     {
+      "field": "bitrate",
+      "op": "lte",
+      "value": "160"
+     },
+     {
+      "field": "plays",
+      "op": "gte",
+      "value": 2
+     }
+    ],
+    "sort": "new"
+   },
+   [
+    "s8",
+    "s35",
+    "s44",
+    "s71",
+    "s98",
+    "s107",
+    "s134",
+    "s161",
+    "s170",
+    "s16",
+    "s70",
+    "s106",
+    "s142",
+    "s15",
+    "s51",
+    "s105",
+    "s141",
+    "s177",
+    "s14",
+    "s23",
+    "s50",
+    "s77",
+    "s86",
+    "s113",
+    "s140",
+    "s149",
+    "s176",
+    "s22",
+    "s58",
+    "s112",
+    "s148",
+    "s184",
+    "s21",
+    "s57",
+    "s93",
+    "s147",
+    "s183",
+    "s2",
+    "s29",
+    "s56",
+    "s65",
+    "s92",
+    "s119",
+    "s128",
+    "s155",
+    "s182",
+    "s191",
+    "s28",
+    "s64",
+    "s100",
+    "s154",
+    "s190",
+    "s9",
+    "s63",
+    "s99",
+    "s135",
+    "s189"
+   ]
+  ],
+  [
+   {
+    "rules": [
+     {
+      "field": "name",
+      "op": "contains",
+      "value": "ñ"
+     }
+    ],
+    "sort": "nope",
+    "limit": -3
+   },
+   []
+  ]
+ ],
+ "clean_rules": [
+  [
+   {
+    "match": "all",
+    "rules": [
+     {
+      "field": "artist",
+      "op": "contains",
+      "value": "artist"
+     }
+    ],
+    "sort": "plays"
+   },
+   {
+    "match": "all",
+    "rules": [
+     {
+      "field": "artist",
+      "op": "contains",
+      "value": "artist"
+     }
+    ],
+    "sort": "plays",
+    "limit": 0
+   }
+  ],
+  [
+   {
+    "match": "any",
+    "rules": [
+     {
+      "field": "fav",
+      "op": "is",
+      "value": true
+     },
+     {
+      "field": "minutes",
+      "op": "gte",
+      "value": 3.4
+     }
+    ],
+    "sort": "title",
+    "limit": 10
+   },
+   {
+    "match": "any",
+    "rules": [
+     {
+      "field": "fav",
+      "op": "is",
+      "value": true
+     },
+     {
+      "field": "minutes",
+      "op": "gte",
+      "value": 3.4
+     }
+    ],
+    "sort": "title",
+    "limit": 10
+   }
+  ],
+  [
+   {
+    "rules": [
+     {
+      "field": "played_days",
+      "op": "not_within",
+      "value": 30
+     },
+     {
+      "field": "codec",
+      "op": "is",
+      "value": "OPUS"
+     }
+    ],
+    "sort": "last_played"
+   },
+   {
+    "match": "all",
+    "rules": [
+     {
+      "field": "played_days",
+      "op": "not_within",
+      "value": 30.0
+     },
+     {
+      "field": "codec",
+      "op": "is",
+      "value": "OPUS"
+     }
+    ],
+    "sort": "last_played",
+    "limit": 0
+   }
+  ],
+  [
+   {
+    "rules": [
+     {
+      "field": "added_days",
+      "op": "within",
+      "value": 3
+     },
+     {
+      "field": "title",
+      "op": "not_contains",
+      "value": "song"
+     }
+    ],
+    "sort": "artist"
+   },
+   {
+    "match": "all",
+    "rules": [
+     {
+      "field": "added_days",
+      "op": "within",
+      "value": 3.0
+     },
+     {
+      "field": "title",
+      "op": "not_contains",
+      "value": "song"
+     }
+    ],
+    "sort": "artist",
+    "limit": 0
+   }
+  ],
+  [
+   {
+    "rules": [
+     {
+      "field": "bitrate",
+      "op": "lte",
+      "value": "160"
+     },
+     {
+      "field": "plays",
+      "op": "gte",
+      "value": 2
+     }
+    ],
+    "sort": "new"
+   },
+   {
+    "match": "all",
+    "rules": [
+     {
+      "field": "bitrate",
+      "op": "lte",
+      "value": 160.0
+     },
+     {
+      "field": "plays",
+      "op": "gte",
+      "value": 2.0
+     }
+    ],
+    "sort": "new",
+    "limit": 0
+   }
+  ],
+  [
+   {
+    "rules": [
+     {
+      "field": "name",
+      "op": "contains",
+      "value": "ñ"
+     }
+    ],
+    "sort": "nope",
+    "limit": -3
+   },
+   {
+    "match": "all",
+    "rules": [
+     {
+      "field": "name",
+      "op": "contains",
+      "value": "ñ"
+     }
+    ],
+    "sort": "new",
+    "limit": 0
+   }
+  ]
+ ]
+}

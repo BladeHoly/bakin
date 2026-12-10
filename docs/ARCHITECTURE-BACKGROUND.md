@@ -1,5 +1,9 @@
 # Bakin in the background: one small controller, the rest on demand
 
+> **Historical (0.6–0.24, the Tauri app).** Since 1.0 (β B3) Bakin is one native process with no
+> WebView2; the numbers and the process tree below describe the old app. The 1.0 budgets are
+> checked by the native smoke (C116 and the `window_open_mb` gate).
+
 ## Where we are (0.6.2, measured on the user's PC, Task Manager numbers)
 
 | Process | Memory | Needed in the tray? |

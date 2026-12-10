@@ -22,7 +22,7 @@ def app_dir() -> Path:
     if override := os.environ.get("BAKIN_HOME"):
         base = Path(override)
     elif sys.platform == "win32":
-        base = Path(os.environ.get("LOCALAPPDATA", Path.home())) / WINDOWS_DATA_NAME
+        base = default_dir()
         if not base.exists():
             _move_out_of_install_folder(base)
         moved = redirect_target(base)
@@ -41,8 +41,24 @@ REDIRECT = "redirect.txt"
 
 
 def default_dir() -> Path:
-    """Where Bakin's data lives unless it was moved (Windows: %LOCALAPPDATA%\BakinData)."""
-    return Path(os.environ.get("LOCALAPPDATA", Path.home())) / WINDOWS_DATA_NAME
+    r"""Where Bakin's data lives unless it was moved (Windows: %LOCALAPPDATA%\BakinData)."""
+    base = Path(os.environ.get("LOCALAPPDATA", Path.home())) / WINDOWS_DATA_NAME
+    guard_real(base)
+    return base
+
+
+# The test suites (tests/conftest.py, and what they start) name the user's real data folder here:
+# resolving it then fails loudly instead of writing there (QA C910: a test's background thread
+# outlived its BAKIN_HOME and filled the real imageinfo.json, 2026-12-07).
+REAL_DATA_GUARD = "BAKIN_REAL_DATA_GUARD"
+
+
+def guard_real(base: Path) -> None:
+    real = os.environ.get(REAL_DATA_GUARD)
+    if not real:
+        return
+    if os.path.normcase(os.path.abspath(base)) == os.path.normcase(os.path.abspath(real)):
+        raise RuntimeError(f"a test resolved the user's real data folder ({real}) without its own BAKIN_HOME")
 
 
 def redirect_target(base: Path) -> Path | None:
@@ -131,8 +147,54 @@ def is_inside(child: Path, parent: Path) -> bool:
         return False
 
 
+def test_home() -> Path | None:
+    """The test copy's folder (BAKIN_HOME), or None. A test copy never writes in the user's own
+    folders: its downloads go to BAKIN_HOME/Descargas and `~` is BAKIN_HOME (QA C480)."""
+    h = os.environ.get("BAKIN_HOME")
+    return Path(h) if h else None
+
+
+def user_home() -> Path:
+    """What `~` stands for: the test copy's folder, else the user's."""
+    return test_home() or Path.home()
+
+
+def expand_user(p) -> Path:
+    """`Path(p).expanduser()`, except that in a test copy `~` is BAKIN_HOME."""
+    path = Path(str(p))
+    h = test_home()
+    if h is None:
+        return path.expanduser()
+    s = str(p)
+    if s == "~" or s.startswith(("~/", "~\\")):
+        return h / s[2:]
+    return path
+
+
+def is_private(p: Path, base: Path) -> bool:
+    """`p` is inside Bakin's private data (`base`), where no download may go. A test copy's
+    BAKIN_HOME/Descargas lives inside its data folder and is the one exception."""
+    h = test_home()
+    return is_inside(p, base) and not (h is not None and is_inside(p, h / "Descargas"))
+
+
 def user_downloads_dir() -> Path:
-    """The user's Downloads folder (where Windows really has it, even if moved)."""
+    """The user's Downloads folder (where Windows really has it, even if moved); a test copy's
+    BAKIN_HOME/Descargas."""
+    if (h := test_home()) is not None:
+        return h / "Descargas"
+    return _known_folder("374DE290-123F-4565-9164-39C4925E467B", "Downloads")  # FOLDERID_Downloads
+
+
+def user_file_dirs() -> list[Path]:
+    """Downloads, Documents and Desktop (where Windows really has them, OneDrive included): where a
+    file the page names without a dialog may be read from (SEC §1, QA C138)."""
+    return [user_downloads_dir(),
+            _known_folder("FDD39AD0-238F-46AF-ADB4-6C85480369C7", "Documents"),  # FOLDERID_Documents
+            _known_folder("B4BFCC3A-DB2C-424C-B029-7FE99A87C641", "Desktop")]    # FOLDERID_Desktop
+
+
+def _known_folder(guid: str, fallback: str) -> Path:
     if sys.platform == "win32":
         try:
             import ctypes
@@ -143,7 +205,7 @@ def user_downloads_dir() -> Path:
                 _fields_ = [("data", ctypes.c_byte * 16)]
 
             folder_id = GUID()
-            folder_id.data[:] = uuid.UUID("374DE290-123F-4565-9164-39C4925E467B").bytes_le  # FOLDERID_Downloads
+            folder_id.data[:] = uuid.UUID(guid).bytes_le
             out = ctypes.c_wchar_p()
             shell32 = ctypes.windll.shell32
             if shell32.SHGetKnownFolderPath(ctypes.byref(folder_id), 0, None, ctypes.byref(out)) == 0:
@@ -153,7 +215,7 @@ def user_downloads_dir() -> Path:
                     ctypes.windll.ole32.CoTaskMemFree(out)
         except Exception:
             pass
-    return Path.home() / "Downloads"
+    return Path.home() / fallback
 
 
 def config_file() -> Path:

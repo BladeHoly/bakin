@@ -1,16 +1,36 @@
 """Shared fixtures."""
 
+import atexit
 import io
+import os
+import shutil
+import tempfile
+import threading
+from pathlib import Path
 
 import pytest
 from PIL import Image
 
 from bakin import redact
 
+# QA C910: no test may ever read or write the user's real data folder (%LOCALAPPDATA%\BakinData).
+# 2026-12-07 a colour thread of test_index_parity outlived its test: with BAKIN_HOME gone it wrote
+# 130 pytest pictures into the real imageinfo.json. So, for the whole session:
+# * BAKIN_HOME always names a sandbox, also between tests (what a test sets is undone back to it);
+# * the real folder is named in BAKIN_REAL_DATA_GUARD: bakin.paths and bakin-core::paths (the
+#   probes the tests start inherit it) fail loudly if anything resolves it.
+REAL_LOCALAPPDATA = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
+os.environ["BAKIN_REAL_DATA_GUARD"] = str(Path(REAL_LOCALAPPDATA) / "BakinData")
+_SESSION_HOME = tempfile.mkdtemp(prefix="bakin-pytest-home-")
+os.environ["BAKIN_HOME"] = _SESSION_HOME
+atexit.register(shutil.rmtree, _SESSION_HOME, True)
+
 
 @pytest.fixture(autouse=True)
 def _isolate(tmp_path, monkeypatch):
     monkeypatch.setenv("BAKIN_HOME", str(tmp_path / "apphome"))
+    # a test that drops BAKIN_HOME on purpose resolves a LOCALAPPDATA of its own, never the user's
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "localappdata"))
     redact.clear_secrets()
     # never the real Windows Credential Manager: a dict per test
     from bakin import credstore, wallhaven
@@ -43,6 +63,15 @@ def _isolate(tmp_path, monkeypatch):
         w = getattr(s, "_worker", None)
         if w is not None and w.is_alive():
             w.join(timeout=5)
+    # the engine's background threads (colours, loudness, MusicBrainz…) end with their test, while
+    # its BAKIN_HOME is still set (C910)
+    for s in made:
+        for ev in ("_mb_cancel", "_loud_cancel"):
+            if getattr(s, ev, None) is not None:
+                getattr(s, ev).set()
+    for t in threading.enumerate():
+        if t.name in ("bakin-colors", "bakin-loudness", "bakin-musicbrainz") and t.is_alive():
+            t.join(timeout=10)
     wallhaven.forget_key_cache()
     redact.clear_secrets()
 

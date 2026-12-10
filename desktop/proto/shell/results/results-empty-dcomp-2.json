@@ -1,0 +1,72 @@
+{
+  "label": "empty-dcomp-2",
+  "gpui": "gpui-pre =0.3.11 + gpui-kit =0.9.0",
+  "direct_composition_disabled": false,
+  "foreground_before": 3540850,
+  "monitors": [
+    {
+      "device": "\\\\.\\DISPLAY1",
+      "primary": true,
+      "rect_px": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "work_px": [
+        0,
+        0,
+        1920,
+        1032
+      ],
+      "dpi": 96,
+      "scale": 1.0
+    },
+    {
+      "device": "\\\\.\\DISPLAY2",
+      "primary": false,
+      "rect_px": [
+        -1080,
+        -383,
+        1080,
+        1920
+      ],
+      "work_px": [
+        -1080,
+        -383,
+        1080,
+        1872
+      ],
+      "dpi": 96,
+      "scale": 1.0
+    }
+  ],
+  "target_monitor": {
+    "device": "\\\\.\\DISPLAY2",
+    "primary": false,
+    "rect_px": [
+      -1080,
+      -383,
+      1080,
+      1920
+    ],
+    "work_px": [
+      -1080,
+      -383,
+      1080,
+      1872
+    ],
+    "dpi": 96,
+    "scale": 1.0
+  },
+  "empty": {
+    "first_frame_drawn_ms": 86.9992,
+    "visible_ms": 89.1788,
+    "first_vsync_frame_ms": 89.40910000000001,
+    "private_ws_mb_after_3s": 15.85546875,
+    "ws_mb": 46.08984375,
+    "private_bytes_mb": 56.6796875,
+    "foreground_after_is_ours": false,
+    "foreground_unchanged": true
+  }
+}

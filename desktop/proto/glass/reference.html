@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Reference for Z2 (b): today's frost, rendered by Chromium with the vendored glass-midas, the
+     same layout and backdrop as the GPUI prototype. Screenshot it headless (see RESULTS.md). -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <script type="importmap">{"imports":{"@glass-midas/core":"../../ui/vendor/glass-midas/core/index.js"}}</script>
+  <link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+  <style>
+    html { background: #0d0c14; color-scheme: dark; }
+    html, body { margin: 0; width: 960px; height: 600px; overflow: hidden; color: rgb(255 255 255 / 0.94);
+      font: 14px "Segoe UI", system-ui, sans-serif; }
+    canvas { position: fixed; inset: 0; z-index: -1; }
+    gm-surface { position: absolute; box-sizing: border-box; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .chip { padding: 5px 12px; border-radius: 999px; font-size: 13px; background: rgb(255 255 255 / 0.1); width: fit-content; }
+    .chip.on { background: rgb(255 255 255 / 0.22); box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.55); }
+    .row { padding: 6px 0; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+    .muted { color: rgb(255 255 255 / 0.66); }
+  </style>
+</head>
+<body>
+  <gm-surface material="frost" variant="lite" radius="24" style="left:10px;top:10px;width:254px;height:52px">
+    <b style="font-size:18px">Bakin</b></gm-surface>
+  <gm-surface material="frost" variant="lite" radius="24" style="left:274px;top:10px;width:676px;height:52px;justify-content:center">
+    <span class="muted">Buscar en la biblioteca…</span></gm-surface>
+  <gm-surface material="frost" variant="lite" radius="24" style="left:10px;top:72px;width:254px;height:518px">
+    <div class="chip on" style="width:auto">Música</div><div class="chip" style="width:auto">Imágenes</div>
+    <div class="chip" style="width:auto">Descargas</div><div class="chip" style="width:auto">Convertir</div>
+    <div class="chip" style="width:auto">Configuración</div></gm-surface>
+  <gm-surface material="frost" variant="lite" radius="24" style="left:274px;top:72px;width:676px;height:518px">
+    <div style="font-size:20px;font-weight:600">Vidrio: tres modos</div>
+    <div class="muted">Prototipo Z2 del paso cero. Elegí un modo:</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <span class="chip">a · Desenfoque de Windows</span><span class="chip">a · Mica</span>
+      <span class="chip on">b · Frost propio</span><span class="chip">c · Refractar el escritorio</span>
+      <span class="chip">c · misma HWND</span></div>
+    <div class="row">Massive Attack — Teardrop</div><div class="row">Boards of Canada — Roygbiv</div>
+    <div class="row">Burial — Archangel</div><div class="row">Air — La femme d'argent</div>
+    <div class="row">Portishead — Roads</div><div class="row">Bonobo — Kerala</div>
+    <div class="muted" style="font-size:12px">referencia: Chromium + glass-midas</div>
+  </gm-surface>
+  <script type="module">
+    import '../../ui/vendor/glass-midas/components/index.js';
+    // drawBackdrop() from desktop/ui/app.js, verbatim except for the fade-in.
+    const w = 960, h = 600;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d');
+    g.fillStyle = '#0d0c14'; g.fillRect(0, 0, w, h);
+    const hues = [[124, 92, 255], [40, 190, 170], [210, 80, 190], [90, 120, 255]];
+    const big = Math.max(w, h);
+    [[0.1, 0.08, 0.7], [0.92, 0.22, 0.6], [0.58, 1.0, 0.75], [0.3, 0.62, 0.42]].forEach(([x, y, r], i) => {
+      const [R, G, B] = hues[i % hues.length];
+      const gr = g.createRadialGradient(x * w, y * h, 0, x * w, y * h, big * r);
+      gr.addColorStop(0, `rgb(${R} ${G} ${B} / 0.17)`); gr.addColorStop(1, `rgb(${R} ${G} ${B} / 0)`);
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    });
+    const img = g.getImageData(0, 0, w, h); const d = img.data; let x = 0x2f6b1d3 | 0;
+    for (let i = 0; i < d.length; i += 4) {
+      x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
+      const n = ((x >>> 24) - 128) / 32; d[i] += n; d[i + 1] += n; d[i + 2] += n;
+    }
+    g.putImageData(img, 0, 0);
+    document.body.prepend(c);
+  </script>
+</body>
+</html>

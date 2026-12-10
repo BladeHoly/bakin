@@ -1,0 +1,5 @@
+# One target folder for the whole workspace: packaging/*.ps1, .github/workflows/release.yml
+# and the tests find the app at desktop/target/{debug,release,smoke}. Relative to desktop/.
+# (Until β B3 it was desktop/src-tauri/target, inside the Tauri shell.)
+[build]
+target-dir = "target"

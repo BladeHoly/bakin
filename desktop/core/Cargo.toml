@@ -1,0 +1,106 @@
+[package]
+name = "bakin-core"
+version = "0.1.0"
+description = "Bakin's core: data folder, migrations, library metadata and index, audio tags, thumbnails, Recycle Bin, measurement and UI state (no UI)"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[features]
+default = ["tags", "thumbs", "measure", "index", "music", "queue", "downloads", "system", "backup", "lan"]
+# audio tags with lofty (A3); off for a binary that only needs the data folder
+tags = ["dep:lofty"]
+# thumbnails (A7): decoders, resizing, the worker pool and cache pruning; song covers need `tags`
+thumbs = ["tags", "dep:image", "dep:jpeg-decoder", "dep:fast_image_resize", "dep:windows"]
+# BAKIN_MEASURE=1 (A8): measure.json with frames, memory, CPU and GPU of Bakin's processes
+measure = ["dep:windows"]
+# the library index (PLAN-1.0 α3: I1, I3, I4, I5, I9): scan + cache + queries, image sizes and
+# dominant colours, the Recycle Bin (IFileOperation and its $I index), folder watching
+index = ["tags", "thumbs", "dep:notify", "windows/Win32_UI_Shell", "windows/Win32_UI_Shell_Common", "windows/Win32_System_Com", "windows/Win32_Storage_FileSystem"]
+# Música (PLAN-1.0 U1): plays, views, playlists, mixes, stats, duplicates, title clean-up,
+# mirror folders; with `tags`, writing tags and covers (and their undo) with lofty
+music = ["dep:regex", "dep:unicode-normalization", "dep:chrono"]
+# the download queue and its scheduler (PLAN-1.0 α5, Q1/Q2): queue.json, lanes, holds, limits;
+# download hours, daily limit, pushback, follows, the yt-dlp check (local time with chrono)
+queue = ["dep:chrono"]
+# downloads and conversions in Rust (PLAN-1.0 α6, D1–D3): yt-dlp's arguments, presets, the runner
+# and its friendly errors, archive.txt; the vault (DPAPI) and the Credential Manager; tools in a
+# kill-on-close Job object; ffmpeg conversions, pictures with `image`; the loudness scan; moving
+# the download folders (SHA-256 across drives)
+downloads = ["queue", "thumbs", "index", "dep:regex", "dep:sha2", "dep:zip", "dep:flate2", "windows/Win32_Networking_WinHttp", "windows/Data_Xml_Dom", "windows/UI_Notifications", "windows/Foundation", "image/png", "image/jpeg", "image/bmp", "windows/Win32_System_JobObjects", "windows/Win32_Security", "windows/Win32_Security_Cryptography", "windows/Win32_Security_Credentials", "windows/Win32_System_Memory", "windows/Win32_System_Diagnostics_ToolHelp", "windows/Win32_System_Threading", "windows/Win32_Storage_FileSystem", "windows/Win32_System_Com", "windows/Win32_UI_Shell", "windows/System_UserProfile", "windows/Storage", "windows/Storage_Streams", "windows/Win32_System_Registry"]
+
+# what replaces Tauri at the system level (PLAN-1.0 β B2/B7): global shortcuts (hotkeys.json and
+# their states), «Iniciar con Windows» (the Run key, Task Manager's switch) and Bakin's own updater
+# (latest.json, minisign like Tauri's plugin, the swap with its way back)
+system = ["downloads", "dep:minisign-verify", "dep:base64", "dep:semver", "windows/Win32_System_Registry"]
+# «Copia de seguridad» (PLAN-1.0 α7 P3): export, preview and import of bakin/backup.py's zip,
+# with an undo journal
+backup = ["downloads", "music", "dep:getrandom"]
+# «En tu casa» (PLAN 0.21; β): the home network's OpenSubsonic server and the phone's page, moved
+# here from the Tauri shell (lan.rs) so the native app serves it too; the pairing code's randomness
+lan = ["dep:axum", "dep:tokio", "dep:tokio-util", "dep:md-5", "dep:if-addrs", "dep:form_urlencoded", "dep:base64", "dep:getrandom"]
+
+[dependencies]
+getrandom = { version = "0.3", optional = true }
+axum = { version = "0.8", optional = true, default-features = false, features = ["tokio", "http1"] }
+tokio = { version = "1", optional = true, features = ["rt-multi-thread", "net", "fs", "io-util", "sync", "time"] }
+tokio-util = { version = "0.7", optional = true, features = ["io"] }
+md-5 = { version = "0.10", optional = true }
+if-addrs = { version = "0.13", optional = true }
+form_urlencoded = { version = "1", optional = true }
+# preserve_order: files keep their keys in the order Python writes them;
+# float_roundtrip: a float read and written back is the same number (tags-backup.jsonl's "at")
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+sha1_smol = "1"
+tempfile = "3"
+# music: the title clean-up and duplicates regexes, NFKD/NFKC like unicodedata, local dates
+# and hours for mixes and statistics
+regex = { version = "1", default-features = false, features = ["std", "unicode", "perf"], optional = true }
+unicode-normalization = { version = "0.1", optional = true }
+chrono = { version = "0.4", default-features = false, features = ["clock"], optional = true }
+lofty = { version = "0.25", optional = true }
+# thumbnails (A7): zune-jpeg (through image) for JPEG at full size and the other formats;
+# jpeg-decoder to scale a JPEG down while decoding it (PIL's draft); resizing with SIMD
+image = { version = "0.25", optional = true, default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff"] }
+jpeg-decoder = { version = "0.3", optional = true, default-features = false }
+fast_image_resize = { version = "5", optional = true }
+# watching the library's folders (index, I9): what yt-dlp leaves appears by itself
+notify = { version = "8", optional = true, default-features = false }
+# downloads: SHA-256 of a copy across drives (relocate) and of the tools' releases
+sha2 = { version = "0.10", optional = true }
+# downloads: the tools' zips from their releases (only deflate, in pure Rust)
+zip = { version = "9.2", optional = true, default-features = false, features = ["deflate-flate2"] }
+# system: the updater's signature (the version Tauri's plugin uses), base64 and versions
+minisign-verify = { version = "0.3", optional = true }
+base64 = { version = "0.22", optional = true }
+semver = { version = "1", optional = true }
+flate2 = { version = "1.1", optional = true, default-features = false, features = ["rust_backend"] }
+
+[target.'cfg(windows)'.dependencies]
+# the pool's thread priority (thumbs); process memory, CPU times and PDH's GPU counters (measure)
+windows = { version = "0.62", optional = true, features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Performance", "Win32_System_SystemInformation"] }
+
+[[bin]]
+# The music core next to Python for tests/test_music_parity.py (src/bin/music_probe.rs):
+# writes only in the data folder or the folders it's given.
+name = "bakin-music-probe"
+path = "src/bin/music_probe.rs"
+required-features = ["music", "tags"]
+
+[[bin]]
+# A small tool for the Python cross-tests (tests/test_core_parity.py,
+# packaging/compare-tags.py): prints what bakin-core computes as JSON. Read-only
+# except `thumb` (writes into the data folder given) and `thumb-bench` (a temp folder).
+name = "bakin-core-probe"
+path = "src/bin/probe.rs"
+
+[[bin]]
+# yt-dlp's stand-in for the tests and the smoke's copy (BAKIN_FAKE_YTDLP with BAKIN_HOME): Bakin's
+# real arguments in, yt-dlp's lines out, a generated WAV; never the network (src/bin/fake_ytdlp.rs)
+name = "bakin-fake-ytdlp"
+path = "src/bin/fake_ytdlp.rs"
+required-features = ["downloads"]
+[dev-dependencies]
+# lan.rs tests: an async test runtime and tower's oneshot on the router
+tokio = { version = "1", features = ["macros", "rt"] }
+tower = { version = "0.5", features = ["util"] }

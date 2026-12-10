@@ -1,0 +1,90 @@
+[
+ [
+  "add",
+  "abc",
+  [
+   "s4",
+   "s1",
+   "s4",
+   "s5"
+  ]
+ ],
+ [
+  "remove",
+  "abc",
+  [
+   "s2",
+   "zz"
+  ]
+ ],
+ [
+  "rename",
+  "s3",
+  "s3b"
+ ],
+ [
+  "mirror",
+  "sm1",
+  {
+   "folder": "E:\\auto",
+   "mode": "copy",
+   "remove_ok": false,
+   "adopt": true
+  }
+ ],
+ [
+  "save",
+  "abc",
+  "  Viaje largo  ",
+  "list",
+  null,
+  null,
+  1800000000.25
+ ],
+ [
+  "save",
+  "sm1",
+  "Mejores",
+  "smart",
+  {
+   "match": "any",
+   "rules": [
+    {
+     "field": "plays",
+     "op": "gte",
+     "value": "3"
+    },
+    {
+     "field": "artist",
+     "op": "is",
+     "value": " Daft "
+    }
+   ],
+   "sort": "title",
+   "limit": "7"
+  },
+  null,
+  1800000000.25
+ ],
+ [
+  "save",
+  "abc",
+  "Viaje",
+  "list",
+  null,
+  [
+   "s9",
+   "s8"
+  ],
+  1800000000.25
+ ],
+ [
+  "delete",
+  "old"
+ ],
+ [
+  "mirror",
+  "sm1",
+  null
+ ]
+]

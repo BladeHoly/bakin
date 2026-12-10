@@ -1,7 +1,5 @@
-"""Application service (bakin/service.py) and the desktop page it serves, without a window."""
+"""Application service (bakin/service.py), without a window."""
 
-import base64
-import hashlib
 import json
 import re
 import threading
@@ -13,20 +11,9 @@ from bakin import service
 
 ROOT = Path(__file__).resolve().parents[1]
 UI = ROOT / "desktop" / "ui"
-TAURI_CONF = ROOT / "desktop" / "src-tauri" / "tauri.conf.json"
 
 
-# ------------------------------------------------------------------ the page
-
-def test_csp_importmap_hash_matches_inline_import_map():
-    html = (UI / "index.html").read_text(encoding="utf-8")
-    importmap = re.search(r'<script type="importmap">(.*?)</script>', html, re.S).group(1)
-    digest = base64.b64encode(hashlib.sha256(importmap.encode()).digest()).decode()
-    csp = json.loads(TAURI_CONF.read_text(encoding="utf-8"))["app"]["security"]["csp"]
-    script_src = csp["script-src"] if isinstance(csp, dict) else csp.split("script-src")[1].split(";")[0]
-    assert f"'sha256-{digest}'" in script_src
-    assert "unsafe-inline" not in script_src
-
+# ------------------------------------------------------------------ glass-midas (the tokens, the phone page's styles)
 
 def test_vendored_library_is_complete_and_local():
     vendor = UI / "vendor" / "glass-midas"
@@ -38,20 +25,10 @@ def test_vendored_library_is_complete_and_local():
         assert "https://" not in text and "fetch(" not in text, js
 
 
-def test_page_only_calls_whitelisted_engine_methods():
-    js = (UI / "app.js").read_text(encoding="utf-8")
-    rust = (ROOT / "desktop" / "src-tauri" / "src" / "lib.rs").read_text(encoding="utf-8")
-    allowed = set(re.findall(r'"(\w+)"', rust.split("ENGINE_METHODS")[1].split("];")[0]))
-    from bakin.sidecar import METHODS
-    used = set(re.findall(r"\bcall\('(\w+)'", js))
-    assert used and used <= allowed <= set(METHODS)
-
-
 # ------------------------------------------------------------------ settings
 
 def test_default_folder_is_the_users_downloads():
     from bakin.paths import user_downloads_dir
-    assert service.DEFAULT_SETTINGS["out_dir"] == str(user_downloads_dir())
     assert service.load_settings()["out_dir"] == str(user_downloads_dir())  # nothing saved yet
 
 
@@ -205,24 +182,24 @@ def test_versions_agree_and_changelog_is_current():
     import sys
     import tomllib
     from bakin import __version__
-    conf = json.loads(TAURI_CONF.read_text(encoding="utf-8"))
+    # the app's crate is the one source (release.ps1, release.yml, build-installer.ps1 read it)
+    app = tomllib.loads((ROOT / "desktop" / "app" / "Cargo.toml").read_text(encoding="utf-8"))["package"]["version"]
     pkg = json.loads((ROOT / "desktop" / "package.json").read_text(encoding="utf-8"))
-    cargo = tomllib.loads((ROOT / "desktop" / "src-tauri" / "Cargo.toml").read_text(encoding="utf-8"))
     py = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    versions = {conf["version"], pkg["version"], cargo["package"]["version"], py["project"]["version"], __version__}
+    versions = {app, pkg["version"], py["project"]["version"], __version__}
     assert len(versions) == 1, versions
     log = json.loads((UI / "changelog.json").read_text(encoding="utf-8"))
-    assert log[0]["version"] == conf["version"] and all(r["items"] for r in log)
+    assert log[0]["version"] == app and all(r["items"] for r in log)
     r = subprocess.run([sys.executable, str(ROOT / "packaging" / "changelog.py"), "--check"])
     assert r.returncode == 0
 
 
 def test_updater_only_trusts_signed_releases_from_the_public_repo():
-    conf = json.loads(TAURI_CONF.read_text(encoding="utf-8"))
-    up = conf["plugins"]["updater"]
-    assert up["pubkey"] and conf["bundle"]["createUpdaterArtifacts"] is True
-    assert up["endpoints"] == ["https://github.com/BladeHoly/bakin/releases/latest/download/latest.json"]
-    assert "dangerousInsecureTransportProtocol" not in up
+    # the native updater (bakin_core::update): one feed, over https, from the public repo, and a key
+    rs = (ROOT / "desktop" / "core" / "src" / "update.rs").read_text(encoding="utf-8")
+    feeds = re.findall(r'pub const FEED_URL: &str = "([^"]+)";', rs)
+    assert feeds == ["https://github.com/BladeHoly/bakin/releases/latest/download/latest.json"]
+    assert re.search(r'pub const PUBKEY: &str = "[A-Za-z0-9+/=]{40,}";', rs)
 
 
 def test_data_moves_out_of_the_default_install_folder(tmp_path, monkeypatch):
@@ -267,12 +244,6 @@ def test_media_needs_tools(monkeypatch, tmp_path):
     monkeypatch.setattr(tools, "missing", lambda required=None: ["yt-dlp", "ffmpeg"])
     r = service.Service().start("download", "https://soundcloud.com/a/b", {})
     assert not r["ok"] and r["field"] == "tools" and r["missing"] == ["yt-dlp", "ffmpeg"]
-
-
-def test_page_finds_selects_wrapped_by_gm_select():
-    js = (UI / "app.js").read_text(encoding="utf-8")
-    # gm-select moves a select's id to its button; the page's $ must undo that.
-    assert "gm-select-trigger" in js.split("const $ =")[1].split("};")[0]
 
 
 def test_convert_queue_validates_inputs(monkeypatch, tmp_path):
@@ -463,3 +434,60 @@ def test_yt_dlp_is_checked_once_a_day_and_right_after_youtube_pushes_back(monkey
     # and the PO Token option is gone
     assert "pot_provider" not in mediadl.load_settings()
     assert not svc.media_set_option("pot_provider", True)["ok"]
+
+
+# ------------------------------------------------------------------ game mode and start (OPT F8, I4)
+
+def test_game_mode_holds_follow_and_tool_checks(monkeypatch):
+    import time
+    from bakin import tools
+    lowered = []
+    monkeypatch.setattr(tools, "set_game_mode", lambda on: lowered.append(on))
+    svc = service.Service(lambda e: None)
+    checks = []
+    real_maintenance = service.Service.media_maintenance
+    monkeypatch.setattr(service.Service, "media_maintenance", lambda self, force=False: (checks.append("yt-dlp") if self is svc else None) or {"ok": True})
+    monkeypatch.setattr(service.Service, "_check_follows", lambda self, now: (checks.append("follows") if self is svc else None) or 0)
+    assert svc.set_game_mode(True) == {"ok": True, "game_mode": True}
+    svc._tick(now=time.time() + 25 * 3600)
+    assert checks == [] and lowered == [True]
+    svc.set_game_mode(False)  # the game left: what came due is checked now
+    svc._tick(now=time.time() + 25 * 3600 + 15)
+    assert sorted(checks) == ["follows", "yt-dlp"] and lowered == [True, False]
+    # the real check says no mid-game too (the page or a 429 may ask)
+    svc.set_game_mode(True)
+    assert real_maintenance(svc, force=True)["started"] is False
+
+
+def test_no_tool_check_in_the_first_minutes(monkeypatch):
+    import time
+    from bakin import tools
+    monkeypatch.setenv("BAKIN_SHELL_START", str(time.time()))
+    st = tools._state()
+    st["yt-dlp"] = {}
+    tools._save_state(st)
+    svc = service.Service(lambda e: None)
+    checks = []
+    monkeypatch.setattr(service.Service, "media_maintenance", lambda self, force=False: (checks.append(1) if self is svc else None) or {"ok": True})
+    svc._tick(now=time.time() + 60)
+    assert checks == []  # never checked, but Bakin just started
+    svc._tick(now=time.time() + service.START_GRACE + 1)
+    assert checks == [1]
+
+
+def test_a_due_follow_does_not_keep_the_engine_up_mid_game(monkeypatch):
+    from bakin import tools
+    monkeypatch.setattr(tools, "set_game_mode", lambda on: None)
+    svc = service.Service(lambda e: None)
+    monkeypatch.setattr(svc, "_load_follows", lambda: [{"kind": "media", "enabled": True, "last_check": 0, "every_hours": 24}])
+    assert svc.sleep_if_idle()["idle"] is False  # due now: it checks
+    svc.set_game_mode(True)
+    assert svc.sleep_if_idle()["idle"] is True   # mid-game: it waits for the game to end
+
+
+def test_the_shell_starts_the_engine_in_game_mode(monkeypatch):
+    from bakin import tools
+    seen = []
+    monkeypatch.setattr(tools, "set_game_mode", lambda on: seen.append(on))
+    monkeypatch.setenv("BAKIN_GAME_MODE", "1")
+    assert service.Service(lambda e: None)._game_mode is True and seen == [True]

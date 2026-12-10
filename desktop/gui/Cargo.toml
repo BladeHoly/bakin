@@ -1,0 +1,68 @@
+[package]
+name = "bakin-ui"
+version = "0.1.0"
+description = "Bakin's native interface (GPUI): glass-midas tokens, components, window, image cache"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+name = "bakin_ui"
+
+[features]
+# The test probe (PLAN-1.0 A5, TEST §3.2): HTTP on 127.0.0.1 with a token, serving the registry,
+# input to our own window, captures of our own window and metrics, for packaging/ui-smoke.mjs.
+# Never in `default` and never in a build that ships (release.ps1 checks the exe).
+probe = ["dep:getrandom", "dep:log", "bakin-core/measure", "image/png"]
+
+[dependencies]
+# Pinned with `=` (PLAN-1.0 §1.6, §3): gpui-pre moves every ~2 weeks; it's raised on purpose.
+# gpui-kit turns gpui's default features back on (Linux-only ones, plus the Windows manifest),
+# so default-features = false here only states the intent (desktop/proto/shell/RESULTS.md Z1).
+gpui = { package = "gpui-pre", version = "=0.3.11", default-features = false, features = ["windows-manifest"] }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.11", default-features = false }
+# Only for the Input (gpui-component's), its Root and the test helpers.
+gpui-kit = { version = "=0.9.0", default-features = false, features = ["component"] }
+raw-window-handle = "0.6"
+# Building the backdrop and the generated thumbnails (BGRA frames for RenderImage). PNG only for
+# the top bar's mark (the user's «B», built in); pictures are decoded by bakin-core's thumbs.
+image = { version = "0.25", default-features = false, features = ["png"] }
+futures = "0.3"
+# Descargas: «Siguen mañana a las 00:05» in local time (bakin-core already builds it)
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+# the mini (α2): mini.json, and ui-state.json for the window's options (bakin_core::ui_state);
+# the probe adds bakin-core's `measure`
+serde_json = "1"
+# Música (α4 U5–U10): the views' sorts, rules and songs of `bakin_core::music` (pure Rust: regex,
+# unicode-normalization, chrono), shared by the sample library and the real one
+# `downloads`: Wallhaven's sizes and the Selección's estimate (bakin_core::wallhaven), the liked list's URL
+bakin-core = { path = "../core", default-features = false, features = ["music", "downloads"] }
+# probe only (see [features])
+getrandom = { version = "0.3", optional = true }
+log = { version = "0.4", optional = true, features = ["std"] }
+# Line caps and joins for the icons' strokes (the tessellator gpui already builds with).
+lyon_tessellation = "1.0"
+# «En tu casa»'s QR (bakin::qr): the crate and version the Tauri shell used (home.rs).
+qrcode = { version = "0.14", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+# Same windows-rs as gpui-pre-windows, so it builds once. (Gdi and Xps: the probe's
+# PrintWindow capture; the bindings cost nothing when unused.)
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_Xps",
+    "Win32_Graphics_Dwm",
+    "Win32_System_Threading",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+    # SetWindowSubclass: the window keeps its accent after minimize, show, DPI… (QA C1001)
+    "Win32_UI_Shell",
+] }
+
+[dev-dependencies]
+gpui = { package = "gpui-pre", version = "=0.3.11", default-features = false, features = ["windows-manifest", "test-support"] }
+gpui-kit = { version = "=0.9.0", default-features = false, features = ["component", "test-support"] }
+# Configuración's tests write a data folder of their own
+tempfile = "3"

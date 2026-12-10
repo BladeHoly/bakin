@@ -451,6 +451,83 @@ def main_artist(artist: str) -> str:
     return a.strip()
 
 
+# Albums (QA C914, C921): by album and main artist, a compilation as one card, «Varios artistas».
+# A compilation is songs that share the album name and either a folder (songs by 3 or more main
+# artists there: a soundtrack) or a «Various Artists» album-artist tag; three artists' «Greatest
+# Hits» in their own folders stay three cards. The same as bakin-core's music::views::Albums.
+COMPILATION_ARTISTS = 3
+VARIOUS_ARTISTS = ("various artists", "various", "varios artistas", "varios", "artistas varios", "va", "v.a.", "v/a",
+                   "vários artistas", "artistes divers", "verschiedene interpreten", "verschiedene künstler",
+                   "compilation", "compilación", "compilacion", "recopilatorio")
+
+
+def album_fold(album: str) -> str:
+    """An album's name for grouping: its letters and digits, casefolded («…and all» = «... and all»)."""
+    f = (album or "").casefold()
+    k = "".join(c for c in f if c.isalnum())
+    return k or f.strip()
+
+
+def is_various_artist(album_artist: str) -> bool:
+    """An album-artist tag that says «Various Artists»."""
+    return (album_artist or "").casefold().strip() in VARIOUS_ARTISTS
+
+
+def sort_name(name: str) -> str:
+    """A name as Artistas and Álbumes sort it: casefolded, without the symbols in front («(Hi-DRIVERS)»,
+    «*namirin», «… And Justice» go under their letters, C927). The same as bakin-core's views::sort_name."""
+    f = (name or "").casefold()
+    i = 0
+    while i < len(f) and not f[i].isalnum():
+        i += 1
+    return f[i:] or f
+
+
+def folder_of(path: str) -> str:
+    """The folder a song is in, for grouping (casefolded, either slash)."""
+    return (path or "").replace("\\", "/").rpartition("/")[0].casefold()
+
+
+class Albums:
+    def __init__(self, songs: list[dict]):
+        by: dict[tuple, set] = {}
+        self.various: set[str] = set()
+        for s in songs:
+            if (s.get("album") or "").strip():
+                a = album_fold(s["album"])
+                if is_various_artist(s.get("album_artist") or ""):
+                    self.various.add(a)
+                by.setdefault((a, folder_of(s.get("path") or "")), set()).add(main_artist(s.get("artist") or ""))
+        self.folders = {k for k, a in by.items() if len(a) >= COMPILATION_ARTISTS}
+        self.various |= {a for a, _ in self.folders}
+
+    def _compiled(self, s: dict, a: str) -> bool:
+        return is_various_artist(s.get("album_artist") or "") or (a, folder_of(s.get("path") or "")) in self.folders
+
+    def key(self, s: dict) -> tuple | None:
+        album = s.get("album") or ""
+        if not album.strip():
+            return None
+        a = album_fold(album)
+        return (a, "" if self._compiled(s, a) else main_artist(s.get("artist") or ""))
+
+    def is_various(self, album: str) -> bool:
+        """Whether some compilation has this album name."""
+        return album_fold(album) in self.various
+
+    def contains(self, s: dict, album: str, artist: str) -> bool:
+        """The album view's songs: a card's own (the compilation's for artist "", never another
+        folder's same-name album), else that album by that main artist."""
+        if artist:
+            return in_album(s, album, artist)
+        return self.key(s) == (album_fold(album), "")
+
+
+def in_album(s: dict, album: str, artist: str) -> bool:
+    """That album however it's spelled, by that main artist (any, for "")."""
+    return album_fold(s.get("album") or "") == album_fold(album) and (
+        not artist or main_artist(s.get("artist") or "") == main_artist(artist))
+
 def _spread(chosen: list[dict]) -> list[dict]:
     """The same artist twice in a row only when nothing else is left."""
     out, rest = [], list(chosen)
@@ -459,6 +536,9 @@ def _spread(chosen: list[dict]) -> list[dict]:
         k = next((n for n, i in enumerate(rest) if not last or main_artist(i.get("artist", "")) != last), 0)
         out.append(rest.pop(k))
     return out
+
+
+RECENT_MAX = 100  # «Escuchadas hace poco»: the last songs played, not all of them (C925)
 
 
 FEW_PLAYS = 50  # under this many plays in all, the daily mix goes by what's new and loved, not by plays

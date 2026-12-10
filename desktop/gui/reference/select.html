@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>select</title>
+<!-- the DOM gm-select builds (select.js #build), with the list open under the first one -->
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/core/tokens.css">
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div class="row">
+  <gm-select style="width:220px">
+    <button class="gm-input gm-select-trigger" data-id="select-period" aria-expanded="true"><span class="gm-select-value">Mes</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <gm-popover class="gm-select-list x-open" material="frost" role="listbox">
+      <div class="gm-select-option" role="option" aria-selected="false">Semana</div>
+      <div class="gm-select-option x-active" role="option" aria-selected="true">Mes</div>
+      <div class="gm-select-option" role="option" aria-selected="false">Año</div>
+      <div class="gm-select-option" role="option" aria-selected="false">Todo</div>
+    </gm-popover>
+  </gm-select>
+  <div class="col" style="width:220px">
+    <gm-select class="gm-select-placeholder">
+      <button class="gm-input gm-select-trigger" data-id="select-quality" aria-expanded="false"><span class="gm-select-value">Elige una calidad</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </gm-select>
+    <gm-select>
+      <button class="gm-input gm-select-trigger" data-id="select-off" disabled><span class="gm-select-value">Original</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </gm-select>
+  </div>
+</div>
+<script src="kit.js"></script>
+</body>
+</html>

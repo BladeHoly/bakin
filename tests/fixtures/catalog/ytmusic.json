@@ -1,0 +1,90 @@
+{
+  "_comment": "A recorded YouTube Music catalogue in ytmusicapi 1.12's shapes (made-up names and ids): what a test copy of bakin-catalog answers from (BAKIN_NET_FIXTURES/ytmusic.json). Queries are the words as typed, case and spaces aside. 'errors' make a query or an id fail like the site does.",
+  "queries": {
+    "luna clara": {
+      "songs": [
+        {"resultType": "song", "videoId": "aaaaaaaaaa1", "title": "Marea Alta", "artists": [{"name": "Luna Clara", "id": "UC_luna"}],
+         "album": {"name": "Faro", "id": "MPREb_faro"}, "duration": "3:20", "duration_seconds": 200, "isExplicit": false,
+         "videoType": "MUSIC_VIDEO_TYPE_ATV", "thumbnails": [{"url": "https://lh3.googleusercontent.com/m1=w60-h60-l90-rj", "width": 60, "height": 60}, {"url": "https://lh3.googleusercontent.com/m1=w120-h120-l90-rj", "width": 120, "height": 120}]},
+        {"resultType": "song", "videoId": "aaaaaaaaaa2", "title": "Marea Alta (Official Video)", "artists": [{"name": "Luna Clara", "id": "UC_luna"}],
+         "album": null, "duration": "3:22", "duration_seconds": 202, "isExplicit": false,
+         "videoType": "MUSIC_VIDEO_TYPE_OMV", "thumbnails": [{"url": "https://i.ytimg.com/vi/aaaaaaaaaa2/sddefault.jpg", "width": 400, "height": 300}]},
+        {"resultType": "song", "videoId": "aaaaaaaaaa3", "title": "Marea Alta (En Vivo)", "artists": [{"name": "Luna Clara", "id": "UC_luna"}],
+         "album": {"name": "En el Faro", "id": "MPREb_vivo"}, "duration": "4:01", "duration_seconds": 241, "isExplicit": false,
+         "videoType": "MUSIC_VIDEO_TYPE_ATV", "thumbnails": []},
+        {"resultType": "song", "videoId": "aaaaaaaaaa4", "title": "Puerto", "artists": [{"name": "Luna Clara", "id": "UC_luna"}, {"name": "Coro Norte"}],
+         "album": {"name": "Faro", "id": "MPREb_faro"}, "duration_seconds": 185, "isExplicit": true, "isAvailable": false,
+         "videoType": "MUSIC_VIDEO_TYPE_ATV", "thumbnails": []},
+        {"resultType": "song", "title": "sin id"}
+      ],
+      "albums": [
+        {"resultType": "album", "browseId": "MPREb_faro", "title": "Faro", "type": "Album", "year": "2024",
+         "artists": [{"name": "Luna Clara", "id": "UC_luna"}], "playlistId": "OLAK5uy_faro", "isExplicit": false,
+         "thumbnails": [{"url": "https://lh3.googleusercontent.com/faro=w120-h120-l90-rj"}]},
+        {"resultType": "album", "browseId": "MPREb_sinlista", "title": "Bruma", "type": "EP", "year": "2021",
+         "artists": [{"name": "Luna Clara"}], "thumbnails": []}
+      ],
+      "artists": [
+        {"resultType": "artist", "browseId": "UC_luna", "artist": "Luna Clara", "thumbnails": [{"url": "https://lh3.googleusercontent.com/a=w120-h120-l90-rj"}]}
+      ],
+      "playlists": [
+        {"resultType": "playlist", "browseId": "VLPL_mareas", "title": "Mareas", "author": "Alguien", "itemCount": "12", "thumbnails": []}
+      ]
+    },
+    "luna clrara": {
+      "songs": [
+        {"resultType": "song", "videoId": "aaaaaaaaaa1", "title": "Marea Alta", "artists": [{"name": "Luna Clara", "id": "UC_luna"}],
+         "album": {"name": "Faro", "id": "MPREb_faro"}, "duration": "3:20", "duration_seconds": 200, "isExplicit": false,
+         "videoType": "MUSIC_VIDEO_TYPE_ATV", "thumbnails": [{"url": "https://lh3.googleusercontent.com/m1=w60-h60-l90-rj", "width": 60, "height": 60}, {"url": "https://lh3.googleusercontent.com/m1=w120-h120-l90-rj", "width": 120, "height": 120}]}
+      ]
+    },
+    "zzqx nada": {},
+    "artista, invitada - tema uno (feat. invitada)": {
+      "songs": [
+        {"resultType": "song", "videoId": "bbbbbbbbbb1", "title": "Tema Uno (feat. Invitada)", "artists": [{"name": "Artista"}, {"name": "Invitada"}],
+         "album": {"name": "Disco de prueba"}, "duration_seconds": 201, "isExplicit": true, "videoType": "MUSIC_VIDEO_TYPE_ATV", "thumbnails": []},
+        {"resultType": "song", "videoId": "bbbbbbbbbb2", "title": "Tema Uno (Live)", "artists": [{"name": "Artista"}],
+         "duration_seconds": 230, "isExplicit": true, "videoType": "MUSIC_VIDEO_TYPE_UGC", "thumbnails": []}
+      ]
+    },
+    "artista - tema dos - remix": {
+      "songs": [
+        {"resultType": "song", "videoId": "bbbbbbbbbb3", "title": "Tema Dos", "artists": [{"name": "Artista"}],
+         "duration_seconds": 180, "isExplicit": false, "videoType": "MUSIC_VIDEO_TYPE_ATV", "thumbnails": []}
+      ]
+    }
+  },
+  "albums": {
+    "MPREb_faro": {"title": "Faro", "type": "Album", "year": "2024", "artists": [{"name": "Luna Clara", "id": "UC_luna"}],
+                   "audioPlaylistId": "OLAK5uy_faro", "thumbnails": [{"url": "https://lh3.googleusercontent.com/faro=w226-h226-l90-rj"}],
+                   "tracks": [
+                     {"videoId": "aaaaaaaaaa1", "title": "Marea Alta", "artists": [{"name": "Luna Clara"}], "duration_seconds": 200, "thumbnails": null, "isAvailable": true},
+                     {"videoId": "aaaaaaaaaa4", "title": "Puerto", "artists": [{"name": "Luna Clara"}], "duration_seconds": 185, "thumbnails": null, "isAvailable": false},
+                     {"title": "sin id"}
+                   ]},
+    "MPREb_sinlista": {"title": "Bruma", "type": "EP", "artists": [{"name": "Luna Clara"}], "audioPlaylistId": "OLAK5uy_bruma",
+                       "thumbnails": [], "tracks": []}
+  },
+  "artists": {
+    "UC_luna": {"name": "Luna Clara", "subscribers": "12,3 k", "thumbnails": [{"url": "https://lh3.googleusercontent.com/a=w540-h540-l90-rj"}],
+                "songs": {"browseId": "VLOLAK5uy_luna", "results": [
+                  {"videoId": "aaaaaaaaaa1", "title": "Marea Alta", "artists": [{"name": "Luna Clara"}], "album": {"name": "Faro"}, "thumbnails": []}
+                ]},
+                "albums": {"results": [{"browseId": "MPREb_faro", "title": "Faro", "year": "2024", "thumbnails": []}]},
+                "singles": {"results": [{"browseId": "MPREb_sinlista", "title": "Bruma", "type": "EP", "thumbnails": []}]}}
+  },
+  "playlists": {
+    "PL_mareas": {"title": "Mareas", "author": [{"name": "Alguien"}], "trackCount": 2, "thumbnails": [],
+                  "tracks": [
+                    {"videoId": "aaaaaaaaaa1", "title": "Marea Alta", "artists": [{"name": "Luna Clara"}], "duration_seconds": 200},
+                    {"videoId": "aaaaaaaaaa2", "title": "Marea Alta (Official Video)", "artists": [{"name": "Luna Clara"}], "duration_seconds": 202}
+                  ]}
+  },
+  "errors": {
+    "bloqueo": "Server returned HTTP 429: Too Many Requests.",
+    "robot": "Server returned HTTP 403: Sign in to confirm you're not a bot",
+    "lento": "timeout",
+    "sin red": "offline",
+    "MPREb_roto": "KeyError: 'contents'"
+  }
+}

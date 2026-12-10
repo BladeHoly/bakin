@@ -67,6 +67,16 @@ def fetch(text: str, session=None) -> dict:
         from pathlib import Path
         out = from_page(Path(fake).read_text(encoding="utf-8"))
         return {**out, "limited": False}
+    if os.environ.get("BAKIN_HOME") and session is None:
+        # a test copy never goes online: a recorded page (BAKIN_NET_FIXTURES/spotify/<kind>-<id>.html)
+        # or «no connection»
+        from pathlib import Path
+        fx = os.environ.get("BAKIN_NET_FIXTURES")
+        page = Path(fx) / "spotify" / f"{kind}-{sid}.html" if fx else None
+        if page is None or not page.is_file():
+            raise SpotifyError("No se pudo conectar con Spotify.")
+        out = from_page(page.read_text(encoding="utf-8"))
+        return {**out, "limited": out["kind"] == "playlist" and len(out["tracks"]) >= 100}
     import requests
     get = (session or requests).get
     try:

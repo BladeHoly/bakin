@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>popover</title>
+<!-- gm-popover material=frost, open under its chip (anchorTo: centered, 8 px down) -->
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/core/tokens.css">
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* the chip as the native Chip draws it (button.rs: 14 px) */
+.chip14 { font-size: 14px; }
+.swatch { width: 24px; height: 24px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div style="display:flex; justify-content:center; width:488px">
+  <button class="gm-chip chip14" aria-pressed="true" id="opener">Color…</button>
+</div>
+<gm-popover material="frost" id="pop" style="position:absolute; display:block">
+  <div style="width:220px; display:flex; flex-direction:column; gap:8px">
+    <div style="font-size:14px; font-weight:600">Filtrar por color</div>
+    <div style="display:flex; gap:6px"><span class="swatch" style="background:#cc3333"></span><span class="swatch" style="background:#ffcc33"></span><span class="swatch" style="background:#77cc33"></span><span class="swatch" style="background:#0099cc"></span><span class="swatch" style="background:#663399"></span><span class="swatch" style="background:#fff"></span></div>
+    <div style="font-size:12px; color:var(--gm-ink-muted)">Muestra las fotos con ese color.</div>
+  </div>
+</gm-popover>
+<script>
+  // anchor.js anchorTo(el, opener, false, 8): centered on the button, 8 px under it
+  const a = document.getElementById('opener').getBoundingClientRect(), p = document.getElementById('pop');
+  p.style.left = `${a.left + a.width / 2 - p.offsetWidth / 2}px`; p.style.top = `${a.bottom + 8}px`;
+</script>
+<script src="kit.js"></script>
+</body>
+</html>

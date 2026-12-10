@@ -35,12 +35,18 @@ Foundation accepts the project, signed through it: see
 
 ## Layout
 
-* `desktop/` — the Tauri 2 shell (Rust: window, tray, player, updater, home
-  server) and the page (`desktop/ui`, built with glass-midas).
-* `bakin/` — the Python engine (`python -m bakin.sidecar`): library, queue,
-  yt-dlp, Wallhaven, conversions.
-* `packaging/` — engine freeze, UI smoke test, release script, third-party
-  notices (`notices.py`).
+* `desktop/` — the app, in Rust: `app` (the `bakin` binary), `core` (library,
+  downloads, updater, «En tu casa», no UI), `gui` (the interface, on GPUI) and
+  `media` (the player, media keys, covers and lyrics). `desktop/ui` only keeps
+  data the build reads: glass-midas's tokens, the English table (`i18n/en.js`),
+  `tokens.css` and the changelog Bakin shows in «Novedades».
+* `bakin/` — Python: `catalog_engine.py` is `bakin-catalog`, the small helper
+  that answers YouTube Music's catalogue and Spotify's track names; the rest is
+  the 0.x engine, kept as the reference the Rust port is tested against.
+* `packaging/` — the native installer (`installer/bakin.nsi`), the catalogue
+  freeze, the UI smoke test, the release script, third-party notices.
+* `tools/` — Go tools for development and tests (the icon set, the English
+  table, the update test).
 * `docs/` — architecture notes and QA scenarios.
 * `.github/workflows/release.yml` — the build that produces every release.
 
@@ -49,27 +55,32 @@ Foundation accepts the project, signed through it: see
 ```powershell
 python -m venv .venv; .venv\Scripts\pip install -e .[test]
 .venv\Scripts\python -m pytest
-cd desktop; npm install; npx tauri dev
+cd desktop; cargo test --workspace
+$env:BAKIN_HOME = "$env:TEMP\bakin-dev"; $env:BAKIN_MUTE = '1'; cargo run -p bakin   # a copy with its own data
 ```
+
+The UI smoke test (`pwsh -File packaging\ui-smoke.ps1`) builds Bakin with its
+test probe and drives a throwaway copy of it (its own data folder, muted), never
+your installed Bakin.
 
 ## Build
 
-On Windows 10/11 with Python 3.11 or newer, Node.js, stable Rust and Visual
+On Windows 10/11 with Python 3.11 or newer, stable Rust, NSIS 3.08+ and Visual
 Studio Build Tools («Desktop development with C++»):
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\pip install -e . pyinstaller
 .\packaging\build-bootloader.ps1   # PyInstaller's bootloader, built locally
-.\packaging\build-engine.ps1       # the engine: desktop\src-tauri\engine-dist\bakin-engine
+.\packaging\build-catalog.ps1      # the catalogue helper: desktop\engine-dist\bakin-catalog
 .venv\Scripts\python packaging\notices.py   # THIRD-PARTY-NOTICES.md
-cd desktop; npm ci; npx tauri build
+cd desktop; cargo build --release -p bakin; cd ..
+.\packaging\build-installer.ps1 -Exe desktop\target\release\bakin.exe `
+    -Out desktop\target\release\Bakin-setup.exe -CatalogDir desktop\engine-dist\bakin-catalog
 ```
 
-The installer ends up in `desktop\src-tauri\target\release\bundle\nsis\`.
-To sign the update, `tauri build` needs the updater key in
-`TAURI_SIGNING_PRIVATE_KEY`; without it, build with
-`npx tauri build --no-bundle` or use `npx tauri dev`.
+No WebView2 and no Node.js are needed to build or run Bakin (the release
+signs updates with the Tauri CLI's signer only: `desktop/package.json`).
 
 Published versions are not built on anyone's PC: the public
 [`release.yml`](.github/workflows/release.yml) workflow builds them on
@@ -78,17 +89,14 @@ publishes.
 
 ## License
 
-Bakin's source code is under the **MIT** license ([`LICENSE`](LICENSE)).
-
-The engine inside the installer (`bakin-engine.exe`) bundles
-[mutagen](https://github.com/quodlibet/mutagen), which is GPL, so that
-executable, as distributed, is under the **GPL-2.0 or later**
-([`licenses/GPL-2.0.txt`](licenses/GPL-2.0.txt)); its complete source is this
-repository. Every dependency's license is in
+Bakin's source code is under the **MIT** license ([`LICENSE`](LICENSE)), and
+so is everything in the installer that is built from it: `bakin.exe` and the
+catalogue helper (`bakin-catalog.exe`, which carries no GPL package).
+PyInstaller's bootloader inside the helper is GPL-2.0-or-later with its
+exception for programs under any license. Every dependency's license is in
 [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md), which is also installed
 with the app. yt-dlp, ffmpeg and deno don't ship with Bakin: they are
 downloaded from their official releases on your PC when needed.
-
 ## Open source and code signing
 
 <!-- Pending SignPath Foundation's acceptance: when it arrives, move the
@@ -110,7 +118,9 @@ Code signing policy:
 
 ## Privacy
 
-Bakin has no accounts, no servers of its own and no telemetry. It only
+Bakin has no accounts, no servers of its own and sends no telemetry (an
+optional performance log for development, off by default, stays on your PC:
+see SECURITY.md). It only
 connects when you ask it to or when you turned the option on:
 
 * **Wallhaven** (wallhaven.cc): wallpaper searches and downloads; the API

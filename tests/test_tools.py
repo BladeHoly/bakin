@@ -203,3 +203,106 @@ def test_a_broken_state_file_is_forgotten():
 def test_run_quick():
     assert tools.run_quick([sys.executable, "-c", "print('hola')"]).strip() == "hola"
     assert tools.run_quick([str(tools.tools_dir() / "no-such.exe")]) is None
+
+
+# ------------------------------------------------------------- process hygiene (PLAN-1.0 Q4, OPT F3)
+
+def _kernel32():
+    import ctypes
+    from ctypes import wintypes
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.OpenProcess.restype = wintypes.HANDLE
+    k.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    k.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    k.GetPriorityClass.argtypes = [wintypes.HANDLE]
+    k.CloseHandle.argtypes = [wintypes.HANDLE]
+    return k
+
+
+def _gone(pid: int, wait_ms: int = 10000) -> bool:
+    k = _kernel32()
+    h = k.OpenProcess(0x00100000, False, pid)  # SYNCHRONIZE
+    if not h:
+        return True  # already gone
+    try:
+        return k.WaitForSingleObject(h, wait_ms) == 0
+    finally:
+        k.CloseHandle(h)
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows job objects")
+def test_tools_and_what_they_start_die_with_the_engine():
+    # the engine dying closes the job: yt-dlp (two processes) and the ffmpeg it started go with it
+    import subprocess
+    job = tools.Job()
+    assert job.handle
+    code = ("import subprocess, sys, time; c = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']);"
+            " print(c.pid, flush=True); time.sleep(60)")
+    p = job.popen([sys.executable, "-c", code], stdout=subprocess.PIPE)
+    grandchild = int(p.stdout.readline())
+    assert p.poll() is None and not _gone(grandchild, 0)
+    job.close()
+    assert p.wait(timeout=10) is not None
+    assert _gone(grandchild)
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows priority classes")
+def test_game_mode_lowers_the_tools_and_brings_them_back():
+    job = tools.Job()
+    k = _kernel32()
+    prio = lambda proc: k.GetPriorityClass(int(proc._handle))  # noqa: E731
+    first = job.popen([sys.executable, "-c", "import time; time.sleep(30)"])
+    try:
+        job.set_low(True)
+        assert prio(first) == tools.BELOW_NORMAL_PRIORITY_CLASS
+        mid_game = job.popen([sys.executable, "-c", "import time; time.sleep(30)"])
+        assert prio(mid_game) == tools.BELOW_NORMAL_PRIORITY_CLASS
+        job.set_low(False)
+        assert prio(first) == prio(mid_game) == tools.NORMAL_PRIORITY_CLASS
+    finally:
+        job.close()
+
+
+def test_every_tool_starts_through_the_job():
+    # yt-dlp and ffmpeg never start outside tools.popen (no orphans, priority in game mode)
+    from pathlib import Path
+    root = Path(tools.__file__).parent
+    for name in ("mediadl.py", "convert.py", "loudness.py"):
+        assert "subprocess.Popen(" not in (root / name).read_text(encoding="utf-8"), name
+
+def test_a_zip_member_over_the_size_cap_is_refused(github, monkeypatch):
+    # (Security review 2026-11-07, SEC §5; QA C136) a zip bomb from a compromised release can't
+    # fill the disk: past MAX_MEMBER the install stops, the old copy stays, nothing is left behind
+    monkeypatch.setattr(tools, "MAX_MEMBER", 1000)
+    t = tools.TOOLS["ffmpeg"]
+    old = tools.managed_path("ffmpeg")
+    old.parent.mkdir(parents=True)
+    old.write_bytes(b"old")
+    z = zipped({"ffmpeg-x/bin/ffmpeg.exe": b"\0" * 5000, "ffmpeg-x/bin/ffprobe.exe": b"ok"})
+    github({t.sums_url: f"{sha(z)}  ffmpeg-master-latest-win64-gpl.zip\n".encode(), t.url: z})
+    with pytest.raises(tools.ToolError, match="demasiado grande"):
+        tools.install("ffmpeg")
+    assert old.read_bytes() == b"old"
+    assert sorted(p.name for p in tools.tools_dir().iterdir()) == ["ffmpeg"]
+
+
+def test_the_cap_counts_bytes_not_the_header(tmp_path, monkeypatch):
+    # a header that lies about the size is still stopped by the bytes counted (or by zipfile)
+    monkeypatch.setattr(tools, "MAX_MEMBER", 1000)
+    zp = tmp_path / "t.zip"
+    zp.write_bytes(zipped({"a.exe": b"x" * 5000}))
+    with zipfile.ZipFile(zp) as z:
+        z.getinfo("a.exe").file_size = 10
+        with pytest.raises((tools.ToolError, zipfile.BadZipFile)):
+            tools._extract_capped(z, "a.exe", tmp_path / "a.exe")
+    assert not (tmp_path / "a.exe").exists() or (tmp_path / "a.exe").stat().st_size <= 1000
+
+
+def test_only_the_expected_names_come_out_of_a_zip(github):
+    # the name allowlist: anything else in the zip (a planted dll, a path that climbs) stays inside
+    t = tools.TOOLS["deno"]
+    z = zipped({"deno.exe": b"deno", "../../evil.exe": b"no", "x/evil.dll": b"no"})
+    github({t.sums_url: sha(z).encode(), t.url: z})
+    tools.install("deno")
+    assert sorted(p.name for p in tools.managed_path("deno").parent.iterdir()) == ["deno.exe"]
+    assert not (tools.tools_dir().parent / "evil.exe").exists()

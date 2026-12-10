@@ -1,7 +1,7 @@
 # Bakin — reglas de diseño
 
-Cómo se ve y se comporta la interfaz de Bakin. Valen para la ventana de hoy
-(WebView + glass-midas) y para la interfaz nativa de la 1.0: los nombres de
+Cómo se ve y se comporta la interfaz de Bakin. Nacieron con la ventana web
+(WebView + glass-midas, hasta la 0.24) y valen para la interfaz nativa de la 1.0: los nombres de
 los tokens dicen el tamaño en px para que se lean igual en CSS y en GPUI.
 
 Lo que se puede comprobar solo, se comprueba (al final, «Chequeos»).

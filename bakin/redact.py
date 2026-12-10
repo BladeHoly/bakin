@@ -13,6 +13,8 @@ SENSITIVE_NAMES = (
     "__Secure-1PSIDCC", "__Secure-3PSIDCC", "SIDCC", "LOGIN_INFO", "po_token",
     # generic
     "sessionid", "csrftoken", "authorization", "password", "apikey", "x-api-key",
+    # tokens in URLs and JSON (the native shell's log, PLAN-1.0 P3; same list in core/src/redact.rs)
+    "token", "access_token", "refresh_token", "id_token", "signature", "sig",
 )
 
 _NAME_ALT = "|".join(re.escape(n) for n in SENSITIVE_NAMES)
@@ -22,7 +24,9 @@ _PATTERNS = (
     # "name": "value" / 'name': 'value' (JSON, dict reprs)
     re.compile(rf"(?i)(['\"](?:{_NAME_ALT})['\"]\s*:\s*['\"])([^'\"]+)"),
     # Header lines
-    re.compile(r"(?i)\b(cookie|set-cookie|x-api-key)(\s*[:=]\s*)([^\r\n]+)"),
+    re.compile(r"(?i)\b(cookie|set-cookie|x-api-key|authorization|proxy-authorization)(\s*[:=]\s*)([^\r\n]+)"),
+    # a cookies.txt line (Netscape format): domain, flag, path, secure, expiry, name, VALUE
+    re.compile(r"(?m)^((?:#HttpOnly_)?[^\t\r\n#][^\t\r\n]*\t(?:TRUE|FALSE)\t[^\t\r\n]*\t(?:TRUE|FALSE)\t-?\d+\t[^\t\r\n]+\t)[^\r\n]*"),
 )
 
 _lock = threading.Lock()
@@ -51,6 +55,7 @@ def redact(text: object) -> str:
     s = _PATTERNS[0].sub(lambda m: f"{m[1]}=[REDACTED]", s)
     s = _PATTERNS[1].sub(lambda m: f"{m[1]}[REDACTED]", s)
     s = _PATTERNS[2].sub(lambda m: f"{m[1]}{m[2]}[REDACTED]", s)
+    s = _PATTERNS[3].sub(lambda m: f"{m[1]}[REDACTED]", s)
     return s
 
 

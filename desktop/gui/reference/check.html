@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>check</title>
+<!-- .gm-check (off, on, some = indeterminate, invalid, disabled) and .gm-check-label -->
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/core/tokens.css">
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div class="row" style="align-items:center">
+  <input type="checkbox" class="gm-check" aria-label="Elegir" data-id="check-off">
+  <input type="checkbox" class="gm-check" aria-label="Elegido" checked data-id="check-on">
+  <input type="checkbox" class="gm-check" aria-label="Algunos elegidos" id="some">
+  <input type="checkbox" class="gm-check" aria-label="Falta elegir" aria-invalid="true">
+  <input type="checkbox" class="gm-check" aria-label="No disponible" checked disabled>
+  <label class="gm-check-label"><input type="checkbox" class="gm-check" id="all">Seleccionar todo</label>
+</div>
+<script>document.getElementById('some').indeterminate = true; document.getElementById('all').indeterminate = true;</script>
+<script src="kit.js"></script>
+</body>
+</html>

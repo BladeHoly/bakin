@@ -29,7 +29,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from .paths import app_dir, is_inside
+from .paths import app_dir, expand_user, is_inside
 
 IMAGE = {"jpg", "jpeg", "png", "webp", "gif", "bmp", "tif", "tiff", "avif", "heic", "heif", "jfif"}
 VIDEO = {"mp4", "m4v", "mov", "webm", "mkv", "avi", "wmv", "mpg", "mpeg", "3gp"}
@@ -103,7 +103,7 @@ def sync_preset_folders(download_root: Path, presets: list[dict]) -> list[str]:
     offered = {str(x).lower() for x in data.get("offered", [])}
     added = []
     for preset in presets:
-        f = Path(str(preset.get("folder") or "")).expanduser()
+        f = expand_user(str(preset.get("folder") or ""))
         if not f.is_absolute() or not f.is_dir():
             continue
         f = f.resolve()
@@ -116,6 +116,101 @@ def sync_preset_folders(download_root: Path, presets: list[dict]) -> list[str]:
     data = _folders_data()
     _atomic_json(_folders_file(), {**data, "offered": sorted(offered)})
     return added
+
+
+# -------------------------------------------------------- Música and Imágenes
+# QA C970 (the user's decision, 2026-12-07): Imágenes never scans the music folders. A music
+# preset's folder and everything under it, and a folder the user added from Música, keep only
+# their songs; a folder the user added from Imágenes always shows whole. One added before Bakin
+# remembered where goes by what it holds. bakin-core's index::Spaces does the same.
+
+PHOTO_FOLDERS, MUSIC_FOLDERS = "photo_folders", "music_folders"
+
+
+def _space_list(data: dict, key: str) -> set[str]:
+    return {str(p).lower() for p in data.get(key) or [] if isinstance(p, str)}
+
+
+def mark_folder_space(folder: Path, photos: bool) -> None:
+    """The user added `folder` from Imágenes (`photos`) or from Música."""
+    data = _folders_data()
+    key = PHOTO_FOLDERS if photos else MUSIC_FOLDERS
+    _atomic_json(_folders_file(), {**data, key: sorted(_space_list(data, key) | {str(folder).lower()})})
+
+
+def forget_folder_space(gone: list[Path]) -> None:
+    if not gone:
+        return
+    data = _folders_data()
+    drop = {str(p).lower() for p in gone}
+    for key in (PHOTO_FOLDERS, MUSIC_FOLDERS):
+        if key in data:
+            data[key] = sorted(_space_list(data, key) - drop)
+    _atomic_json(_folders_file(), data)
+
+
+def music_roots(download_root: Path) -> list[Path]:
+    """The folders the music presets download into (media.json's presets in audio mode, relative
+    ones inside the download folder), resolved; before any preset, «Música» there."""
+    try:
+        presets = json.loads((app_dir() / "media.json").read_text(encoding="utf-8")).get("presets")
+    except (OSError, ValueError, AttributeError):
+        presets = None
+    if not isinstance(presets, list) or not presets:
+        presets = [{"folder": "Música", "mode": "audio"}]
+    out: list[Path] = []
+    for p in presets:
+        if not isinstance(p, dict) or (p.get("mode") or "audio") != "audio":
+            continue
+        folder = str(p.get("folder") or "").strip() or "Música"
+        f = expand_user(folder)
+        f = (f if f.is_absolute() else download_root / f).resolve()
+        if is_inside(download_root, f):  # never the download folder itself (Wallhaven, Videos)
+            continue
+        if str(f).lower() not in {str(o).lower() for o in out}:
+            out.append(f)
+    return out
+
+
+class Spaces:
+    def __init__(self, download_root: Path):
+        data = _folders_data()
+        self.photos = _space_list(data, PHOTO_FOLDERS)
+        self.music = _space_list(data, MUSIC_FOLDERS)
+        self.roots = music_roots(download_root)
+
+    def music_root(self, col: Collection) -> bool:
+        """A music preset's folder (or one under it), or added from Música."""
+        return str(col.root).lower() in self.music or any(is_inside(col.root, r) for r in self.roots)
+
+    def music_part(self, col: Collection):
+        """None (every file shows), "all" (only the songs), a list of subfolders (rel prefixes,
+        lower case: only their songs) or "content" (all of it when songs are most of it)."""
+        key = str(col.root).lower()
+        if key in self.photos:
+            return None
+        if self.music_root(col):
+            return "all"
+        dirs = [r.relative_to(col.root).as_posix().lower() for r in self.roots
+                if is_inside(r, col.root) and r.resolve() != col.root.resolve()]
+        if dirs:
+            return dirs
+        return "content"  # Wallhaven's and Videos never have a song; an old Bakin music folder does
+
+
+def keep_for_spaces(part, entries: list) -> tuple[list, bool]:
+    """Keeps of a collection's files (rel, kind, …) what its music part lets Imágenes see, and
+    whether the whole collection is Música's."""
+    if part is None:
+        return entries, False
+    if part == "all":
+        return [e for e in entries if e["kind"] == "audio"], True
+    if part == "content":
+        if sum(1 for e in entries if e["kind"] == "audio") * 2 > len(entries):
+            return [e for e in entries if e["kind"] == "audio"], True
+        return entries, False
+    return [e for e in entries if e["kind"] == "audio"
+            or not any(e["rel"].lower().startswith(d + "/") for d in part)], False
 
 
 def collections(download_root: Path) -> list[Collection]:
@@ -190,58 +285,90 @@ def clean_tag(tag: str) -> str:
 
 # -------------------------------------------------------------------- scan
 
-def scan(col: Collection) -> list[dict]:
-    """Every file of a collection, with its favourite and tags."""
+def scan(col: Collection, part=None) -> list[dict]:
+    """Every file of a collection, with its favourite and tags; `part` is what of it is Música's
+    only (`Spaces.music_part`, C970)."""
+    return scan_spaced(col, part)[0]
+
+
+def scan_spaced(col: Collection, part=None) -> tuple[list[dict], bool]:
+    """`scan`, and whether the whole collection is Música's (only its songs kept)."""
     if not col.root.is_dir():
-        return []
+        return [], False
     meta = Meta(col)
-    items = []
-    changed = False
+    found = []
     for base, dirs, names in os.walk(col.root):
         dirs[:] = [d for d in dirs if d.lower() not in SKIP_DIRS and not d.startswith(".")]
         # in one of Bakin's music or video folders every picture is a cover (yt-dlp's, kept while a
         # song downloads, or left behind when it was renamed, cancelled or failed), never a photo:
         # one stayed in Imágenes for good (2026-11-07). Wallhaven's folder has no songs: shown.
-        covers_only = col.kind == "media" and _has_media(names)
+        music_here = _has_media(names)
+        covers_only = col.kind == "media" and music_here
         for name in names:
             if covers_only and Path(name).suffix[1:].lower() in IMAGE:
                 continue
+            if _belongs_to_music(Path(name).suffix[1:].lower(), music_here):
+                continue
             if name.lower() in SKIP_FILES or name.startswith(".") or name.lower().endswith(SKIP_SUFFIXES) \
-                    or ".part-frag" in name or re.search(r"\.f\d+\.\w+$", name):
+                    or ".part-frag" in name or re.search(r"\.f\d+\.\w+$", name) \
+                    or re.search(r"\.temp\.\w+$", name, re.I):  # yt-dlp's half-converted file (C911)
                 continue
             p = Path(base) / name
             try:
                 st = p.stat()
             except OSError:
                 continue
-            rel = p.relative_to(col.root).as_posix()
-            if rel in meta.deleted:  # put back by hand (e.g. from the Recycle Bin)
-                meta.deleted.pop(rel)
-                changed = True
-            ext = p.suffix[1:].lower()
-            m = meta.get(rel)
-            item = {"id": f"{col.id}|{rel}", "col": col.id, "rel": rel, "name": name,
-                    "path": str(p), "kind": kind_of(ext), "ext": ext, "size": st.st_size,
-                    "mtime": int(st.st_mtime), "date": int(st.st_mtime),
-                    "fav": bool(m.get("fav")), "tags": list(m.get("tags") or [])}
-            if item["kind"] == "image" and ext in THUMBABLE:
-                from . import imageinfo
-                d = imageinfo.dims(item["path"], item["size"], item["mtime"])
-                if d:
-                    item["width"], item["height"] = d
-            if item["kind"] == "audio":
-                from . import audiotags
-                a = audiotags.info(item["path"], item["size"], item["mtime"])
-                item.update(title=a["title"], artist=a["artist"], album=a["album"], duration=a["duration"],
-                            bitrate=a["bitrate"], codec=a["codec"], lossless=a["lossless"], yt_id=a["yt_id"],
-                            low_quality=audiotags.is_low_quality(a))
-            items.append(item)
+            if st.st_size == 0 and kind_of(p.suffix[1:]) != "other":  # a download with no data (C911)
+                continue
+            found.append({"p": p, "st": st, "name": name, "rel": p.relative_to(col.root).as_posix(),
+                          "kind": kind_of(p.suffix[1:].lower())})
+    found, whole = keep_for_spaces(part, found)
+    items = []
+    changed = False
+    for e in found:
+        p, st, name, rel = e["p"], e["st"], e["name"], e["rel"]
+        if rel in meta.deleted:  # put back by hand (e.g. from the Recycle Bin)
+            meta.deleted.pop(rel)
+            changed = True
+        ext = p.suffix[1:].lower()
+        m = meta.get(rel)
+        item = {"id": f"{col.id}|{rel}", "col": col.id, "rel": rel, "name": name,
+                "path": str(p), "kind": kind_of(ext), "ext": ext, "size": st.st_size,
+                "mtime": int(st.st_mtime), "date": int(st.st_mtime),
+                "fav": bool(m.get("fav")), "tags": list(m.get("tags") or [])}
+        if item["kind"] == "image" and ext in THUMBABLE:
+            from . import imageinfo
+            d = imageinfo.dims(item["path"], item["size"], item["mtime"])
+            if d:
+                item["width"], item["height"] = d
+        if item["kind"] == "audio":
+            from . import audiotags
+            a = audiotags.info(item["path"], item["size"], item["mtime"])
+            item.update(title=a["title"], artist=a["artist"], album=a["album"],
+                        album_artist=a.get("album_artist") or "", duration=a["duration"],
+                        bitrate=a["bitrate"], codec=a["codec"], lossless=a["lossless"], yt_id=a["yt_id"],
+                        low_quality=audiotags.is_low_quality(a))
+        items.append(item)
     if changed:
         meta.save()
     from . import audiotags, imageinfo
     audiotags.flush()
     imageinfo.flush()
-    return items
+    return items, whole
+
+
+# What a folder with songs or videos keeps next to them that isn't the user's (QA C920).
+# bakin-core's ids::belongs_to_music does the same.
+MUSIC_SIDECARS = {"lrc", "cue", "nfo", "m3u", "m3u8", "pls", "log", "sfv"}
+
+
+def _belongs_to_music(ext: str, music_here: bool) -> bool:
+    """Left out of a folder: a shortcut anywhere; where there are songs or videos, their sidecars
+    (lyrics, cue sheets, playlists). Pictures next to songs are a matter of the folder (C970,
+    which replaced C920's «covers named like a song»): `Spaces`."""
+    if ext in ("lnk", "url"):
+        return True
+    return music_here and ext in MUSIC_SIDECARS
 
 
 def _has_media(names: list[str]) -> bool:
@@ -411,8 +538,36 @@ class _SHFILEOPSTRUCTW(ctypes.Structure):
                 ("lpszProgressTitle", ctypes.c_wchar_p)]
 
 
+def _fake_bin() -> Path | None:
+    """BAKIN_FAKE_BIN (tests, the smoke): a folder that plays the Recycle Bin, in its $I/$R format
+    (the shell's bakin-core::trash reads and writes the same), so the real one is never touched."""
+    v = os.environ.get("BAKIN_FAKE_BIN")
+    return Path(v) if v else None
+
+
+def _send_to_fake_bin(path: Path, bin_root: Path) -> None:
+    sid = bin_root / "S-1-5-21-bakin-fake"
+    sid.mkdir(parents=True, exist_ok=True)
+    n = time.time_ns()
+    while (sid / f"$R{n % 0xFFFFFF:06X}{path.suffix}").exists() or (sid / f"$I{n % 0xFFFFFF:06X}{path.suffix}").exists():
+        n += 1
+    name = f"{n % 0xFFFFFF:06X}{path.suffix}"
+    filetime = time.time_ns() // 100 + 116444736000000000
+    info = struct.pack("<qqqi", 2, path.stat().st_size, filetime, len(str(path)) + 1)
+    (sid / f"$I{name}").write_bytes(info + (str(path) + "\0").encode("utf-16-le"))
+    try:
+        os.replace(path, sid / f"$R{name}")
+    except OSError:
+        (sid / f"$I{name}").unlink(missing_ok=True)
+        raise RecycleError("no se pudo mover a la Papelera de prueba") from None
+
+
 def send_to_recycle_bin(path: Path) -> None:
     """Move one file to the Recycle Bin. Raises RecycleError, never deletes outright."""
+    fake = _fake_bin()
+    if fake is not None:
+        _send_to_fake_bin(path, fake)
+        return
     if not _drive_has_recycle_bin(path):
         raise RecycleError("esta unidad no tiene Papelera de reciclaje; no se borró")
     FO_DELETE = 3
@@ -471,7 +626,7 @@ def recycle_bin_index(bin_root: Path) -> dict[str, Path]:
 
 def bin_root_of(original: Path) -> Path:
     """The Recycle Bin of the drive a file was on (tests point it elsewhere)."""
-    return Path(original.drive + "\\$Recycle.Bin")
+    return _fake_bin() or Path(original.drive + "\\$Recycle.Bin")
 
 
 def find_in_recycle_bin(original: Path, bin_root: Path | None = None) -> Path | None:

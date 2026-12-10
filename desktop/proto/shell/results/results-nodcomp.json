@@ -1,0 +1,303 @@
+{
+  "label": "nodcomp",
+  "gpui": "gpui-pre =0.3.11 + gpui-kit =0.9.0",
+  "direct_composition_disabled": true,
+  "foreground_before": 1903312,
+  "monitors": [
+    {
+      "device": "\\\\.\\DISPLAY1",
+      "primary": true,
+      "rect_px": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "work_px": [
+        0,
+        0,
+        1920,
+        1032
+      ],
+      "dpi": 96,
+      "scale": 1.0
+    },
+    {
+      "device": "\\\\.\\DISPLAY2",
+      "primary": false,
+      "rect_px": [
+        -1080,
+        -383,
+        1080,
+        1920
+      ],
+      "work_px": [
+        -1080,
+        -383,
+        1080,
+        1872
+      ],
+      "dpi": 96,
+      "scale": 1.0
+    }
+  ],
+  "target_monitor": {
+    "device": "\\\\.\\DISPLAY2",
+    "primary": false,
+    "rect_px": [
+      -1080,
+      -383,
+      1080,
+      1920
+    ],
+    "work_px": [
+      -1080,
+      -383,
+      1080,
+      1872
+    ],
+    "dpi": 96,
+    "scale": 1.0
+  },
+  "z7_tray": {
+    "ok": true,
+    "created_on": "gpui main thread"
+  },
+  "z1_show": {
+    "first_frame_drawn_ms_sync_in_open_window": 252.18040000000002,
+    "visible_ms": 470.5056,
+    "first_vsync_frame_after_show_fired": true,
+    "first_vsync_frame_after_show_ms": 464.1459,
+    "capture_while_hidden_non_black": 0.0,
+    "hidden_until_shown": true,
+    "capture_right_after_show_non_black": 0.9599999785423279,
+    "style": "0x14cf0000",
+    "ex_style": "0x40100",
+    "has_WS_THICKFRAME": true,
+    "has_WS_EX_NOREDIRECTIONBITMAP": false
+  },
+  "z4_dpi": {
+    "main_window_dpi": 96,
+    "gpui_scale_factor": 1.0,
+    "gpui_displays": [
+      {
+        "id": "DisplayId(1391198557)",
+        "bounds": [
+          0.0,
+          0.0,
+          1920.0,
+          1080.0
+        ]
+      },
+      {
+        "id": "DisplayId(343016997)",
+        "bounds": [
+          -1080.0,
+          -383.0,
+          1080.0,
+          1920.0
+        ]
+      }
+    ]
+  },
+  "z4_focus": {
+    "foreground_before": 1903312,
+    "foreground_after_open_hidden": 1903312,
+    "foreground_after_show": 1903312,
+    "ours_never_foreground": true,
+    "unchanged": true,
+    "foreground_end": 1903312,
+    "unchanged_at_end": true,
+    "ours_at_end": false
+  },
+  "z1_hit_test": {
+    "edges": [
+      {
+        "edge": "left",
+        "got": "HTLEFT",
+        "want": "HTLEFT"
+      },
+      {
+        "edge": "right",
+        "got": "HTRIGHT",
+        "want": "HTRIGHT"
+      },
+      {
+        "edge": "top",
+        "got": "HTTOP",
+        "want": "HTTOP"
+      },
+      {
+        "edge": "bottom",
+        "got": "HTBOTTOM",
+        "want": "HTBOTTOM"
+      },
+      {
+        "edge": "top_left",
+        "got": "HTTOPLEFT",
+        "want": "HTTOPLEFT"
+      },
+      {
+        "edge": "top_right",
+        "got": "HTTOPRIGHT",
+        "want": "HTTOPRIGHT"
+      },
+      {
+        "edge": "bottom_left",
+        "got": "HTBOTTOMLEFT",
+        "want": "HTBOTTOMLEFT"
+      },
+      {
+        "edge": "bottom_right",
+        "got": "HTBOTTOMRIGHT",
+        "want": "HTBOTTOMRIGHT"
+      }
+    ],
+    "edges_ok": 8,
+    "caption_areas": [
+      {
+        "id": "titlebar-drag",
+        "got": "HTCAPTION",
+        "want": "HTCAPTION"
+      },
+      {
+        "id": "btn-min",
+        "got": "HTMINBUTTON",
+        "want": "HTMINBUTTON"
+      },
+      {
+        "id": "btn-max",
+        "got": "HTMAXBUTTON",
+        "want": "HTMAXBUTTON"
+      },
+      {
+        "id": "btn-close",
+        "got": "HTCLOSE",
+        "want": "HTCLOSE"
+      },
+      {
+        "id": "input-1",
+        "got": "HTCLIENT",
+        "want": "HTCLIENT"
+      }
+    ],
+    "caption_ok": 5,
+    "titlebar_h_logical": 36.0
+  },
+  "z4_topmost": {
+    "on": true,
+    "off": true,
+    "on_again": true,
+    "three_toggles_us": 890,
+    "foreground_unchanged": true
+  },
+  "z4_click_through": {
+    "precondition_main_on_top_at_free_point": true,
+    "precondition_mini_on_top": true,
+    "a_subclass_httransparent": {
+      "subclass_installed": true,
+      "nchittest_left": "HTTRANSPARENT",
+      "nchittest_right": "HTCLIENT",
+      "same_thread_window_from_point_left": "main",
+      "other_process_window_from_point_left": "mini",
+      "other_process_window_from_point_right": "mini",
+      "still_renders_non_black": 0.8361111283302307
+    },
+    "b_ws_ex_transparent_only": {
+      "ex_style": "0x40128",
+      "other_process_window_from_point_left": "mini",
+      "still_renders_non_black": 0.8361111283302307
+    },
+    "c_layered_plus_transparent": {
+      "ex_style": "0xc0128",
+      "other_process_window_from_point_left": "main",
+      "other_process_window_from_point_right": "main",
+      "still_renders_non_black": 0.8361111283302307
+    }
+  },
+  "z4_two_windows": {
+    "main_visible": true,
+    "mini_visible": true,
+    "open_windows": 2
+  },
+  "z7_hotkey": {
+    "ok": true,
+    "combo": "Ctrl+Alt+Shift+F12",
+    "register": null,
+    "unregister": null
+  },
+  "z7_smtc": {
+    "ok": true,
+    "is_enabled_by_default": true,
+    "disabled_right_away": true,
+    "thread": "gpui main"
+  },
+  "z7_toast": {
+    "aumid": "BakinProto.Shell",
+    "notifier_created": true,
+    "notifier_error": null,
+    "setting": null,
+    "setting_error": "Element not found. (0x80070490)",
+    "toast_xml_built": true,
+    "shown": false,
+    "note": "gpui-pre show_system_notification writes HKCU\\Software\\Classes\\AppUserModelId\\<id> (system_notifications.rs:191): not called"
+  },
+  "z7_single_instance": {
+    "second_exit_code": 0,
+    "second_stdout": "forwarded",
+    "primary_received": true,
+    "roundtrip_ms": 62,
+    "messages": [
+      "bakin-proto://open?x=1&y=%C3%B1"
+    ]
+  },
+  "z7_deep_link": {
+    "registry_written": false,
+    "register_fn_compiled": true,
+    "gpui_register_url_scheme": "unimplemented on Windows (platform.rs:1152)"
+  },
+  "z9_probe": {
+    "port_random": 51130,
+    "no_token_status": 401,
+    "bad_token_status": 401,
+    "tree_status": 200,
+    "tree_ids": [
+      "btn-close",
+      "btn-count",
+      "btn-max",
+      "btn-min",
+      "input-1",
+      "input-2",
+      "input-3",
+      "mini-left",
+      "mini-right",
+      "sample-art",
+      "titlebar-drag"
+    ],
+    "screenshot_full_content": {
+      "status": 200,
+      "non_black": "0.9600",
+      "printwindow_ok": "true",
+      "png_bytes": 46142
+    },
+    "screenshot_plain_flags0": {
+      "status": 200,
+      "non_black": "0.0400",
+      "printwindow_ok": "true"
+    },
+    "metrics": {
+      "first_frame_drawn_ms": 252.1804,
+      "visible_ms": 470.5056,
+      "first_vsync_frame_ms": 464.1459,
+      "private_ws_mb": 23.5703125,
+      "ws_mb": 67.37890625,
+      "private_bytes_mb": 103.3828125
+    }
+  },
+  "memory_two_windows_mb": {
+    "private_ws": 23.578125,
+    "ws": 67.39453125,
+    "private_bytes": 103.390625
+  },
+  "main_view_clicks": 0
+}

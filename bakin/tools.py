@@ -18,6 +18,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 import zipfile
 from dataclasses import dataclass
@@ -30,6 +31,9 @@ from .paths import app_dir
 
 CREATE_NO_WINDOW = 0x08000000
 UA = "Bakin (tools updater)"
+# no single exe in a tool's zip is anywhere near this (ffmpeg.exe is ~130 MB): a bigger member
+# (a zip bomb from a compromised release) is refused instead of filling the disk
+MAX_MEMBER = 500 * 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -104,6 +108,173 @@ def child_env() -> dict:
     return {**os.environ, "PYINSTALLER_RESET_ENVIRONMENT": "1", "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
 
 
+# ------------------------------------------------------------- process hygiene
+# Every tool the engine starts (yt-dlp, ffmpeg, ffprobe…) goes into one Windows Job object
+# that kills its processes when the job's last handle closes (PLAN-1.0 Q4, OPT F3): if the
+# engine dies, for any reason (Bakin quit, crashed, or the shell's own job ended it), nothing
+# is left downloading in the background. The shell puts the engine itself in a job too
+# (engine.rs), with silent breakaway, so what the engine opens for the user (a folder, a video
+# in their player, a page in the browser) is never tied to Bakin's life; only the tools are,
+# here. A tool starts suspended, joins the job, and only then runs: whatever it starts in
+# turn (yt-dlp.exe is two processes; yt-dlp starts ffmpeg) is in the job from its first
+# instruction. While a game is in the foreground (game mode) the job's processes run at
+# below-normal priority; the player never does (OPT X5: it lives in the shell).
+
+CREATE_SUSPENDED = 0x00000004
+BELOW_NORMAL_PRIORITY_CLASS = 0x00004000
+NORMAL_PRIORITY_CLASS = 0x00000020
+PROCESS_MODE_BACKGROUND_BEGIN = 0x00100000
+PROCESS_MODE_BACKGROUND_END = 0x00200000
+_JOB_KILL_ON_JOB_CLOSE = 0x00002000
+_JOB_LIMIT_PRIORITY_CLASS = 0x00000020
+_JOB_EXTENDED_LIMIT_INFORMATION = 9
+
+
+def _kernel32():
+    import ctypes
+    from ctypes import wintypes
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.CreateJobObjectW.restype = wintypes.HANDLE
+    k.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
+    k.SetInformationJobObject.restype = wintypes.BOOL
+    k.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
+    k.AssignProcessToJobObject.restype = wintypes.BOOL
+    k.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+    k.CloseHandle.argtypes = [wintypes.HANDLE]
+    k.GetCurrentProcess.restype = wintypes.HANDLE
+    k.SetPriorityClass.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    k.SetPriorityClass.restype = wintypes.BOOL
+    return k
+
+
+def _limits_struct():
+    import ctypes
+    from ctypes import wintypes
+
+    class Basic(ctypes.Structure):
+        _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64), ("PerJobUserTimeLimit", ctypes.c_int64),
+                    ("LimitFlags", wintypes.DWORD), ("MinimumWorkingSetSize", ctypes.c_size_t),
+                    ("MaximumWorkingSetSize", ctypes.c_size_t), ("ActiveProcessLimit", wintypes.DWORD),
+                    ("Affinity", ctypes.c_size_t), ("PriorityClass", wintypes.DWORD),
+                    ("SchedulingClass", wintypes.DWORD)]
+
+    class Extended(ctypes.Structure):
+        _fields_ = [("BasicLimitInformation", Basic), ("IoInfo", ctypes.c_uint64 * 6),
+                    ("ProcessMemoryLimit", ctypes.c_size_t), ("JobMemoryLimit", ctypes.c_size_t),
+                    ("PeakProcessMemoryUsed", ctypes.c_size_t), ("PeakJobMemoryUsed", ctypes.c_size_t)]
+    return Extended
+
+
+class Job:
+    """A kill-on-close Windows job for the engine's tools (no-op elsewhere)."""
+
+    def __init__(self) -> None:
+        self.low = False
+        self.handle = None
+        if os.name != "nt":
+            return
+        try:
+            k = _kernel32()
+            h = k.CreateJobObjectW(None, None)
+            if not h:
+                return
+            self.handle = h
+            self._set_limits()
+        except (OSError, AttributeError):
+            self.handle = None
+
+    def _set_limits(self) -> bool:
+        import ctypes
+        info = _limits_struct()()
+        flags = _JOB_KILL_ON_JOB_CLOSE
+        if self.low:
+            flags |= _JOB_LIMIT_PRIORITY_CLASS
+            info.BasicLimitInformation.PriorityClass = BELOW_NORMAL_PRIORITY_CLASS
+        info.BasicLimitInformation.LimitFlags = flags
+        return bool(_kernel32().SetInformationJobObject(self.handle, _JOB_EXTENDED_LIMIT_INFORMATION,
+                                                        ctypes.byref(info), ctypes.sizeof(info)))
+
+    def set_low(self, on: bool) -> None:
+        """Below-normal priority for every process in the job (game mode), or back to normal."""
+        if self.handle is None or bool(on) == self.low:
+            return
+        self.low = bool(on)
+        if not self.low:
+            # the limit forced below-normal on them; lifting it alone would leave them there
+            import ctypes
+            info = _limits_struct()()
+            info.BasicLimitInformation.LimitFlags = _JOB_KILL_ON_JOB_CLOSE | _JOB_LIMIT_PRIORITY_CLASS
+            info.BasicLimitInformation.PriorityClass = NORMAL_PRIORITY_CLASS
+            _kernel32().SetInformationJobObject(self.handle, _JOB_EXTENDED_LIMIT_INFORMATION,
+                                                ctypes.byref(info), ctypes.sizeof(info))
+        self._set_limits()
+
+    def popen(self, cmd: list[str], **kw) -> subprocess.Popen:
+        """subprocess.Popen, with the process in this job before it runs a single instruction."""
+        flags = kw.pop("creationflags", 0) | CREATE_NO_WINDOW
+        if self.low:
+            flags = (flags & ~0xC1E0) | BELOW_NORMAL_PRIORITY_CLASS  # one priority class only
+        if self.handle is None:
+            return subprocess.Popen(cmd, creationflags=flags, **kw)
+        proc = subprocess.Popen(cmd, creationflags=flags | CREATE_SUSPENDED, **kw)
+        handle = getattr(proc, "_handle", None)
+        if handle is None:  # a test's stand-in
+            return proc
+        _kernel32().AssignProcessToJobObject(self.handle, int(handle))  # best effort: it still runs
+        if not _resume(int(handle)):
+            proc.kill()
+            raise OSError("could not start the tool")
+        return proc
+
+    def close(self) -> None:
+        """Ends every process in the job (what happens by itself when the engine exits)."""
+        if self.handle is not None:
+            _kernel32().CloseHandle(self.handle)
+            self.handle = None
+
+
+def _resume(handle: int) -> bool:
+    """Resume a process started with CREATE_SUSPENDED (Popen keeps no thread handle)."""
+    import ctypes
+    from ctypes import wintypes
+    ntdll = ctypes.WinDLL("ntdll")
+    ntdll.NtResumeProcess.argtypes = [wintypes.HANDLE]
+    ntdll.NtResumeProcess.restype = ctypes.c_long
+    return ntdll.NtResumeProcess(handle) >= 0
+
+
+_job: Job | None = None
+_job_lock = threading.Lock()
+
+
+def tools_job() -> Job:
+    global _job
+    with _job_lock:
+        if _job is None:
+            _job = Job()
+        return _job
+
+
+def popen(cmd: list[str], **kw) -> subprocess.Popen:
+    """Start a tool: no console window, the tools' environment, stdin closed, in the job."""
+    kw.setdefault("env", child_env())
+    kw.setdefault("stdin", subprocess.DEVNULL)
+    return tools_job().popen(cmd, **kw)
+
+
+def set_game_mode(on: bool) -> None:
+    """Game mode (the shell says when): tools below normal, and the engine itself in
+    background mode (lower CPU, disk and memory priority), which only a process can ask
+    for itself. Back to normal when the game leaves the foreground."""
+    tools_job().set_low(on)
+    if os.name == "nt":
+        try:
+            k = _kernel32()
+            k.SetPriorityClass(k.GetCurrentProcess(), PROCESS_MODE_BACKGROUND_BEGIN if on else PROCESS_MODE_BACKGROUND_END)
+        except (OSError, AttributeError):
+            pass
+
+
 def kill_tree(pid: int) -> None:
     """End a process and everything it started (yt-dlp.exe runs as two
     processes; killing only the first leaves the second holding our pipes)."""
@@ -114,8 +285,7 @@ def kill_tree(pid: int) -> None:
 def run_quick(cmd: list[str], timeout: float = 20) -> str | None:
     """Run a short command; never hangs past `timeout`."""
     try:
-        proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                env=child_env(), creationflags=CREATE_NO_WINDOW)
+        proc = popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     except OSError:
         return None
     try:
@@ -195,6 +365,20 @@ def update_available(name: str) -> bool | None:
     return latest_sha(name) != st["sha256"]
 
 
+def _extract_capped(z: zipfile.ZipFile, member: str, dest: Path) -> None:
+    """One member of a tool's zip to `dest`, never more than MAX_MEMBER bytes (whatever its header
+    says: the bytes are counted as they come out)."""
+    if z.getinfo(member).file_size > MAX_MEMBER:
+        raise ToolError(f"{member} es demasiado grande; no se instaló")
+    done = 0
+    with z.open(member) as src, open(dest, "wb") as out:
+        while chunk := src.read(1 << 20):
+            done += len(chunk)
+            if done > MAX_MEMBER:
+                raise ToolError(f"{member} es demasiado grande; no se instaló")
+            out.write(chunk)
+
+
 def install(name: str, progress: Callable[[int, int | None], None] = lambda d, t: None,
             cancel=None) -> str:
     """Download, verify (SHA-256) and install a tool. Returns its version."""
@@ -228,8 +412,7 @@ def install(name: str, progress: Callable[[int, int | None], None] = lambda d, t
                             member = next((m for m in z.namelist() if m.lower().endswith("/" + exe) or m.lower() == exe), None)
                             if member is None:
                                 raise ToolError(f"{exe} no está en el paquete de {name}")
-                            with z.open(member) as src, open(staging / exe, "wb") as out:
-                                shutil.copyfileobj(src, out)
+                            _extract_capped(z, member, staging / exe)
                 else:
                     shutil.copyfile(tmp, staging / tool.exes[0])
                 old = dest.with_name(dest.name + ".old")

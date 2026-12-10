@@ -164,10 +164,21 @@ def test_the_preview_names_what_acts_on_its_own(world):
 
 
 def test_a_preset_template_cannot_climb_out_of_its_folder():
-    for bad in ("..\..\%(title)s", "../x/%(title)s.%(ext)s", "C:\Windows\%(title)s", "/etc/%(title)s"):
+    for bad in (r"..\..\%(title)s", "../x/%(title)s.%(ext)s", r"C:\Windows\%(title)s", "/etc/%(title)s"):
         assert ".." not in mediadl.clean_preset({"name": "x", "template": bad})["template"]
         assert mediadl.clean_preset({"name": "x", "template": bad})["template"] == mediadl.TEMPLATES["artist"]
     assert mediadl.clean_preset({"name": "x", "template": "%(uploader)s/%(title)s.%(ext)s"})["template"] == "%(uploader)s/%(title)s.%(ext)s"
+
+
+def test_a_preset_cannot_climb_out_through_yt_dlp_syntax_or_its_folder():
+    # QA C588, the same cases as bakin-core's templates_and_folders_never_climb_out_through_yt_dlps_syntax
+    for bad in ("%(id&..|)s\\%(id&..|)s\\x.%(ext)s", "%(nonexistent|..)s/a.%(ext)s", "%(upload_date>..)s/x.%(ext)s", "a.%(ext)s.bat"):
+        assert mediadl.clean_preset({"name": "x", "template": bad})["template"] == mediadl.TEMPLATES["artist"], bad
+    for good in mediadl.TEMPLATES.values():
+        assert mediadl.clean_preset({"name": "x", "template": good})["template"] == good
+    for bad in ("..\\..\\AppData\\Roaming", "Música/../../x", ".."):
+        assert mediadl.clean_preset({"name": "x", "folder": bad})["folder"] == "Música", bad
+    assert mediadl.clean_preset({"name": "x", "folder": "D:\\Mi música"})["folder"] == "D:\\Mi música"
 
 
 def test_merge_never_deletes_and_sums(world):

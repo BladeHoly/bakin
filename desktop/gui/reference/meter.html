@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>meter</title>
+<!-- .gm-meter: determinate in tones, indeterminate (its own animation, at the virtual time the shot is taken) and the labeled one -->
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/core/tokens.css">
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div class="col" style="width:320px">
+  <span class="gm-meter" role="meter" style="--value:0.62"></span>
+  <span class="gm-meter" role="meter" data-tone="success" style="--value:1"></span>
+  <span class="gm-meter" role="meter" data-tone="warning" style="--value:0.85"></span>
+  <span class="gm-meter" role="progressbar" data-state="indeterminate"></span>
+  <span class="gm-meter" role="meter" data-label="38 %" style="--value:0.38"></span>
+</div>
+<script src="kit.js"></script>
+</body>
+</html>

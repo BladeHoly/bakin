@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
-from .paths import app_dir, is_inside
+from .paths import app_dir, is_inside, is_private
 
 MEDIA_MARKER = ".bakin-media.json"  # a folder Bakin downloads into (see mediadl.py)
 
@@ -77,7 +77,7 @@ def check_target(src: Path, dst: Path) -> str | None:
     """Why moving src's accounts into dst is not allowed, or None."""
     if src == dst:
         return "Es la misma carpeta."
-    if is_inside(dst, app_dir()):
+    if is_private(dst, app_dir()):
         return "La carpeta de descargas no puede estar dentro de los datos privados de Bakin."
     for acc in accounts(src):
         if dst == acc or is_inside(dst, acc):

@@ -1,0 +1,34 @@
+/*
+ * The web half of the kit's comparison (desktop/gui/reference, RESULTS.md): what every
+ * reference page shares. The pages load the vendored glass-midas CSS and desktop/ui/tokens.css
+ * as they are; this file only adds what Bakin's app.css sets around them (dark base, the font,
+ * thin scrollbars: app.css lines 17-34) and the forced states.
+ *
+ * Forced states: a headless screenshot can't hover or focus anything, so `?hover=<id>` and
+ * `?focus=<id>` (kit.js) put `.x-hover` / `.x-focus` on the element with that data-id, and the
+ * rules below repeat, word for word, the declarations glass-midas (or app.css) gives :hover and
+ * :focus-visible for that element. Popovers that the JS opens in the top layer are written
+ * already open (`.x-open`), placed where gm-popover's anchorTo puts them (8 px under the button).
+ */
+:root { color-scheme: dark; --gm-chip-primary: var(--c-ink-strong); font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--c-line-strong) transparent; }
+html { background: var(--c-base); }
+html, body { margin: 0; height: 100%; overflow: hidden; color: var(--gm-ink); }
+body { padding: 16px; }
+.row { display: flex; gap: 16px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+
+/* focus-visible: --gm-focus (base.css gm-overrides) */
+.x-focus { outline: 0; box-shadow: var(--gm-focus); }
+
+/* field.css: .gm-input:hover / :focus */
+.gm-input.x-hover { background: var(--gm-chip-fill-hover); }
+.gm-input.x-focus { background: var(--gm-chip-fill-hover); box-shadow: var(--gm-focus); }
+
+/* select.css: the list as gm-select opens it (flex column, min-width = the button) */
+.gm-select-list.x-open { position: absolute; top: calc(100% + 8px); left: 0; z-index: 5; display: flex; flex-direction: column; min-width: 100%; }
+/* the droplet under the option in focus (droplet.js: glow + rim, the option's radius) */
+.x-active { background: var(--gm-highlight-glow); box-shadow: var(--gm-rim); }
+/* the focus ring on an element that also carries the droplet (the droplet is its own element in
+ glass-midas, so both show) */
+.x-focus.x-active { box-shadow: var(--gm-focus), var(--gm-rim); }

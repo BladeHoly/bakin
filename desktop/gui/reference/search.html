@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>search</title>
+<!-- gm-search material=frost as search.js builds it, with its results open (the first one selected) -->
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/core/tokens.css">
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>.gm-search-field.x-focus { box-shadow: var(--gm-rim), var(--gm-focus), var(--gm-lift); }
+.gm-search-results.x-open { display: block; }</style>
+</head>
+<body>
+<gm-search material="frost" style="width:380px">
+  <div class="gm-search-field" data-id="search-go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" role="combobox" aria-label="Ir a" placeholder="Ir a…" value="tea"><kbd aria-hidden="true">Ctrl K</kbd></div>
+  <div class="gm-search-results x-open" role="listbox">
+    <div class="gm-search-result" role="option" aria-selected="true"><span>Teardrop</span><small>Massive Attack · Mezzanine</small></div>
+    <div class="gm-search-result" role="option" aria-selected="false"><span>Team</span><small>Lorde · Pure Heroine</small></div>
+    <div class="gm-search-result" role="option" aria-selected="false"><span>Tear in My Heart</span><small>Twenty One Pilots · Blurryface</small></div>
+  </div>
+</gm-search>
+<script src="kit.js"></script>
+</body>
+</html>

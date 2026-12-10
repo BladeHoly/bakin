@@ -1,0 +1,85 @@
+# The Rust side of Bakin (PLAN-1.0 §3, A1). The Tauri shell (src-tauri) is gone since β B3.
+#
+# * app:       bakin, the app (GPUI): the binary that ships.
+# * core:      bakin-core, everything without a UI: the data folder, migrations,
+#              .bakin-meta.json and the index, audio tags, downloads, the updater, «En tu casa».
+# * gui:       bakin-ui, the interface (GPUI): tokens, components, windows, image cache.
+#              (Named gui/ because desktop/ui/ held the old web interface; what's left there is
+#              data the build reads: glass-midas, en.js, tokens.css, changelog.json.)
+# * media:     bakin-media, the player, the media keys (SMTC), cached covers and lyrics.
+#
+# Build output goes to desktop/target (.cargo/config.toml), where the packaging
+# scripts, the release workflow and the tests look for it.
+
+[workspace]
+members = ["core", "gui", "app", "media"]
+resolver = "2"
+
+# Release profile (OPT M4 + A10). Profiles only count here, at the workspace root.
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = "s"
+# unwind, so the player can catch a panic of the decoder on a damaged file and skip the song
+# (media/src/player.rs `decoding`, QA R39); any other panic still ends Bakin (`install_panic_policy`).
+# Costs ~5.7 MB of exe over "abort": the user decides (PLAN-1.0 §7).
+panic = "unwind"
+strip = true
+
+# packaging/ui-smoke.ps1 -Native builds `bakin --features probe` with this: release code (the same
+# opt-levels, no debug assertions: budgets are measured on what ships, PLAN-1.0 §8) without the
+# wait of fat LTO, and in its own folder (target/smoke), so a probe build never sits where
+# release.ps1 and the installer pick the exe up.
+[profile.smoke]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+
+# Hot paths get full speed (OPT A10): decoding and resampling while a song plays,
+# decoding pictures for thumbnails, and GPUI's layout and drawing (gpui-pre, its
+# Windows backend, taffy). fast_image_resize joins this list when it enters the
+# build (cargo warns about names that match nothing).
+[profile.release.package.gpui-pre]
+opt-level = 3
+[profile.release.package.gpui-pre-windows]
+opt-level = 3
+[profile.release.package.taffy]
+opt-level = 3
+[profile.release.package.symphonia]
+opt-level = 3
+[profile.release.package.symphonia-core]
+opt-level = 3
+[profile.release.package.symphonia-common]
+opt-level = 3
+[profile.release.package.symphonia-metadata]
+opt-level = 3
+[profile.release.package.symphonia-bundle-flac]
+opt-level = 3
+[profile.release.package.symphonia-bundle-mp3]
+opt-level = 3
+[profile.release.package.symphonia-codec-aac]
+opt-level = 3
+[profile.release.package.symphonia-codec-pcm]
+opt-level = 3
+[profile.release.package.symphonia-codec-vorbis]
+opt-level = 3
+[profile.release.package.symphonia-format-isomp4]
+opt-level = 3
+[profile.release.package.symphonia-format-ogg]
+opt-level = 3
+[profile.release.package.symphonia-format-riff]
+opt-level = 3
+[profile.release.package.symphonia-adapter-libopus]
+opt-level = 3
+[profile.release.package.rubato]
+opt-level = 3
+[profile.release.package.image]
+opt-level = 3
+[profile.release.package.zune-jpeg]
+opt-level = 3
+# bakin-core::thumbs (A7): JPEG scaled while decoding, then resized
+[profile.release.package.jpeg-decoder]
+opt-level = 3
+[profile.release.package.fast_image_resize]
+opt-level = 3

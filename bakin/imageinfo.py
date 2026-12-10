@@ -50,11 +50,11 @@ def _load() -> dict:
     return _data
 
 
-def flush() -> None:
-    """Writes the cache if something new was measured."""
+def flush(only_for: Path | None = None) -> None:
+    """Writes the cache if something new was measured (only into `only_for`, when given)."""
     global _dirty
     with _lock:
-        if not _dirty or _data is None or _data_for != _file():
+        if not _dirty or _data is None or _data_for != _file() or (only_for is not None and only_for != _data_for):
             return
         p = _file()
         try:
@@ -72,9 +72,13 @@ def key(path: str, size: int, mtime: int) -> str:
     return f"{path}|{size}|{mtime}"
 
 
-def _put(k: str, **kw) -> None:
+def _put(k: str, only_for: Path | None = None, **kw) -> None:
+    """Keeps `kw` for `k`; with `only_for`, only while that is still the data folder's cache (a
+    background measure never lands in another folder's, QA C910)."""
     global _dirty
     with _lock:
+        if only_for is not None and _file() != only_for:
+            return
         rec = _load().setdefault(k, {})
         rec.update(kw)
         _dirty = True
@@ -120,7 +124,7 @@ def dominant(im) -> str:
     return max(counts, key=counts.get)
 
 
-def measure_color(item: dict, thumb: Path | None = None) -> str | None:
+def measure_color(item: dict, thumb: Path | None = None, only_for: Path | None = None) -> str | None:
     """Works out and keeps an image's dominant colour (from its thumbnail when
     there is one: much quicker than the full file)."""
     from PIL import Image
@@ -131,7 +135,7 @@ def measure_color(item: dict, thumb: Path | None = None) -> str | None:
             c = dominant(im)
     except Exception:
         c = ""  # unreadable: don't try again until the file changes
-    _put(key(item["path"], item["size"], item["mtime"]), c=c)
+    _put(key(item["path"], item["size"], item["mtime"]), only_for, c=c)
     return c or None
 
 

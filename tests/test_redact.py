@@ -81,3 +81,13 @@ def test_google_session_cookies_are_scrubbed():
     line = "cookie jar: SAPISID=abc123def456; __Secure-3PSID=g.a000xyz; LOGIN_INFO=AFmmF2sw"
     out = redact.redact(line)
     assert "abc123def456" not in out and "g.a000xyz" not in out and "AFmmF2sw" not in out
+
+
+def test_url_tokens_and_cookie_file_lines_are_scrubbed():
+    # QA C497: the same list as the native shell's log (desktop/core/src/redact.rs)
+    out = redact.redact("GET https://x.example/a?token=T0KEN123&sig=S1G456&ok=1 access_token=AT789xyz")
+    assert "T0KEN123" not in out and "S1G456" not in out and "AT789xyz" not in out and "ok=1" in out
+    jar = ".youtube.com\tTRUE\t/\tTRUE\t1900000000\tSAPISID\tvalue123\n#HttpOnly_.google.com\tTRUE\t/\tTRUE\t0\tNID\tvalue456\n"
+    out = redact.redact(jar)
+    assert "value123" not in out and "value456" not in out and "SAPISID" in out
+    assert redact.redact("Authorization: Bearer abcdef123456") == "Authorization: [REDACTED]"

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>slider</title>
+<!-- gm-slider as Bakin's player restyles it (app.css 826-835), the time under the pointer (.pl-hover) -->
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/core/tokens.css">
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* app.css 827-835: finer bars than glass-midas' default, the time under the pointer */
+#player gm-slider { position: relative; }
+#player gm-slider input[type='range'] { height: 1.5rem; }
+#player gm-slider input[type='range']::-webkit-slider-runnable-track { height: 0.25rem; }
+#player gm-slider input[type='range']::-webkit-slider-thumb { width: 0.75rem; height: 0.75rem; margin-top: -0.25rem; box-shadow: 0 1px 3px var(--c-shade-2); }
+#player gm-slider input[type='range']:active::-webkit-slider-thumb { scale: 1.25; }
+.pl-hover { position: absolute; bottom: 1.35rem; translate: -50% 0; padding: var(--sp-2) var(--sp-6); border-radius: var(--r-8); pointer-events: none;
+  background: var(--c-shade-4); color: var(--c-white); font-size: var(--fs-12); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* forced states: the label shows while the pointer is over the bar (app.js pointermove); focus is
+   glass-midas' ring on the thumb (Bakin's #player rule hides it today: RESULTS.md) */
+.pl-hover { display: none; }
+.x-hover > .pl-hover { display: block; }
+#player input.x-focus { box-shadow: none; }
+#player gm-slider input.x-focus::-webkit-slider-thumb { box-shadow: var(--gm-focus), 0 1px 3px var(--c-shade-2); }
+</style>
+</head>
+<body>
+<div class="row" id="player" style="padding-top:32px; align-items:center; gap:32px">
+  <gm-slider class="pl-bar" data-id="slider-seek" style="width:300px; --gm-fill:30%"><input type="range" min="0" max="1000" step="1" value="300" aria-label="Posición"><span class="pl-hover" style="left:50%">1:40</span></gm-slider>
+  <gm-slider class="pl-vol" style="width:104px; --gm-fill:80%"><input type="range" min="0" max="100" step="1" value="80" aria-label="Volumen" data-id="slider-volume"></gm-slider>
+</div>
+<script src="kit.js"></script>
+</body>
+</html>

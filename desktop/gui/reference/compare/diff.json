@@ -1,0 +1,151 @@
+{
+ "actionbar": {
+  "diff_pct": 3.47,
+  "mean_abs": 4.13,
+  "states": {
+   "rest": 3.47,
+   "hover": 3.47,
+   "focus": 3.47
+  }
+ },
+ "badge": {
+  "diff_pct": 2.15,
+  "mean_abs": 1.81,
+  "states": {
+   "rest": 2.15
+  }
+ },
+ "check": {
+  "diff_pct": 1.37,
+  "mean_abs": 1.68,
+  "states": {
+   "rest": 1.37,
+   "focus": 1.37
+  }
+ },
+ "empty": {
+  "diff_pct": 2.37,
+  "mean_abs": 2.33,
+  "states": {
+   "rest": 2.37
+  }
+ },
+ "field": {
+  "diff_pct": 0.97,
+  "mean_abs": 1.12,
+  "states": {
+   "rest": 0.97,
+   "hover": 0.97,
+   "focus": 0.98
+  }
+ },
+ "inline": {
+  "diff_pct": 2.44,
+  "mean_abs": 2.63,
+  "states": {
+   "rest": 2.37,
+   "hover": 2.59,
+   "focus": 2.37
+  }
+ },
+ "log": {
+  "diff_pct": 5.29,
+  "mean_abs": 3.99,
+  "states": {
+   "rest": 5.29
+  }
+ },
+ "meter": {
+  "diff_pct": 6.43,
+  "mean_abs": 6.94,
+  "states": {
+   "rest": 6.43
+  }
+ },
+ "note": {
+  "diff_pct": 0.57,
+  "mean_abs": 0.77,
+  "states": {
+   "rest": 0.57
+  }
+ },
+ "popover": {
+  "diff_pct": 0.07,
+  "mean_abs": 0.37,
+  "states": {
+   "rest": 0.07
+  }
+ },
+ "quantity": {
+  "diff_pct": 1.54,
+  "mean_abs": 2.35,
+  "states": {
+   "rest": 1.28,
+   "hover": 1.28,
+   "focus": 2.06
+  }
+ },
+ "scrollbar": {
+  "diff_pct": 2.09,
+  "mean_abs": 2.44,
+  "states": {
+   "rest": 2.09
+  }
+ },
+ "search": {
+  "diff_pct": 5.01,
+  "mean_abs": 5.12,
+  "states": {
+   "rest": 4.87,
+   "focus": 5.16
+  }
+ },
+ "select": {
+  "diff_pct": 1.63,
+  "mean_abs": 2.41,
+  "states": {
+   "rest": 1.65,
+   "hover": 1.62,
+   "focus": 1.62
+  }
+ },
+ "slider": {
+  "diff_pct": 0.11,
+  "mean_abs": 0.22,
+  "states": {
+   "rest": 0.01,
+   "hover": 0.3,
+   "focus": 0.01
+  }
+ },
+ "stat": {
+  "diff_pct": 3.62,
+  "mean_abs": 3.65,
+  "states": {
+   "rest": 3.62
+  }
+ },
+ "tabs": {
+  "diff_pct": 3.68,
+  "mean_abs": 3.16,
+  "states": {
+   "rest": 3.61,
+   "focus": 3.74
+  }
+ },
+ "toggle": {
+  "diff_pct": 0.95,
+  "mean_abs": 0.78,
+  "states": {
+   "rest": 0.93,
+   "focus": 0.97
+  }
+ },
+ "tooltip": {
+  "diff_pct": 0.02,
+  "mean_abs": 0.13,
+  "states": {
+   "rest": 0.02
+  }
+ }
+}

@@ -1,0 +1,63 @@
+[package]
+name = "bakin"
+# Bakin's version: the one source (release.ps1, release.yml, build-installer.ps1 and the tests read it
+# here; bumped with bakin/__init__.py, pyproject.toml and desktop/package.json on each release).
+version = "1.0.0"
+description = "Bakin: the app (GPUI)"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "bakin"
+path = "src/main.rs"
+
+# Picture tools of the native ↔ reference comparisons (gui/reference/glass.ps1): the QR, diffs.
+[[bin]]
+name = "bakin-compare"
+path = "src/bin/bakin-compare.rs"
+required-features = ["shot"]
+
+[features]
+# `--shot <png>`: a PrintWindow capture of Bakin's own window, for checks with generated content.
+# Off in every build that ships.
+shot = []
+# The test probe (PLAN-1.0 A5): only for packaging/ui-smoke.ps1 -Native. Never in `default`,
+# never in a release (release.ps1 builds without it and checks the exe for the probe's marker).
+probe = ["bakin-ui/probe"]
+
+[dev-dependencies]
+tempfile = "3"
+
+[dependencies]
+# the tray's icon and the mini's covers (BGRA for the image cache); `--shot`'s PNG
+image = { version = "0.25", default-features = false, features = ["png"] }
+bakin-ui = { path = "../gui" }
+# measure.json with BAKIN_MEASURE=1 in a test copy (A8); a no-op otherwise. `thumbs`: the mini's
+# covers from the library's cache or the song's tags (and `tags` for `--music`)
+bakin-core = { path = "../core", default-features = false, features = ["measure", "thumbs", "index", "music", "downloads", "system", "backup", "lan"] }
+# (index, music: the main window's sidebar, library.rs)
+# the player, the media keys and local lyrics (α2)
+bakin-media = { path = "../media" }
+# the tray (M4): the versions the Tauri shell already builds (desktop/proto/shell/RESULTS.md Z7)
+tray-icon = { version = "0.25", default-features = false }
+# global shortcuts without tauri-plugin-global-shortcut (β B2): the version it already builds
+global-hotkey = "0.8"
+futures = "0.3"
+# the shell's log (logs.rs, PLAN-1.0 P3): its own small subscriber (no tracing-subscriber), and
+# what gpui and others say through `log`, both redacted into a rotating file under the data folder
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+log = { version = "0.4", features = ["std"] }
+regex = { version = "1", default-features = false, features = ["std", "unicode", "perf"] }
+serde_json = "1"
+sha1_smol = "1"
+gpui = { package = "gpui-pre", version = "=0.3.11", default-features = false, features = ["windows-manifest"] }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.11", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Storage_Xps", "Win32_System_ProcessStatus", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_System_Pipes", "Win32_Storage_FileSystem", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_Security", "Win32_System_Registry", "Win32_UI_Shell"] }
+
+# build.rs: the release's BAKIN_VERSION, and the icon (assets/brand) as resource 1
+# with the embed-resource gpui already builds
+[build-dependencies]
+embed-resource = "3"

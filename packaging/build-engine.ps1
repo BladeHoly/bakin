@@ -1,10 +1,20 @@
-﻿# Freeze the Python engine (bakin.sidecar) into desktop/src-tauri/engine-dist/bakin-engine/
-# so the Tauri app can ship it as a resource. Run from the project root:
+# Freeze the Python engine (bakin.sidecar) into desktop/engine-dist/bakin-engine/
+# (the 0.x engine the Tauri app shipped; since β B3 no release ships it: release.ps1 builds
+# bakin-catalog with build-catalog.ps1). Kept for the pins check. Run from the project root:
 #   .\packaging\build-engine.ps1
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $py = Join-Path $root ".venv\Scripts\python.exe"
+
+# The engine ships exactly the pinned, hash-checked dependencies (PLAN-1.0 A10, SEC §6):
+# install them (nothing happens if they are already there), then make sure that what
+# PyInstaller is about to freeze is that and nothing newer.
+$pins = Join-Path $root 'packaging\requirements-engine.txt'
+& $py -m pip install --disable-pip-version-check -q --require-hashes --no-deps -r $pins
+if ($LASTEXITCODE -ne 0) { throw "pip could not install packaging\requirements-engine.txt with its hashes" }
+& $py -I (Join-Path $root 'packaging\check_pins.py') $pins
+if ($LASTEXITCODE -ne 0) { throw 'The .venv does not match packaging\requirements-engine.txt' }
 
 # Only with the bootloader compiled here (see build-bootloader.ps1): the stock
 # one is what antivirus machine-learning detections key on.
@@ -18,7 +28,7 @@ if ((Get-FileHash (Join-Path $boot 'run.exe') -Algorithm SHA256).Hash.ToLower() 
 
 # The engine shows as part of Bakin in the Task Manager: its icon and a
 # description that says what it is.
-$version = (Get-Content desktop\src-tauri\tauri.conf.json -Raw | ConvertFrom-Json).version
+$version = (Select-String -Path (Join-Path $root 'desktop\app\Cargo.toml') -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
 # Windows' numeric version: the x.y.z part only (a test build's «-prueba.1» stays in the strings)
 $v = (($version -replace '-.*$', '').Split('.') + @('0')) -join ', '
 $versionFile = Join-Path $root 'build\engine-version.txt'
@@ -43,7 +53,7 @@ VSVersionInfo(
 & $py -m PyInstaller `
     --noconfirm --clean `
     --name bakin-engine `
-    --icon (Join-Path $root 'desktop\src-tauri\icons\icon.ico') `
+    --icon (Join-Path $root 'assets\brand\icons\bakin.ico') `
     --version-file $versionFile `
     --onedir `
     --console `
@@ -54,7 +64,7 @@ VSVersionInfo(
     --exclude-module webview --exclude-module pythonnet --exclude-module clr_loader `
     --exclude-module playwright --exclude-module pytest `
     --exclude-module cryptography --exclude-module OpenSSL --exclude-module urllib3.contrib.pyopenssl `
-    --distpath desktop\src-tauri\engine-dist `
+    --distpath desktop\engine-dist `
     --workpath build\pyinstaller `
     --specpath build\pyinstaller `
     packaging\engine_entry.py
@@ -62,4 +72,4 @@ if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed ($LASTEXITCODE)" }
 
 # --console is deliberate: the window starts it with CREATE_NO_WINDOW, so no
 # console ever shows, and stdin/stdout stay real pipes for the JSON protocol.
-Write-Host "engine: desktop\src-tauri\engine-dist\bakin-engine\bakin-engine.exe"
+Write-Host "engine: desktop\engine-dist\bakin-engine\bakin-engine.exe"

@@ -205,9 +205,7 @@ def run_ffmpeg(src: Path, dest: Path, o: dict, progress: Callable[[float], None]
     if ff is None:
         raise ConvertError("Falta ffmpeg: instálalo desde «Herramientas».")
     total = duration_of(src)
-    proc = subprocess.Popen([str(ff), *ffmpeg_args(src, dest, o)], stdin=subprocess.DEVNULL,
-                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=tools.child_env(),
-                            creationflags=CREATE_NO_WINDOW)
+    proc = tools.popen([str(ff), *ffmpeg_args(src, dest, o)], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     err_tail: list[str] = []
 
     def drain():

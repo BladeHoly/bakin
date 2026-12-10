@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>toggle</title>
+<!-- .gm-toggle and .gm-toggle-row as Configuración uses them (index.html 697-706) -->
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/core/tokens.css">
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div class="col" style="gap:16px">
+  <div class="row" style="align-items:center">
+    <input type="checkbox" class="gm-toggle" role="switch" aria-label="Interruptor de muestra" data-id="toggle-off">
+    <input type="checkbox" class="gm-toggle" role="switch" aria-label="Interruptor de muestra" checked data-id="toggle-on">
+    <input type="checkbox" class="gm-toggle" role="switch" aria-label="Interruptor apagado" checked disabled>
+  </div>
+  <div class="col" style="width:440px">
+    <label class="gm-toggle-row">
+      <span class="gm-toggle-row-text"><strong>Seguir con la ventana cerrada</strong><small>Si hay algo en cola, Bakin queda en la bandeja (junto al reloj) y sigue.</small></span>
+      <input type="checkbox" class="gm-toggle" role="switch" checked></label>
+    <label class="gm-toggle-row">
+      <span class="gm-toggle-row-text"><strong>Avisos de Windows</strong><small>Cuando termina la cola o se pausa, si Bakin no está a la vista.</small></span>
+      <input type="checkbox" class="gm-toggle" role="switch"></label>
+  </div>
+</div>
+<script src="kit.js"></script>
+</body>
+</html>

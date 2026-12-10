@@ -81,10 +81,10 @@ def test_service_resolves_in_the_background(monkeypatch, tmp_path):
 def test_csv_reader_only_reads_csv(tmp_path):
     f = tmp_path / "x.txt"
     f.write_text("hola", encoding="utf-8")
-    assert not service.Service.read_text_file(str(f))["ok"]
+    assert not service.Service.read_text_file(str(f), picked=True)["ok"]
     g = tmp_path / "x.csv"
     g.write_text("Track Name,Artist Name(s)\nA,B\n", encoding="utf-8")
-    assert service.Service.read_text_file(str(g))["text"].startswith("Track Name")
+    assert service.Service.read_text_file(str(g), picked=True)["text"].startswith("Track Name")
 
 
 def _page(entity) -> str:

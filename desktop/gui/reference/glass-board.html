@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>glass board</title>
+<!--
+  The glass comparison (B13 (e), reference/glass.ps1, docs/research/2026-11-13-b13-glass.md):
+  glass-midas' own components, **with their script** (so every gm-* element is real glass: the
+  refraction tier Chromium/WebView2 gets, or the blur tier for lite ones), over a picture, at the
+  places the native board (bakin_ui::glass_board) draws the same components.
+
+    ?bg=<png>        the picture under everything (stage.png, or Bakin's backdrop.png)
+    &glass=blur      every glass element as glass-midas' blur tier (to isolate the refraction)
+    &glass=solid     glass-midas' solid tier (what «Sobrio» follows)
+    &dialog=1        the dialog open over the board
+
+  Generated content only (made-up names).
+-->
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/core/tokens.css">
+<link rel="stylesheet" href="../../ui/vendor/glass-midas/components/styles.css">
+<link rel="stylesheet" href="../../ui/tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+  html { background: var(--c-base) var(--bg, none) 0 0 / auto no-repeat; }
+  body { padding: 0; position: relative; width: 960px; height: 540px; font-size: 14px; }
+  .at { position: absolute; }
+  gm-surface { padding: 16px; }
+  gm-surface strong { display: block; font-size: 14px; font-weight: 600; }
+  gm-surface small { display: block; font-size: 12px; color: var(--gm-ink-muted); margin-top: 4px; }
+  .chip14 { font-size: 14px; }
+  .swatch { width: 24px; height: 24px; border-radius: 999px; }
+  /* the dialog at its final frame, where Bakin puts it (app.css --dialog-top: clamp(16px, 8vh, 72px)) */
+  *, *::backdrop { transition: none !important; animation: none !important; }
+  .gm-dialog-panel { margin: 43px auto auto; }
+  /* gm-popover / gm-menu shown in place, not where anchorTo would put them */
+  .placed { position: absolute !important; right: auto !important; bottom: auto !important; margin: 0 !important; visibility: visible !important; }
+</style>
+<script type="importmap">{ "imports": { "@glass-midas/core": "../../ui/vendor/glass-midas/core/index.js" } }</script>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('bg')) document.documentElement.style.setProperty('--bg', `url("${q.get('bg')}")`);
+</script>
+</head>
+<body>
+<!-- row 1: the three materials, and glass-midas' default (clear glass) for reference -->
+<gm-surface class="at g" material="frost" radius="24" style="left:24px; top:24px; width:216px; height:120px; border-radius:24px"><strong>Frost</strong><small>Vidrio de Bakin</small></gm-surface>
+<gm-surface class="at g" material="frost" variant="lite" radius="28" style="left:256px; top:24px; width:216px; height:120px; border-radius:28px"><strong>Lite</strong><small>Vidrio de Bakin</small></gm-surface>
+<gm-surface class="at" material="frost" tier="solid" radius="24" style="left:488px; top:24px; width:216px; height:120px; border-radius:24px"><strong>Sólido</strong><small>Vidrio de Bakin</small></gm-surface>
+<gm-surface class="at g" radius="24" style="left:720px; top:24px; width:216px; height:120px; border-radius:24px"><strong>Claro</strong><small>El de glass-midas por defecto</small></gm-surface>
+
+<!-- row 2: segmented, chips -->
+<gm-segmented class="at g view-switch" material="frost" role="radiogroup" aria-label="Vista" style="left:24px; top:168px">
+  <button class="gm-segment" role="radio" aria-checked="true">Música</button>
+  <button class="gm-segment" role="radio" aria-checked="false">Imágenes</button>
+  <button class="gm-segment" role="radio" aria-checked="false">Descargas</button>
+</gm-segmented>
+<div class="at" style="left:488px; top:172px; display:flex; gap:8px">
+  <button class="gm-chip chip14">Todo</button>
+  <button class="gm-chip chip14" aria-pressed="true">Favoritos</button>
+  <button class="gm-chip chip14 gm-chip-primary">Descargar</button>
+</div>
+
+<!-- row 3: popover, menu, toast -->
+<gm-popover id="pop" class="g" material="frost" popover="manual" style="left:24px; top:232px">
+  <div style="width:192px; display:flex; flex-direction:column; gap:8px">
+    <div style="font-size:14px; font-weight:600">Filtrar por color</div>
+    <div style="display:flex; gap:6px"><span class="swatch" style="background:#cc3333"></span><span class="swatch" style="background:#ffcc33"></span><span class="swatch" style="background:#77cc33"></span><span class="swatch" style="background:#0099cc"></span><span class="swatch" style="background:#663399"></span></div>
+    <div style="font-size:12px; color:var(--gm-ink-muted)">Muestra las fotos con ese color.</div>
+  </div>
+</gm-popover>
+<gm-menu id="menu" class="g" popover="manual" style="left:256px; top:232px; min-width:216px">
+  <div class="gm-menu-label">Lista</div>
+  <button>Reproducir</button>
+  <button>Agregar a la cola</button>
+  <hr>
+  <button>Mostrar en la carpeta</button>
+</gm-menu>
+<gm-toast class="at g" duration="0" style="left:488px; top:232px"><span>Se guardó la lista.</span><button class="gm-chip chip14">Deshacer</button></gm-toast>
+
+<!-- row 4: controls on the stage -->
+<div class="at" style="left:24px; top:440px; display:flex; gap:12px; align-items:center">
+  <input type="checkbox" class="gm-toggle" role="switch" aria-label="Apagado">
+  <input type="checkbox" class="gm-toggle" role="switch" aria-label="Prendido" checked>
+</div>
+<gm-slider class="at" style="left:140px; top:448px; width:200px; --gm-fill:40%"><input type="range" min="0" max="100" value="40" aria-label="Volumen"></gm-slider>
+<div class="at gm-input-group" style="left:360px; top:436px; width:216px"><input class="gm-input" placeholder="Busca un tema" aria-label="Buscar"></div>
+<div class="at" style="left:596px; top:444px; display:flex; gap:6px">
+  <span class="gm-badge">3</span><span class="gm-badge" data-tone="warning">revisar</span><span class="gm-badge" data-tone="success">listo</span>
+</div>
+<div class="at" style="left:760px; top:450px; width:176px; display:flex"><span class="gm-meter" role="meter" style="--value:0.6; flex:1"></span></div>
+
+<gm-dialog id="dlg" heading="¿Borrar la lista?">
+  <p>Se quita de Bakin; tus archivos quedan donde están. Puedes deshacerlo unos segundos.</p>
+  <form method="dialog" style="display:flex; gap:8px; justify-content:flex-end"><button class="gm-chip chip14" value="cancel">Cancelar</button><button class="gm-chip chip14 gm-chip-primary" value="ok">Borrar</button></form>
+</gm-dialog>
+
+<script type="module">
+  const glass = q.get('glass');
+  if (glass === 'blur' || glass === 'solid') {
+    for (const el of document.querySelectorAll('gm-surface, gm-segmented, gm-popover, gm-menu, gm-toast, gm-dialog')) {
+      if (!el.hasAttribute('tier')) el.setAttribute('tier', glass);
+    }
+  }
+  await import('../../ui/vendor/glass-midas/components/index.js');
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  for (const id of ['pop', 'menu']) {
+    const el = document.getElementById(id);
+    const { left, top } = el.style;
+    el.showPopover();
+    el.classList.add('placed');
+    el.style.setProperty('left', left, 'important');
+    el.style.setProperty('top', top, 'important');
+  }
+  if (q.get('dialog') === '1') document.getElementById('dlg').show();
+  document.title = 'ready';
+</script>
+</body>
+</html>

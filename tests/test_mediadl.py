@@ -33,6 +33,23 @@ def test_audio_args_match_the_script(tmp_path):
     assert "--cookies" not in a and "--cookies-from-browser" not in a
 
 
+def test_repeated_artists_are_not_written_into_the_file():
+    # QA C1027: yt-dlp applies each --replace-in-metadata as re.sub, in order; with YouTube Music's
+    # credits («A, B, A, A») the tag ends with each name once, first-seen order, any case
+    import re
+
+    def written(artist: str) -> str:
+        for _ in range(mediadl.DEDUPE_PASSES):
+            artist = re.sub(mediadl.DEDUPE_ARTISTS, mediadl.DEDUPE_TO, artist)
+        return artist
+
+    assert written("ATLUS Sound Team, ATLUS GAME MUSIC, ATLUS Sound Team, ATLUS Sound Team") == "ATLUS Sound Team, ATLUS GAME MUSIC"
+    assert written("A, B, a, C, b") == "A, B, C"
+    assert written("Mr. A, Mr. AB") == "Mr. A, Mr. AB"
+    assert written("Daft Punk") == "Daft Punk"
+    assert written("") == ""
+
+
 def test_video_args_with_height_cap(tmp_path):
     a = mediadl.build_args(preset(mode="video", video_max_height=1080), "https://x.test/v", tmp_path, with_cookies=False)
     assert "[height<=1080]" in arg(a, "--format") and arg(a, "--merge-output-format") == "mp4"
@@ -402,3 +419,26 @@ def test_spotify_links_never_go_to_ytdlp_and_drm_is_explained():
     assert not mediadl.is_spotify("https://www.youtube.com/watch?v=x")
     msg = mediadl.friendly_error("ERROR: [DRM] The requested site is known to use DRM protection. It will NOT be supported.")
     assert "DRM" in msg and "YouTube Music" in msg and "NOT be supported" not in msg
+
+
+def test_a_radio_link_is_only_its_song(tmp_path):
+    """QA C950–C952 (bakin-core's twin: tests/mediadl.rs): an auto radio/mix is only its song, a
+    real playlist stays one, a video inside a playlist is the song unless the whole list was chosen,
+    and nothing passes the cap without asking."""
+    for url in ("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1",
+                "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDMMdQw4w9WgXcQ&index=2",
+                "https://music.youtube.com/watch?v=dQw4w9WgXcQ&list=RDAMVMdQw4w9WgXcQ",
+                "https://youtu.be/dQw4w9WgXcQ?list=RDdQw4w9WgXcQ"):
+        assert mediadl.link_kind(url) == "radio"
+        song = mediadl.link_for(url, True)
+        assert "list=" not in song and "dQw4w9WgXcQ" in song
+        a = mediadl.build_args(mediadl.clean_preset(mediadl.new_preset("P")), url, tmp_path, with_cookies=False)
+        assert "--no-playlist" in a and a[-1] == song
+    pl = "https://www.youtube.com/playlist?list=PLx0sYbCqOb8TBPRdmBHs5Iftvv9TPboYG"
+    assert mediadl.link_kind(pl) == "" and mediadl.link_for(pl) == pl
+    a = mediadl.build_args(mediadl.clean_preset(mediadl.new_preset("P")), pl, tmp_path, with_cookies=False)
+    assert a[a.index("--playlist-end") + 1] == "500" and "--no-playlist" not in a
+    mixed = "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLx0sYbCqOb8TBPRdmBHs5Iftvv9TPboYG&index=3"
+    assert mediadl.link_kind(mixed) == "mixed"
+    assert mediadl.link_for(mixed) == "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    assert mediadl.link_for(mixed, True) == mixed
